@@ -34,6 +34,7 @@ var clamp_rest:=Vector2(1188,554)
 const BASKET_TUB_SCALE:=.62
 const BASKET_RIM_Y:=-4.0
 const BASKET_SEAT_Y:=23.0
+const LOWER_DOCK_LIFT:=10.0
 const BASKET_REST:=Vector2(515,844)
 const CROWN:=Vector2(510,101)
 const CROWN_RADIUS:=44.0
@@ -224,8 +225,9 @@ func fit_to_floor()->void:
  # sheave's right tangent, rather than below its axle / old atlas pivot.
  var hanging_x:float=CROWN.x+CROWN_RADIUS
  var floor_y:float=room.lower_floor_y(room.ORIGIN.x+hanging_x)
- basket_rest=Vector2(hanging_x,floor_y-room.ORIGIN.y-36.0)
- basket_travel=floor_y-room.MID_Y
+ var lower_dock_y:=floor_y-LOWER_DOCK_LIFT
+ basket_rest=Vector2(hanging_x,lower_dock_y-room.ORIGIN.y-36.0)
+ basket_travel=lower_dock_y-room.MID_Y
  ballast.position.y=room.lower_floor_y(room.ORIGIN.x+643)+2.0
  parts["lower_tool_rack"].position.y=room.lower_floor_y(room.ORIGIN.x+380)+5.0
  set_basket_rise(0)

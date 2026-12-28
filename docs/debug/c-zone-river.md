@@ -3,7 +3,7 @@
 独立 debug 场景：`res://scenes/debug/c_zone_river.tscn`。
 在 Godot 打开这个场景并按 F6 可从第一幕运行完整 C 区。主场景 DEBUG 列表不再保留第一幕的两个重复入口，只提供第五项「C区第二幕 · 枯枝瘴沼」，直接从右岸高台后的木箱区域开始。
 
-本机使用 `/Applications/Godot 2.app`，实际引擎版本为 Godot 4.7.1，并非 Godot 2.x。
+项目使用 Godot 4.8，本机路径为 `/Applications/Godot.app`。
 
 2026-10-13：正常 1-01 从井口开始，B 区最后跳台下落后以 2.4 秒过渡进入新 C 区：镜头下移、遮黑换场、左坡进入、镜头缓缓拉开。转场期间锁定操作，进入后使用 C 区自己的角色、镜头、物理及复活点；退出菜单释放镜头和音效。旧根穴不再出现在正常流程中，旧脚本和资源保留备查。新 C 区第一幕与第二幕位于同一个连续世界中；第三幕尚未接入。
 
@@ -27,7 +27,7 @@
 第二幕专项回放：
 
 ```sh
-"/Applications/Godot 2.app/Contents/MacOS/Godot" --headless --path . --script res://scripts/demos/c_zone_debug/marsh_act_smoke.gd --fixed-fps 60
+"/Applications/Godot.app/Contents/MacOS/Godot" --headless --path . --script res://scripts/demos/c_zone_debug/marsh_act_smoke.gd --fixed-fps 60
 ```
 
 使用 OpenGL 图形运行并附加 `-- --capture` 时，实际帧输出到 `artifacts/c-zone-marsh/`。`marsh_look_capture.gd` 可用固定的毒气/火焰/落石时钟抓取静帧，便于检查美术。
@@ -155,7 +155,7 @@ C 区不再将角色姿态设为 `monochrome=true`，恢复原始 PNG 中的橙�
 滑落动画回归：`res://scripts/demos/c_zone_debug/river_slide_animation_smoke.gd`。覆盖左右岸持续推箱下坡、松手动作不得回跳、碰撞速度交替时走路状态稳定、短暂停步冻结脚步、持续停步回待机、抓握/跳跃即时打断和恢复点清理。附加 `-- --trace` 可打印逐次动作切换。
 
 ```sh
-"/Applications/Godot 2.app/Contents/MacOS/Godot" --headless --path . --script res://scripts/demos/c_zone_debug/river_smoke.gd --fixed-fps 60
+"/Applications/Godot.app/Contents/MacOS/Godot" --headless --path . --script res://scripts/demos/c_zone_debug/river_smoke.gd --fixed-fps 60
 ```
 
 加 `-- --capture` 并使用图形渲染可保存实际画面至 `artifacts/c-zone-river/`。回放覆盖开场落地、从外架拉箱、返回拾扇、推箱下坡、无风静止、正常跳跃登箱、连续挥扇渡水、上岸继续拖箱、落水恢复及全部重置。
@@ -196,7 +196,7 @@ DEBUG 菜单第六项「C区第三幕 · 断桥与升降梯」，从第二幕终
 实现：逻辑在 `cliff_act.gd`（石头、吊桥、升降梯、预览轨迹和事件），绘制在 `cliff_art.gd`，通过 `marsh_art.gd` 的静态层、动态层和效果层各挂一个调用，所以与第一、二幕同一套近黑剪影和软边处理；手持石头沿用单手持物帧，蓄力和投出用原版投掷动作帧。图形截图脚本 `cliff_capture.gd` 输出到 `artifacts/c-zone-cliff/`；用真实输入跑完整流程的 `cliff_act_smoke.gd`：
 
 ```sh
-"/Applications/Godot 2.app/Contents/MacOS/Godot" --headless --path . --script res://scripts/demos/c_zone_debug/cliff_act_smoke.gd
+"/Applications/Godot.app/Contents/MacOS/Godot" --headless --path . --script res://scripts/demos/c_zone_debug/cliff_act_smoke.gd
 ```
 
 调参位置（`cliff_act.gd`）：`ROPE_HIT`（绳子判定宽度，越大越容易砸中）、`STONE_RADIUS`、`LIFT_TRAVEL`（升多高）、`LIFT_STAGE`（三次搬石头对应的高度）、`LIFT_PUMP`（每摇一下升多高）、`RAMP_RUN` / `RAMP_RISE`（坡的长度和高度）、`BRIDGE_RAISED`、`AIM_MIN` / `AIM_MAX`（角度范围）。石头位置在 `_stone_homes`。

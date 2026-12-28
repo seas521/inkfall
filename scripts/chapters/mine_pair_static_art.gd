@@ -36,12 +36,13 @@ func registered(role:int)->ShaderMaterial:
  material.set_shader_parameter("left_feather",.12)
  return material
 func _ready()->void:
- _mass(Rect2(room.ORIGIN+Vector2(0,941),Vector2(3600,2600)))
- _mass(Rect2(room.ORIGIN-Vector2(0,800),Vector2(3600,800)))
+ _mass(Rect2(room.ORIGIN+Vector2(0,941),Vector2(2265,2600)))
+ _mass(Rect2(room.ORIGIN-Vector2(0,800),Vector2(SIZE.x,800)))
  var wall_material:=registered(0);wall_material.set_shader_parameter("left_feather",.12)
  far=_plate(SOURCE,0,wall_material)
  back_supports=_plate(SOURCE,1,registered(4))
  far_gallery=_plate(SOURCE,2,registered(3))
+ _resolve_rear_layers()
  structure=_plate(SOURCE,3,registered(2))
  mechanisms=Parts.new();mechanisms.room=room;add_child(mechanisms)
  foreground=_plate(SOURCE,7,registered(1))
@@ -56,6 +57,18 @@ func _ready()->void:
  var rail:=Line2D.new();rail.width=3;rail.antialiased=true;rail.default_color=Color(.003,.003,.003)
  rail.points=PackedVector2Array([room.ORIGIN+Vector2(970,480),room.ORIGIN+Vector2(1094,590)])
  rail.z_as_relative=false;rail.z_index=6;add_child(rail)
+func _resolve_rear_layers()->void:
+ # These registered rear planes share one transform and lamp response.
+ # Resolve their complementary mattes before camera sampling, which would
+ # otherwise interpolate each color/alpha pair independently at the seams.
+ var resolved:=Softness.view(self,Vector2i(SIZE))
+ var premultiplied:=ShaderMaterial.new();premultiplied.shader=Softness.PREMULTIPLIED
+ for layer in [far,back_supports,far_gallery]:
+  var source:=Sprite2D.new();source.centered=false;source.texture=layer.texture
+  source.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+  source.material=premultiplied;resolved.add_child(source)
+ far.texture=resolved.get_texture()
+ back_supports.hide();far_gallery.hide()
 func _mass(bounds:Rect2)->void:
  var polygon:=Polygon2D.new();polygon.color=Color(.001,.001,.001)
  polygon.z_as_relative=false;polygon.z_index=0

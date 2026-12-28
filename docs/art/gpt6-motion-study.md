@@ -11,7 +11,7 @@ scene with F6. The scene starts a 25.5-second automatic sequence.
 Alternatively, from the project root:
 
 ```sh
-"/Applications/Godot 2.app/Contents/MacOS/Godot" --path . \
+"/Applications/Godot.app/Contents/MacOS/Godot" --path . \
   --scene scenes/prototypes/gpt6_hood_motion_lab.tscn
 ```
 
@@ -61,10 +61,10 @@ more extended support leg; Shift selects running with a modest forward lean.
 ## Verification
 
 ```sh
-"/Applications/Godot 2.app/Contents/MacOS/Godot" --headless --path . \
+"/Applications/Godot.app/Contents/MacOS/Godot" --headless --path . \
   --fixed-fps 60 --script scripts/prototypes/gpt6_motion/gpt6_motion_verify.gd
 
-GPT6_CAPTURE=1 "/Applications/Godot 2.app/Contents/MacOS/Godot" --path . \
+GPT6_CAPTURE=1 "/Applications/Godot.app/Contents/MacOS/Godot" --path . \
   --fixed-fps 60 --disable-vsync \
   --script scripts/prototypes/gpt6_motion/gpt6_motion_verify.gd
 ```

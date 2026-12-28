@@ -30,25 +30,8 @@ void fragment(){
  // The plate contains near trunks as well as air. Preserve dark silhouettes
  // before lighting; raw display samples otherwise lift these trunks to gray.
  value=pow(smoothstep(0.12,0.58,value),1.30)*0.85;
- // Canopy occlusion is anchored to the forest, with unequal light openings.
- // Preserve the sampled trunks; shade the air between them instead of lifting it all.
- float axis=p.x+(scroll+9840.0)*0.55+(p.y-220.0)*0.32;
- float gap_a=exp(-pow((axis-330.0)/105.0,2.0));
- float gap_b=exp(-pow((axis-960.0)/155.0,2.0));
- float broken=noise(vec2(axis*0.008,q.y*3.0+7.0));
- float window=max(gap_a*0.64,gap_b)*(0.65+0.35*broken);
- float height=exp(-pow((p.y-(ground_y-240.0))/300.0,2.0));
- float transmission=0.78+0.22*window*height;
- value*=mix(1.0,transmission,smoothstep(0.07,0.32,value));
  // Gentle highlight shoulder: retain luminous gaps without a clipped white patch.
  if(value>0.45){value=0.45+0.28*(1.0-exp(-(value-0.45)/0.28));}
- // Unequal canopy apertures: compact luminous cores, weaker scattered halos.
- // Source luminance gates the light so solid trunks cannot become emissive.
- float main_core=exp(-dot((q-vec2(0.60,0.235))/vec2(0.035,0.080),(q-vec2(0.60,0.235))/vec2(0.035,0.080)));
- float main_halo=exp(-dot((q-vec2(0.60,0.235))/vec2(0.085,0.16),(q-vec2(0.60,0.235))/vec2(0.085,0.16)));
- float side_core=exp(-dot((q-vec2(0.225,0.21))/vec2(0.027,0.055),(q-vec2(0.225,0.21))/vec2(0.027,0.055)));
- float source_air=smoothstep(0.32,0.58,dot(col/total,vec3(0.299,0.587,0.114)));
- value=min(0.82,value+source_air*(0.38*main_core+0.10*main_halo+0.12*side_core));
  // Moving air only modulates the luminous gaps, leaving the black masses black.
  float air=noise(q*vec2(8.0,5.0)+vec2(clock*0.012,-clock*0.009));
  float fine=noise(q*vec2(17.0,11.0)+vec2(-clock*0.007,clock*0.005));

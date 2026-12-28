@@ -1,0 +1,198 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沉水旧渠　/　总井长镜头</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0d0e;color:#deddd7;font:14px/1.65 system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:18px 3vw 45px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}h1{font:normal 23px serif;letter-spacing:3px;margin:6px 0 14px}small,a,.hint{color:#989e9e}button{font:inherit;color:#ccc;background:transparent;border:1px solid #3a3e40;border-radius:5px;padding:5px 13px;cursor:pointer}button:hover,button.on{color:#fff;border-color:#a9a79f;background:#242727}#play{color:#e7bd91}canvas{display:block;width:100%;height:100%}#stage{width:min(100%,120vh);aspect-ratio:16/9;margin:auto;background:black}#stage.wide{width:100%;aspect-ratio:1983/793}nav{margin:15px 0}input{accent-color:#cdad88;flex:1;min-width:120px}#desc{color:#bcbfbf;margin:4px 0 14px}#label{font-size:17px;letter-spacing:2px}#status{font-variant-numeric:tabular-nums;color:#a7adab}.list{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #26292a;padding:12px 0} .list button{border:0;font-size:13px}#stage:fullscreen{width:100%;height:100%;display:grid;place-items:center}#stage:fullscreen canvas{height:auto;max-height:100%;object-fit:contain}a{text-underline-offset:4px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="inkCurve" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feComponentTransfer><feFuncR type="table" tableValues="0.00784 0.01176 0.01569 0.02745 0.05098 0.0902 0.14118 0.19608 0.25098 0.28235 0.31373 0.3451 0.37647 0.40784 0.43922 0.47059 0.50196 0.53333 0.56471 0.59608 0.62745 0.65882 0.6902 0.72157 0.75294 0.78431 0.81569 0.84706 0.87843 0.9098 0.94118 0.97255 1.0"/><feFuncG type="table" tableValues="0.00784 0.01176 0.01569 0.02745 0.05098 0.0902 0.14118 0.19608 0.25098 0.28235 0.31373 0.3451 0.37647 0.40784 0.43922 0.47059 0.50196 0.53333 0.56471 0.59608 0.62745 0.65882 0.6902 0.72157 0.75294 0.78431 0.81569 0.84706 0.87843 0.9098 0.94118 0.97255 1.0"/><feFuncB type="table" tableValues="0.00784 0.01176 0.01569 0.02745 0.05098 0.0902 0.14118 0.19608 0.25098 0.28235 0.31373 0.3451 0.37647 0.40784 0.43922 0.47059 0.50196 0.53333 0.56471 0.59608 0.62745 0.65882 0.6902 0.72157 0.75294 0.78431 0.81569 0.84706 0.87843 0.9098 0.94118 0.97255 1.0"/></feComponentTransfer></filter></defs></svg>
+<main><header><h1>沉水旧渠　<span style="color:#818789">/</span>　总井</h1><small>02　空间与镜头推演　 ·　 <a href="../index.html">全域路线</a>　 <a href="section.md">设计记录</a></small></header>
+<div id="stage"><canvas id="view" width="1600" height="900"></canvas></div>
+<nav><button id="play">播放长镜头</button><input id="seek" type="range" min="0" max="100" step=".01" value="0" aria-label="镜头进度"><button id="wide">完整剖面</button><button id="mark">路线标注</button><button id="level">切换水位</button><button id="fs">全屏</button></nav>
+<div class="row"><strong id="label">载入总井</strong><span id="status"></span></div><p id="desc"></p><div id="list" class="list"></div>
+<div class="hint">空格播放或暂停，左右键沿路线往返。点地点可连续移到该处。切换水位会暂停并保持机位，继续播放恢复推演。演示压缩了离开总井在两岸解谜的时间。人物用于比例与动线预演，本页不模拟游戏碰撞。</div></main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('view'),ctx=canvas.getContext('2d'),clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),mix=(a,b,k)=>a+(b-a)*k
+let images=[]
+function load(src){const i=new Image();i.src=src;images.push(i.decode());return i}
+const original=load('basin.png'),base=document.createElement('canvas'),clips={}
+// Compress ink values once. Keep the fog above the toe of the curve unchanged.
+function prepareInk(){
+ base.width=original.width;base.height=original.height
+ const ink=base.getContext('2d')
+ ink.filter='url(#inkCurve)'
+ ink.drawImage(original,0,0)
+ ink.filter='none'
+ // Recover the air beyond the crawl opening and the distant feeder.
+ // Feather the transition inside negative space, away from contact edges.
+ const air=document.createElement('canvas')
+ air.width=base.width;air.height=base.height
+ const mask=air.getContext('2d')
+ mask.drawImage(original,0,0)
+ mask.globalCompositeOperation='destination-in'
+ mask.filter='blur(9px)'
+ mask.fill(new Path2D('M0 682 L205 685 L400 694 L492 719 L0 717Z'))
+ ink.drawImage(air,0,0)
+ // Broad, soft pools prevent visible straight seams in the upper mist.
+ mask.filter='none'
+ mask.globalCompositeOperation='source-over'
+ mask.drawImage(original,0,0)
+ mask.globalCompositeOperation='destination-in'
+ const fade=mask.createLinearGradient(0,0,0,400)
+ for(const [y,v] of [[0,0],[.32,.95],[.66,.88],[1,0]])fade.addColorStop(y,'rgba(0,0,0,'+v+')')
+ mask.fillStyle=fade;mask.fillRect(0,0,1983,793)
+ ink.drawImage(air,0,0)
+}
+for(const [name,dir,n,step] of [['idle','core/idle_left',1,1],['run','core/tired_run',45,2],['low','low_stance/low_walk',26,2]]){
+clips[name]=[];for(let i=0;i<n;i+=step)clips[name].push(load('../../../../../assets/art/actors/hood_boy/'+dir+'/f_'+String(i).padStart(3,'0')+'.png'))
+}
+// Mine pair chamber. Coordinates are registered to torso and sole, not crop centre.
+// Derived from back_ladder_manifest and hood_actor_manifest.
+const mine={}
+function register(name,start,origins){
+ const seq=mine[name]??=[]
+ origins.forEach(([x,y],j)=>{
+ const i=start+j
+ seq[i]={x,y,img:load('../../../../../assets/art/actors/hood_boy/back_ladder/'+name+'/f_'+String(i).padStart(3,'0')+'.png')}
+ })
+}
+register('back_ladder',0,[[-43.9,-208.0],[-43.9,-208.0],[-43.9,-208.0],[-43.9,-208.0],[-43.9,-208.0],[-44.2,-208.0],[-43.8,-208.0],[-45.1,-209.0],[-45.4,-209.0],[-45.4,-209.0],[-45.7,-209.0],[-44.7,-210.0],[-44.7,-210.0],[-45.0,-210.0],[-46.0,-210.0],[-45.0,-209.0],[-45.0,-209.0],[-44.0,-208.4],[-42.4,-207.4],[-43.1,-206.5],[-45.5,-206.2],[-49.0,-206.2],[-52.8,-206.2],[-55.2,-206.2],[-57.9,-206.2],[-58.6,-205.8],[-61.3,-204.8],[-61.0,-204.8],[-61.0,-205.8],[-59.7,-205.8],[-55.8,-205.8],[-54.5,-205.8],[-52.9,-205.8],[-51.6,-205.8],[-48.0,-205.8],[-47.0,-204.8],[-47.3,-204.8],[-46.3,-204.8],[-46.9,-203.8],[-47.2,-204.2],[-47.5,-204.2],[-48.1,-204.2],[-49.0,-204.2],[-49.3,-204.9],[-49.6,-204.6],[-49.9,-204.6],[-49.2,-205.6],[-49.5,-205.0],[-50.5,-205.0],[-50.8,-204.0],[-50.8,-202.0],[-51.5,-202.0],[-51.5,-204.0],[-50.2,-205.8],[-49.3,-209.0]])
+register('back_ladder',156,[[-53.3,-215.8],[-52.6,-214.5],[-51.3,-210.2],[-51.6,-207.3],[-51.9,-203.7],[-51.6,-201.1],[-52.6,-194.6],[-51.6,-192.0],[-51.9,-192.0],[-52.5,-192.9],[-53.2,-193.6],[-53.2,-193.0],[-53.5,-190.7],[-53.8,-192.1],[-54.2,-187.4],[-54.2,-184.8],[-54.5,-186.4],[-53.8,-185.3],[-53.8,-189.2],[-53.8,-190.5],[-54.2,-192.4],[-54.5,-192.7],[-54.8,-194.6],[-54.8,-195.5],[-54.8,-196.1],[-55.8,-195.1],[-55.5,-195.0],[-55.5,-194.6],[-55.2,-192.5],[-55.2,-191.1],[-54.5,-194.1],[-54.5,-195.0],[-54.2,-197.0],[-53.9,-197.9],[-51.9,-200.9],[-51.3,-198.9],[-50.9,-198.6],[-50.6,-198.6],[-49.6,-195.4],[-49.3,-194.1],[-49.0,-193.1],[-48.6,-193.4],[-48.3,-193.8],[-48.3,-194.2],[-48.0,-195.2],[-49.0,-197.6],[-49.7,-202.2],[-49.3,-203.2],[-50.0,-205.5],[-50.0,-209.2],[-49.0,-210.2],[-49.0,-211.2],[-48.0,-211.2],[-48.3,-210.8],[-46.7,-209.8],[-46.0,-209.8],[-45.6,-209.8],[-45.0,-209.8],[-47.0,-209.8],[-47.6,-209.2],[-48.3,-209.2],[-47.3,-208.5],[-48.9,-207.2],[-49.6,-207.2],[-49.9,-207.2],[-50.2,-207.8],[-51.2,-209.1],[-50.9,-209.1],[-50.9,-208.1],[-48.9,-208.1],[-48.9,-208.1],[-49.6,-208.1],[-48.6,-208.1],[-48.6,-208.1],[-47.6,-208.1],[-47.2,-208.1],[-47.2,-208.1],[-45.9,-207.1],[-45.6,-207.1],[-45.3,-207.1],[-45.3,-207.1],[-44.3,-207.1],[-43.9,-207.1],[-43.9,-207.1],[-43.9,-207.1]])
+register('back_ladder_up',0,[[-53.0,-205.0],[-52.0,-198.9],[-52.0,-193.8],[-51.0,-186.4],[-51.0,-183.9],[-52.0,-187.8],[-52.0,-191.1],[-52.0,-191.0],[-52.0,-192.4],[-52.0,-194.1],[-51.0,-193.2],[-50.0,-194.7],[-50.0,-199.3],[-49.0,-203.2],[-48.0,-204.3],[-47.0,-200.5],[-47.0,-195.4],[-48.0,-190.0],[-48.0,-192.0],[-49.0,-193.2],[-51.0,-195.8],[-56.0,-195.6],[-56.0,-197.8],[-56.0,-199.5],[-55.0,-200.2],[-53.0,-203.1]])
+register('mine_ladder_settle',0,[[-51,-208],[-49,-205],[-49,-205],[-49,-205],[-48,-205],[-46,-205],[-44,-205],[-42,-205],[-40,-205],[-38,-205],[-37,-205],[-36,-205],[-35,-205],[-35,-205],[-35,-205],[-36,-205],[-36,-205],[-36,-205],[-36,-205],[-36,-205]])
+const entry=[7,22]
+function minePose(s){
+ const down=s.dy>0,short=s.x>1100
+ const start=short?(down?28.5:44):(down?63:101),duration=short?2.5:5
+ const t=time-start,top=443,bottom=short?565:719
+ const first=down?top+20:bottom-6,last=down?bottom-6:top+20
+ let y,pose
+ if(t<.5||t>=duration-.55){
+   const entering=t<.5,u=clamp(entering?t/.5:(t-duration+.55)/.55)
+   const atTop=down===entering
+   const frame=atTop?mix(156,240,down?1-u:u):mix(0,54,down?1-u:u)
+   y=atTop?top+20*smooth((198-frame)/42):bottom-6*smooth((frame-36)/18)
+   const i=Math.round(frame)
+   pose=!entering&&!down&&i>=221?mine.mine_ladder_settle[i-221]:mine.back_ladder[i]
+ }else{
+   y=mix(first,last,(t-.5)/(duration-1.05))
+   // One complete cycle covers two rungs in this section.
+   const phase=entry[+down]/26-(y-first)/(short?24.4:27.6)
+   pose=mine.back_ladder_up[Math.floor(26*(phase-Math.floor(phase)))]
+ }
+ ctx.save();ctx.translate(s.x,y+1);ctx.scale(short?1:-1,1)
+ const scale=.189
+ ctx.drawImage(pose.img,pose.x*scale,pose.y*scale,pose.img.width*scale,pose.img.height*scale)
+ ctx.restore()
+}
+const scenes=[
+['00　蛛洞落口','沿老树的根脊下行。先从根须间看见西堰来管，落到桥头才看见整座井。'],
+['04　西岸入口','沿桥面向左通往拦栅。斜上方的管线来自 08 分流井，沿途可以追到它的源头。'],
+['01　总井桥','桥下长梯没入水中。远侧检修笼与门链分开，右方短梯的落脚面仍高于水面。'],
+['02　封水闸','上层干廊被闸板截住。沿两条直链向上看，轮轴在 28 上机房，门前短梯可以下行。'],
+['12　东侧栈道','从闸基前方的检修道向东。这里比主桥低约三个人高，和门后的外渠隔层。'],
+['01　两岸归来','演示省略两岸行程。桥和闸门保持原位，敞池水位从梯子中段退到脚下，深槽仍承压。'],
+['20　桥下旧梯','顺着同一架长梯下到池底。脚下是原来水面的倒影位置，向左从西侧桥墩前经过。'],
+['21　淤泥滩入口','桥墩背后的低洞只够蹲行。向西进入淤泥滩，再往下才是泄压的底阀。'],
+['02　回望封水闸','以原路折返演示开门前后。实际需经过底阀室与高渠，悬箱下降后闸板才会上升。'],
+['03　外渠','沿主桥原有高度通过。下方仍能看到先前通往东岸的检修道。']]
+// seconds, feet x/y, vertical field in world units, optical center, chapter
+const keys=[
+[0,124,188,310,276,179,0],[1,124,188,310,276,179,0],[2,170,222,325,292,205,0],[3,230,240,342,319,230,0],[4,284,265,364,355,244,0],[5,333,302,392,390,283,0],[6,382,351,416,422,318,0],[7,438,364,440,474,343,0],[8,498,392,465,522,359,0],[9,550,419,488,573,366,0],[10,624,443,520,645,376,1],[11,624,443,540,674,376,1],
+[16,954,443,752,964,397,2],[18,954,443,752,964,397,2],[24,1367,443,534,1424,365,3],[25.5,1464,443,392,1512,340,3],[27,1464,443,392,1512,340,3],[28.5,1367,443,416,1410,425,3],[31,1367,565,379,1457,493,4],[34,1560,565,368,1610,501,4],[37,1762,549,353,1668,497,4],[38,1762,549,353,1668,497,4],[41,1560,565,365,1564,500,4],[44,1367,565,405,1416,474,4],[46.5,1367,443,464,1345,429,4],[53,954,443,742,966,405,5],[55,954,443,742,966,405,5],[61,954,443,742,966,405,5],[63,954,443,552,954,509,6],[68,954,719,395,878,598,6],[72,687,716,366,620,610,6],[74,556,717,344,505,621,6],[76,428,716,315,369,635,7],[79,322,715,294,291,646,7],[84,146,713,280,250,653,7],[85,146,713,280,250,653,7],[93,428,716,315,369,635,7],[101,954,719,456,936,565,6],[106,954,443,620,1038,423,8],[113,1464,443,443,1510,363,8],[116,1464,443,443,1510,363,8],[121,1800,443,352,1670,389,9]]
+const stops=[0,10,17,26,37,56,68,84,114,121]
+let time=0,playing=false,wide=false,mark=false,override=null,target=null,phase=-1,last=0,water=590,ready=false
+$('seek').max=121;$('seek').value=time
+$('list').innerHTML=scenes.map(([s],i)=>'<button onclick="go('+i+')">'+s+'</button>').join('')
+function pause(){playing=false;target=null;$('play').textContent='播放长镜头'}
+function go(i){pause();override=null;target=stops[i]}
+$('play').onclick=()=>{if(playing){pause();return}target=null;override=null;if(time>=121){target=0;return}playing=true;$('play').textContent='暂停'}
+$('seek').oninput=e=>{pause();override=null;time=+e.target.value}
+$('level').onclick=()=>{pause();override=(override??water)<660?747:590;if(override===590&&time>61&&time<106)$('desc').textContent='高水位对照。此时池底不可通行，比例人物隐藏。'}
+$('mark').onclick=()=>{mark=!mark;$('mark').classList.toggle('on',mark)}
+$('wide').onclick=()=>{wide=!wide;canvas.width=wide?1983:1600;canvas.height=wide?793:900;$('stage').classList.toggle('wide',wide);$('wide').textContent=wide?'跟随镜头':'完整剖面'}
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()
+window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('play').click()}if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();pause();override=null;time=clamp(time+(e.code==='ArrowLeft'?-.26:.26),0,121)}}
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+// Surveyed contact points on the visible root crest, east step and mud.
+function profile(x,points){
+let j=0;while(j<points.length-2&&points[j+1][0]<x)j++
+let [a,b]=points[j],[c,d]=points[j+1]
+return mix(b,d,clamp((x-a)/(c-a)))}
+const crest=[177,192,200,209,215,223,224,229,229,232,234,234,235,238,244,256,276,280,283,286,302,306,308,309,318,327,339,356,361,365,368,367,364,362,367,367,373,378,389,395,408,408,413,417,418,421,423,427,429,433,437,442].map((v,i)=>[120+i*10,v])
+function sample(t){
+let j=0;while(j<keys.length-2&&keys[j+1][0]<=t)j++
+let a=keys[j],b=keys[j+1],dt=b[0]-a[0],u=clamp((t-a[0])/dt)
+function cam(k){let p=keys[Math.max(0,j-1)],n=keys[Math.min(j+2,keys.length-1)]
+let m=(b[k]-a[k])/dt
+function slope(v){return v*m<=0?0:2*m*v/(m+v)}
+let l=slope((a[k]-p[k])/(a[0]-p[0]||1)),r=slope((n[k]-b[k])/(n[0]-b[0]||1))
+return mix(a[k],b[k],smooth(u))+dt*u*(1-u)*((1-u)*l-u*r)}
+let x=mix(a[1],b[1],u),y=mix(a[2],b[2],u),h=cam(3)
+if(t<10)y=profile(x,crest)+1.6
+if(x>=1367&&y>=549&&t>=31&&t<=44)y=profile(x,[[1367,566],[1500,564],[1648,564],[1676,548],[1762,549]])
+if(t>=68&&t<=101)y=profile(x,[[146,713],[245,718],[380,719],[500,718],[578,718],[658,720],[717,719],[800,719],[881,714],[954,719]])
+return {x,y,h,cx:clamp(cam(4),h*8/9,1983-h*8/9),cy:clamp(cam(5),h/2,793-h/2),i:u===1?b[6]:a[6],dx:b[1]-a[1],dy:b[2]-a[2]}}
+const ref=document.createElement('canvas');ref.width=991;ref.height=397
+const rc=ref.getContext('2d')
+function actor(s){
+let climb=!s.dx&&s.dy,low=s.y>695&&s.x<445,dir=s.dx<0||(s.dx===0&&time>=37&&time<=85)
+if(climb)return minePose(s)
+let frames=clips[low?'low':s.dx?'run':'idle']
+let f=frames[Math.floor((dir?2100-s.x:s.x)/(low?52:79)*frames.length)%frames.length]
+let scale=low?.169:.194
+ctx.save();ctx.translate(s.x,s.y+1);ctx.scale(dir?1:-1,1)
+ctx.drawImage(f,-f.width*scale*.5,-f.height*scale,f.width*scale,f.height*scale)
+ctx.restore()
+}
+function basin(t){
+if(water>=744)return
+let y=Math.round(water),depth=749-y
+ctx.save()
+let shadow=ctx.createLinearGradient(0,662,0,736)
+for(let [pos,alpha] of [[0,0],[.33,.98],[.78,.98],[1,0]])shadow.addColorStop(pos,'rgba(4,4,4,'+clamp((737-y)/32)*alpha+')')
+ctx.fillStyle=shadow;ctx.fillRect(0,662,428,74)
+ctx.beginPath();ctx.moveTo(293,y);ctx.lineTo(1495,y);ctx.lineTo(1493,706);ctx.lineTo(1410,728);ctx.lineTo(390,735);ctx.lineTo(314,696);ctx.closePath();ctx.clip()
+let g=ctx.createLinearGradient(0,y,0,748);g.addColorStop(0,'#171819');g.addColorStop(1,'#030304')
+ctx.fillStyle=g;ctx.fillRect(285,y,1260,depth)
+ctx.globalAlpha=.39
+for(let i=0;i<depth;i+=2){let f=i/depth,k=Math.sin(t*1.4+i*.34)+.67*Math.cos(i*.87-t)+.31*Math.sin(i*2.78+t*2)
+ctx.globalAlpha=(.4+.055*k)*(1-f*.93)
+ctx.drawImage(ref,0,(y-i*.86+k*i*.028)*.5,991,1.6,k*(.4+i*.073),y+i,1983,2.1)}
+ctx.globalAlpha=.24;ctx.fillStyle='#a1a2a3';ctx.fillRect(303,y,1192,.8)
+ctx.restore()
+}
+function paint(now){
+let dt=clamp((now-last)/1000,0,.06);last=now
+if(playing){time=Math.min(121,time+dt);if(time>=121)pause()}
+if(target!==null){let diff=target-time;time+=Math.sign(diff)*Math.min(Math.abs(diff),dt*Math.min(9,1+Math.abs(diff)*2));if(time===target)target=null}
+let s=sample(time),z=wide?1:900/s.h
+let aim=override??mix(590,747,smooth((time-54)/6))
+water=mix(water,aim,1-Math.exp(-dt*5))
+ctx.setTransform(z,0,0,z,wide?0:800-s.cx*z,wide?0:450-s.cy*z)
+ctx.drawImage(base,0,0)
+let gate=62*(1-smooth((time-113.5)/2.3))
+ctx.drawImage(base,1519,256,135,125,1519,256+gate,135,125)
+if(gate>0){
+ctx.drawImage(base,1552,244,57,9,1519,256,135,gate+.5)
+for(let c of [1524,1625])ctx.drawImage(base,c,192,19,gate,c,256,19,gate)
+}
+basin(now/1000)
+if(s.y<=water+3||s.x>1495)actor(s)
+if(mark){
+ctx.save();ctx.font='16px system-ui';ctx.textAlign='center'
+for(let [x,y,txt] of [[205,250,'00  根脊'],[122,421,'04  西岸'],[610,186,'08  分流管'],[954,392,'01  总井桥'],[1367,553,'12  东栈道'],[1575,310,'02  封水闸'],[1790,435,'03  外渠'],[953,702,'20  旧梯'],[247,693,'21  低洞'],[1330,243,'27  检修笼'],[1600,154,'28  上机房 ↑']]){
+ctx.fillStyle='#deb98a';ctx.fillRect(x-1,y-31,1,31);ctx.fillRect(x-2,y-2,4,4);ctx.fillStyle='#0e1011e0';ctx.fillRect(x-56,y-58,112,27);ctx.fillStyle='#ebdbbd';ctx.fillText(txt,x,y-39)}
+ctx.restore()}
+ctx.resetTransform()
+if(!wide){
+const shade=ctx.createRadialGradient(800,432,270,800,432,955)
+shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.46)')
+ctx.fillStyle=shade;ctx.fillRect(0,0,1600,900)
+}
+if(phase!==s.i){phase=s.i;$('label').textContent=scenes[phase][0];Array.from($('list').children).forEach((b,i)=>b.classList.toggle('on',i===phase))}
+$('desc').textContent=s.y>water+3?'高水位对照。此时池底不可通行，比例人物隐藏。':scenes[phase][1]
+$('status').textContent=(water<593?'高水位':water>743?'低水位':'水位变化中')+'　/　人高占画幅 '+(3800/(wide?793:s.h)).toFixed(1)+'%　/　'+Math.floor(time)+' s'
+$('seek').value=time;requestAnimationFrame(paint)}
+Promise.all(images).then(()=>{prepareInk();rc.drawImage(base,0,0,991,397);ready=true;requestAnimationFrame(paint)}).catch(e=>{$('label').textContent='素材加载失败，请保留项目目录结构';console.error(e)})
+</script></html>

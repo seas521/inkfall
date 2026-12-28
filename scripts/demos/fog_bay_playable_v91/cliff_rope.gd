@@ -6,6 +6,10 @@ const RUNG_PITCH=90.*TRACK_SCALE
 const ANCHOR=Vector2(1290,369)
 const LENGTH=122.
 const LINKS=32
+const CATCH_TAKEOFF=140.
+const CATCH_CONTACT=147.
+const CATCH_RUNG_INDEX=10
+const CATCH_RUNG_Y=ANCHOR.y+100.*TRACK_SCALE+CATCH_RUNG_INDEX*RUNG_PITCH
 var nodes:=PackedVector2Array()
 var previous:=PackedVector2Array()
 var level
@@ -25,7 +29,6 @@ var exit_from:=Vector2.ZERO
 var catching:=false
 var catch_feet:=Vector2.ZERO
 var catch_boat:=Vector2.ZERO
-var catch_hand:=Vector2.ZERO
 var twist:=0.
 var twist_v:=0.
 var mounting:=false
@@ -40,7 +43,20 @@ func _ready()->void:
 func point(y:float)->Vector2:
  var u:float=clampf((y-ANCHOR.y)/LENGTH,0.,1.)*LINKS
  var i:int=mini(int(u),LINKS-1)
- return nodes[i].lerp(nodes[i+1],u-i) if not nodes.is_empty() else Vector2(ANCHOR.x,y)
+ return rail_center(i).lerp(rail_center(i+1),u-i) if not nodes.is_empty() else Vector2(ANCHOR.x,y)
+func rail_center(index:int)->Vector2:
+ # Apply the lateral swing along the whole ladder so the tip follows the
+ # rung instead of folding around a grip node teleported by the solver.
+ return nodes[index]+Vector2(sway*index/float(LINKS),0.)
+func catch_on_deck()->bool:
+ return catching and frame<=CATCH_TAKEOFF
+func catch_rung_hand()->Vector2:
+ var slope:=sin(CATCH_RUNG_INDEX*2.7)*.7+sin(twist)*5.
+ return point(CATCH_RUNG_Y)+Vector2(-5.,slope*10.3/14.5)
+func can_descend_from_bank()->bool:
+ if held or cooldown>0. or not level.player.is_on_floor():return false
+ var feet:Vector2=level.player.position+Vector2(6.5,27)
+ return absf(feet.x-1338.)<22. and absf(feet.y-level.ground_y(feet.x))<5.
 func step_rope(dt:float)->void:
  dt=minf(dt,1./30.)
  for i in range(1,nodes.size()):
@@ -48,68 +64,57 @@ func step_rope(dt:float)->void:
   var velocity:Vector2=(position-previous[i])*.978
   previous[i]=position
   nodes[i]+=velocity+Vector2(sin(time*.8+i*.19)*15.,470.)*dt*dt
- var grip_index:int=clampi(int(round((grip_y-ANCHOR.y)/LENGTH*LINKS)),1,LINKS)
  for iteration in 14:
   nodes[0]=ANCHOR
-  if held:
-   var target:Vector2=ANCHOR+Vector2(sway*(grip_index/float(LINKS)),grip_index*LENGTH/LINKS)
-   nodes[grip_index]=target
   for i in LINKS:
    var delta:Vector2=nodes[i+1]-nodes[i]
    var error:Vector2=delta*(1.-(LENGTH/LINKS)/maxf(delta.length(),.001))
-   var left_fixed:bool=i==0 or (held and i==grip_index)
-   var right_fixed:bool=held and i+1==grip_index
-   if left_fixed:nodes[i+1]-=error if not right_fixed else Vector2.ZERO
-   elif right_fixed:nodes[i]+=error
+   if i==0:nodes[i+1]-=error
    else:nodes[i]+=error*.5;nodes[i+1]-=error*.5
  nodes[0]=ANCHOR
 func begin_from_boat()->bool:
  var feet:Vector2=level.player.position+Vector2(6.5,27)
- var target:=point(ANCHOR.y+LENGTH-12.)+Vector2(-5.,0.)
+ var target:=catch_rung_hand()
  # A vertical catch is available only directly below the ladder. No auto-walk
  # or diagonal leap can cover the gap from farther back along the boat.
  if held or cooldown>0. or not level.is_riding() or absf(feet.x-(target.x+2.))>6.:return false
  held=true;catching=true;frame=128.;catch_feet=feet;catch_boat=level.crate.position
- catch_hand=target;grip_y=target.y;last_movement=0.;upward=true
+ grip_y=CATCH_RUNG_Y;last_movement=0.;upward=true
  source_origin=feet-track("feet")
  level.player.velocity=Vector2.ZERO;level.player.collision_mask=0
  level.dragging=false;level.fan_swing=0.;level.fan.visible=false
  return true
 func update_catch(dt:float)->void:
  frame=minf(159.,frame+24.*dt)
- if frame<=140.:
+ if catch_on_deck():
   # Feet remain planted on the boat throughout the recorded crouch.
   catch_feet+=level.crate.position-catch_boat;catch_boat=level.crate.position
   source_origin=catch_feet-track("feet")
- elif frame<147.:
+ elif frame<CATCH_CONTACT:
   var current:float=frame
-  frame=140.;var from_head:Vector2=catch_feet-track("feet")+track("eye")
-  frame=147.;var to_head:Vector2=catch_hand-track("hand")+track("eye")
+  frame=CATCH_TAKEOFF;var from_head:Vector2=catch_feet-track("feet")+track("eye")
+  frame=CATCH_CONTACT;var to_head:Vector2=catch_rung_hand()-track("hand")+track("eye")
   frame=current
-  var t:float=(frame-140.)/7.
+  var t:float=(frame-CATCH_TAKEOFF)/(CATCH_CONTACT-CATCH_TAKEOFF)
   var head:Vector2=from_head.lerp(to_head,t)+Vector2(0,-20.*t*(1.-t))
   source_origin=head-track("eye")
-  source_origin.x=catch_feet.x-track("feet").x
  else:
-  source_origin=catch_hand-track("hand")
-  source_origin.x=catch_feet.x-track("feet").x
+  source_origin=catch_rung_hand()-track("hand")
   sway_v-=dt*22.;twist_v+=dt*.7
  level.player.position=source_origin+track("feet")-Vector2(6.5,27)
  level.player.velocity=Vector2.ZERO
  if frame>=159.:
   catching=false;sway_v-=5.;twist_v+=.25
-  # Pin the caught hand at its actual contact rather than shifting the body.
-  catch_hand=source_origin+track("hand")
 func tick(dt:float)->bool:
  time+=dt;cooldown=maxf(0.,cooldown-dt)
- var old_sway:=sway
+ var old_grip_x:=point(grip_y).x
  var stepping:bool=held and not catching and not mounting and exit_time<0. and (Input.is_action_pressed("climb_up") or Input.is_action_pressed("climb_down"))
  var drive:float=sin(frame*TAU/26.)*80. if stepping else 0.
  sway_v+=(-sway*15.-sway_v*3.+drive)*dt;sway=clampf(sway+sway_v*dt,-7.,7.)
  twist_v+=(-twist*18.-twist_v*3.2+(sin(frame*TAU/26.)*2.5 if stepping else 0.))*dt
  twist=clampf(twist+twist_v*dt,-.22,.22)
- if held and not catching:source_origin.x+=(sway-old_sway)*clampf((grip_y-ANCHOR.y)/LENGTH,0.,1.)
  step_rope(dt)
+ if held and not catching:source_origin.x+=point(grip_y).x-old_grip_x
  queue_redraw()
  if catching:
   update_catch(dt)
@@ -131,15 +136,14 @@ func tick(dt:float)->bool:
    level.player.position.y=level.ground_y(feet.x)-27.
    level.facing=1.;level.actor.finish_rope_ladder()
   return true
- if not held and cooldown<=0. and level.player.is_on_floor() and Input.is_action_pressed("climb_down"):
+ if Input.is_action_pressed("climb_down") and can_descend_from_bank():
   var feet:Vector2=level.player.position+Vector2(6.5,27)
-  if absf(feet.x-1338.)<22. and absf(feet.y-level.ground_y(feet.x))<5.:
-   held=true;mounting=true;frame=10.;upward=false
-   level.player.collision_mask=0;level.player.velocity=Vector2.ZERO
-   level.actor.begin_rope_ladder();level.fan_swing=0.;level.dragging=false
-   transition_origin=feet-track("feet");source_origin=transition_origin
-   frame=42.;transition_target=Vector2(ANCHOR.x-5.,ANCHOR.y+100.*TRACK_SCALE)-track("hand");frame=10.
-   return true
+  held=true;mounting=true;frame=10.;upward=false
+  level.player.collision_mask=0;level.player.velocity=Vector2.ZERO
+  level.actor.begin_rope_ladder();level.fan_swing=0.;level.dragging=false
+  transition_origin=feet-track("feet");source_origin=transition_origin
+  frame=42.;transition_target=Vector2(ANCHOR.x-5.,ANCHOR.y+100.*TRACK_SCALE)-track("hand");frame=10.
+  return true
  var hand:Vector2=level.player.position+Vector2(6.5,3.)
  if not held:
   if cooldown<=0. and not level.player.is_on_floor() and not level.is_riding() and absf(hand.x-(point(hand.y).x-3.))<6. and absf(level.player.velocity.x)<12. and hand.y>ANCHOR.y+8. and hand.y<ANCHOR.y+LENGTH:
@@ -180,6 +184,11 @@ func tick(dt:float)->bool:
   exit_time=0.;return true
  if grip_y>ANCHOR.y+LENGTH-3.:
   source_origin.y-=grip_y-(ANCHOR.y+LENGTH-3.);grip_y=ANCHOR.y+LENGTH-3.
+  if movement>0.:
+   level.player.position=source_origin+track("feet")-Vector2(6.5,27)
+   held=false;cooldown=.5;level.player.collision_mask=3
+   level.player.velocity=Vector2.ZERO;level.actor.rotation=0.
+   return false
  # As on the original cliff ladder, the recorded hand/torso motion plays
  # around a fixed segment origin. Never cancel it by pinning every hand frame.
  level.player.position=source_origin+track("feet")-Vector2(6.5,27)
@@ -220,8 +229,8 @@ func _draw()->void:
   var wrap:=PackedVector2Array([Vector2(1319+side*2.,337+side*2.),Vector2(1315+side*3.,349),Vector2(1302+side*5.,355),Vector2(1294+side*5.,361),ANCHOR+Vector2(side*5.,0)])
   draw_polyline(wrap,Color(.035,.035,.035),1.8,true)
   for i in LINKS:
-   var a:Vector2=nodes[i]+Vector2(side*(5.*cos(twist)+.4*sin(i*.45)),0)
-   var b:Vector2=nodes[i+1]+Vector2(side*(5.*cos(twist)+.4*sin((i+1)*.45)),0)
+   var a:Vector2=rail_center(i)+Vector2(side*(5.*cos(twist)+.4*sin(i*.45)),0)
+   var b:Vector2=rail_center(i+1)+Vector2(side*(5.*cos(twist)+.4*sin((i+1)*.45)),0)
    var width:float=1.8+.25*sin(i*.61)+.16*sin(i*1.73)
    draw_line(a,b,Color(.04,.04,.04),width,true)
    if i%3==0:draw_line(a+Vector2(-.4,0),b+Vector2(.3,0),Color(.12,.12,.12),.5,true)

@@ -1,0 +1,194 @@
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-10 -15 1380 765" role="img" aria-label="倒星湖连续剖面路线">
+<style>
+#map{background:#111214;font-family:PingFang SC,Microsoft YaHei,sans-serif}
+#map .path{color:#73767a}
+#map .crouch path{stroke-dasharray:5 5}
+#map .lift{color:#f5f5f5;stroke-width:4}
+#map .gate{color:#ffa95f}
+#map .gate.open{color:#fff}
+#map .gate.open path+path{display:none}
+#map .node{fill:#d2d3d4}
+#map .node text{font-size:16px;paint-order:stroke;stroke:#111214;stroke-width:5px;text-anchor:middle}
+#map .ring{display:none}
+#map #n2,#map #n31{fill:#ffb87e}
+#map .node.seen{fill:white}
+#map .path.seen{color:#eeefef;stroke-width:2.5}
+#map .path.shut{color:#383a3e}
+#map .node.next{cursor:pointer;fill:white}
+#map .node.next .ring{display:block;stroke:#ccc;stroke-width:1}
+#map .node.next:hover,#map .node.now{fill:#ffb16a}
+#map .node.now .ring{display:block;stroke:#ffab61;stroke-width:3}
+#map .node.now text{font-weight:bold}
+</style>
+<g id="p0" class="path drop" fill="none" stroke-width="1.9"><path d="M545 23C556 51 520 55 539 87" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(539 53.5) rotate(121.70142966950573)" fill="currentColor" stroke="none"/></g>
+<g id="p1" class="path passage" fill="none" stroke-width="1.9"><path d="M539 87C577 120 522 120 542 157" stroke="currentColor"/></g>
+<g id="p2" class="path crouch" fill="none" stroke-width="1.9"><path d="M542 157C548 205 601 183 593 236" stroke="currentColor"/></g>
+<g id="p3" class="path passage" fill="none" stroke-width="1.9"><path d="M593 236C541 233 518 254 466 224" stroke="currentColor"/></g>
+<g id="p4" class="path passage" fill="none" stroke-width="1.9"><path d="M466 224C434 244 424 208 385 215" stroke="currentColor"/></g>
+<g id="p5" class="path passage" fill="none" stroke-width="1.9"><path d="M385 215C348 250 400 277 373 316" stroke="currentColor"/></g>
+<g id="p6" class="path passage" fill="none" stroke-width="1.9"><path d="M373 316C409 315 421 285 491 316" stroke="currentColor"/></g>
+<g id="p7" class="path passage" fill="none" stroke-width="1.9"><path d="M491 316C507 270 448 283 466 224" stroke="currentColor"/></g>
+<g id="p8" class="path drop" fill="none" stroke-width="1.9"><path d="M444 60C477 52 505 65 539 87" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(491.125 62.25) rotate(18.014693918205243)" fill="currentColor" stroke="none"/></g>
+<g id="p9" class="path passage" fill="none" stroke-width="1.9"><path d="M444 60C412 103 398 149 358 141" stroke="currentColor"/></g>
+<g id="p10" class="path passage" fill="none" stroke-width="1.9"><path d="M358 141C344 171 399 185 385 215" stroke="currentColor"/></g>
+<g id="p11" class="path crouch" fill="none" stroke-width="1.9"><path d="M444 60C473 149 420 179 466 224" stroke="currentColor"/></g>
+<g id="p12" class="path passage" fill="none" stroke-width="1.9"><path d="M358 141C318 132 359 83 340 63" stroke="currentColor"/></g>
+<g id="p13" class="path passage" fill="none" stroke-width="1.9"><path d="M491 316C515 343 544 310 583 329" stroke="currentColor"/></g>
+<g id="p14" class="path passage" fill="none" stroke-width="1.9"><path d="M593 236C622 267 564 288 583 329" stroke="currentColor"/></g>
+<g id="p15" class="path passage" fill="none" stroke-width="1.9"><path d="M583 329C634 316 640 366 705 352" stroke="currentColor"/></g>
+<g id="p16" class="path crouch" fill="none" stroke-width="1.9"><path d="M583 329C594 376 545 372 552 413" stroke="currentColor"/></g>
+<g id="p17" class="path passage" fill="none" stroke-width="1.9"><path d="M552 413C598 417 589 470 646 470" stroke="currentColor"/></g>
+<g id="p18" class="path passage" fill="none" stroke-width="1.9"><path d="M646 470C687 479 735 437 780 460" stroke="currentColor"/></g>
+<g id="p19" class="path passage" fill="none" stroke-width="1.9"><path d="M780 460C772 427 822 423 809 373" stroke="currentColor"/></g>
+<g id="p20" class="path passage" fill="none" stroke-width="1.9"><path d="M809 373C762 382 757 341 705 352" stroke="currentColor"/></g>
+<g id="p21" class="path passage" fill="none" stroke-width="1.9"><path d="M552 413C512 419 484 395 450 422" stroke="currentColor"/></g>
+<g id="p22" class="path passage" fill="none" stroke-width="1.9"><path d="M450 422C414 431 407 475 359 468" stroke="currentColor"/></g>
+<g id="p23" class="path passage" fill="none" stroke-width="1.9"><path d="M450 422C496 468 550 493 646 470" stroke="currentColor"/></g>
+<g id="p24" class="path passage" fill="none" stroke-width="1.9"><path d="M780 460C812 488 856 452 890 479" stroke="currentColor"/></g>
+<g id="p25" class="path passage" fill="none" stroke-width="1.9"><path d="M890 479C962 477 932 423 953 390" stroke="currentColor"/></g>
+<g id="p26" class="path crouch" fill="none" stroke-width="1.9"><path d="M953 390C909 398 856 355 809 373" stroke="currentColor"/></g>
+<g id="p27" class="path passage" fill="none" stroke-width="1.9"><path d="M953 390C999 379 957 334 979 299" stroke="currentColor"/></g>
+<g id="p28" class="path lift" fill="none" stroke-width="1.9"><path d="M705 352C684 291 745 306 723 236" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(714.375 297.375) rotate(-51.96825674137854)" fill="currentColor" stroke="none"/></g>
+<g id="p29" class="path passage" fill="none" stroke-width="1.9"><path d="M723 236C757 238 790 215 824 221" stroke="currentColor"/></g>
+<g id="p30" class="path passage" fill="none" stroke-width="1.9"><path d="M824 221C856 200 897 240 924 227" stroke="currentColor"/></g>
+<g id="p31" class="path passage" fill="none" stroke-width="1.9"><path d="M924 227C959 219 1007 208 997 158" stroke="currentColor"/></g>
+<g id="p32" class="path passage" fill="none" stroke-width="1.9"><path d="M997 158C955 169 955 110 901 116" stroke="currentColor"/></g>
+<g id="p33" class="path crouch" fill="none" stroke-width="1.9"><path d="M824 221C858 185 877 170 901 116" stroke="currentColor"/></g>
+<g id="p34" class="path passage" fill="none" stroke-width="1.9"><path d="M924 227C897 191 944 157 901 116" stroke="currentColor"/></g>
+<g id="p35" class="path passage" fill="none" stroke-width="1.9"><path d="M901 116C853 107 832 151 787 135" stroke="currentColor"/></g>
+<g id="p36" class="path passage" fill="none" stroke-width="1.9"><path d="M787 135C743 137 721 98 681 105" stroke="currentColor"/></g>
+<g id="p37" class="path drop" fill="none" stroke-width="1.9"><path d="M681 105C640 128 608 122 542 157" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(620.875 126.5) rotate(164.94352857261205)" fill="currentColor" stroke="none"/></g>
+<g id="p38" class="path passage" fill="none" stroke-width="1.9"><path d="M681 105C704 87 685 63 718 41" stroke="currentColor"/></g>
+<g id="p39" class="path passage" fill="none" stroke-width="1.9"><path d="M718 41C780 20 811 67 867 42" stroke="currentColor"/></g>
+<g id="p40" class="path gate" fill="none" stroke-width="1.9"><path d="M542 157C579 163 601 193 639 181" stroke="currentColor"/><path d="M-4 -7V7M0 -7V7M4 -7V7" transform="translate(590.125 175.75) rotate(24.4076686677801)" stroke="currentColor"/></g>
+<g id="p41" class="path passage" fill="none" stroke-width="1.9"><path d="M681 105C615 105 658 72 628 48" stroke="currentColor"/></g>
+<g id="p42" class="path drop" fill="none" stroke-width="1.9"><path d="M867 42C866 70 910 61 901 116" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(887 68.875) rotate(39.8055710922652)" fill="currentColor" stroke="none"/></g>
+<g id="p43" class="path passage" fill="none" stroke-width="1.9"><path d="M358 141C327 162 294 142 266 158" stroke="currentColor"/></g>
+<g id="p44" class="path passage" fill="none" stroke-width="1.9"><path d="M266 158C246 131 212 137 194 115" stroke="currentColor"/></g>
+<g id="p45" class="path passage" fill="none" stroke-width="1.9"><path d="M194 115C158 106 151 68 121 58" stroke="currentColor"/></g>
+<g id="p46" class="path passage" fill="none" stroke-width="1.9"><path d="M121 58C80 72 75 116 42 130" stroke="currentColor"/></g>
+<g id="p47" class="path passage" fill="none" stroke-width="1.9"><path d="M42 130C90 145 97 195 136 210" stroke="currentColor"/></g>
+<g id="p48" class="path drop" fill="none" stroke-width="1.9"><path d="M194 115C157 141 165 186 136 210" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(162 163.25) rotate(109.65382405805333)" fill="currentColor" stroke="none"/></g>
+<g id="p49" class="path crouch" fill="none" stroke-width="1.9"><path d="M266 158C271 202 233 225 234 262" stroke="currentColor"/></g>
+<g id="p50" class="path passage" fill="none" stroke-width="1.9"><path d="M234 262C206 227 162 237 136 210" stroke="currentColor"/></g>
+<g id="p51" class="path passage" fill="none" stroke-width="1.9"><path d="M136 210C149 272 98 312 105 365" stroke="currentColor"/></g>
+<g id="p52" class="path passage" fill="none" stroke-width="1.9"><path d="M42 130C21 185 63 228 49 275" stroke="currentColor"/></g>
+<g id="p53" class="path passage" fill="none" stroke-width="1.9"><path d="M49 275C84 299 77 342 105 365" stroke="currentColor"/></g>
+<g id="p54" class="path passage" fill="none" stroke-width="1.9"><path d="M105 365C142 383 176 357 208 288" stroke="currentColor"/></g>
+<g id="p55" class="path drop" fill="none" stroke-width="1.9"><path d="M208 288C260 282 326 313 373 316" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(292.375 298.625) rotate(14.327674217664885)" fill="currentColor" stroke="none"/></g>
+<g id="p56" class="path passage" fill="none" stroke-width="1.9"><path d="M105 365C76 387 83 424 60 444" stroke="currentColor"/></g>
+<g id="p57" class="path passage" fill="none" stroke-width="1.9"><path d="M60 444C112 431 147 473 191 466" stroke="currentColor"/></g>
+<g id="p58" class="path passage" fill="none" stroke-width="1.9"><path d="M191 466C213 433 192 399 208 288" stroke="currentColor"/></g>
+<g id="p59" class="path passage" fill="none" stroke-width="1.9"><path d="M60 444C82 465 73 496 90 515" stroke="currentColor"/></g>
+<g id="p60" class="path crouch" fill="none" stroke-width="1.9"><path d="M90 515C135 513 153 471 191 466" stroke="currentColor"/></g>
+<g id="p61" class="path passage" fill="none" stroke-width="1.9"><path d="M359 468C381 513 349 553 364 592" stroke="currentColor"/></g>
+<g id="p62" class="path passage" fill="none" stroke-width="1.9"><path d="M364 592C399 586 410 551 439 544" stroke="currentColor"/></g>
+<g id="p63" class="path passage" fill="none" stroke-width="1.9"><path d="M439 544C478 545 494 581 526 585" stroke="currentColor"/></g>
+<g id="p64" class="path passage" fill="none" stroke-width="1.9"><path d="M364 592C381 638 431 643 448 680" stroke="currentColor"/></g>
+<g id="p65" class="path crouch" fill="none" stroke-width="1.9"><path d="M448 680C462 632 511 624 526 585" stroke="currentColor"/></g>
+<g id="p66" class="path passage" fill="none" stroke-width="1.9"><path d="M448 680C395 665 357 707 312 697" stroke="currentColor"/></g>
+<g id="p67" class="path passage" fill="none" stroke-width="1.9"><path d="M448 680C511 654 563 701 617 683" stroke="currentColor"/></g>
+<g id="p68" class="path passage" fill="none" stroke-width="1.9"><path d="M526 585C591 602 635 550 690 560" stroke="currentColor"/></g>
+<g id="p69" class="path passage" fill="none" stroke-width="1.9"><path d="M690 560C683 617 627 636 617 683" stroke="currentColor"/></g>
+<g id="p70" class="path passage" fill="none" stroke-width="1.9"><path d="M617 683C688 693 728 632 788 635" stroke="currentColor"/></g>
+<g id="p71" class="path passage" fill="none" stroke-width="1.9"><path d="M788 635C816 601 859 612 885 585" stroke="currentColor"/></g>
+<g id="p72" class="path passage" fill="none" stroke-width="1.9"><path d="M885 585C817 545 750 589 690 560" stroke="currentColor"/></g>
+<g id="p73" class="path passage" fill="none" stroke-width="1.9"><path d="M885 585C929 601 933 649 968 665" stroke="currentColor"/></g>
+<g id="p74" class="path passage" fill="none" stroke-width="1.9"><path d="M968 665C1010 637 1003 586 1037 560" stroke="currentColor"/></g>
+<g id="p75" class="path crouch" fill="none" stroke-width="1.9"><path d="M1037 560C985 594 931 560 885 585" stroke="currentColor"/></g>
+<g id="p76" class="path passage" fill="none" stroke-width="1.9"><path d="M1037 560C1047 608 1096 620 1108 659" stroke="currentColor"/></g>
+<g id="p77" class="path passage" fill="none" stroke-width="1.9"><path d="M968 665C1019 640 1064 676 1108 659" stroke="currentColor"/></g>
+<g id="p78" class="path passage" fill="none" stroke-width="1.9"><path d="M885 585C904 547 877 512 890 479" stroke="currentColor"/></g>
+<g id="p79" class="path drop" fill="none" stroke-width="1.9"><path d="M646 470C677 496 666 536 690 560" stroke="currentColor"/><path d="M-6 -5L6 0L-6 5Z" transform="translate(670.625 515.75) rotate(75.75653942645218)" fill="currentColor" stroke="none"/></g>
+<g id="p80" class="path passage" fill="none" stroke-width="1.9"><path d="M997 158C1030 184 1069 165 1098 184" stroke="currentColor"/></g>
+<g id="p81" class="path passage" fill="none" stroke-width="1.9"><path d="M1098 184C1082 143 1113 111 1102 76" stroke="currentColor"/></g>
+<g id="p82" class="path passage" fill="none" stroke-width="1.9"><path d="M1102 76C1146 81 1170 43 1207 44" stroke="currentColor"/></g>
+<g id="p83" class="path passage" fill="none" stroke-width="1.9"><path d="M1207 44C1245 56 1250 96 1281 109" stroke="currentColor"/></g>
+<g id="p84" class="path passage" fill="none" stroke-width="1.9"><path d="M1281 109C1238 123 1232 168 1197 182" stroke="currentColor"/></g>
+<g id="p85" class="path passage" fill="none" stroke-width="1.9"><path d="M1197 182C1161 199 1129 172 1098 184" stroke="currentColor"/></g>
+<g id="p86" class="path passage" fill="none" stroke-width="1.9"><path d="M1098 184C1079 220 1104 253 1091 284" stroke="currentColor"/></g>
+<g id="p87" class="path passage" fill="none" stroke-width="1.9"><path d="M1091 284C1135 286 1153 327 1190 331" stroke="currentColor"/></g>
+<g id="p88" class="path crouch" fill="none" stroke-width="1.9"><path d="M1190 331C1216 277 1178 229 1197 182" stroke="currentColor"/></g>
+<g id="p89" class="path passage" fill="none" stroke-width="1.9"><path d="M1197 182C1248 197 1257 250 1298 265" stroke="currentColor"/></g>
+<g id="p90" class="path passage" fill="none" stroke-width="1.9"><path d="M1281 109C1262 169 1310 213 1298 265" stroke="currentColor"/></g>
+<g id="p91" class="path passage" fill="none" stroke-width="1.9"><path d="M1298 265C1313 320 1269 357 1278 404" stroke="currentColor"/></g>
+<g id="p92" class="path passage" fill="none" stroke-width="1.9"><path d="M1278 404C1223 401 1196 451 1150 452" stroke="currentColor"/></g>
+<g id="p93" class="path passage" fill="none" stroke-width="1.9"><path d="M1150 452C1107 456 1085 418 1049 418" stroke="currentColor"/></g>
+<g id="p94" class="path passage" fill="none" stroke-width="1.9"><path d="M1049 418C1086 375 1063 322 1091 284" stroke="currentColor"/></g>
+<g id="p95" class="path passage" fill="none" stroke-width="1.9"><path d="M1190 331C1195 382 1149 409 1150 452" stroke="currentColor"/></g>
+<g id="p96" class="path passage" fill="none" stroke-width="1.9"><path d="M1278 404C1273 459 1321 488 1320 535" stroke="currentColor"/></g>
+<g id="p97" class="path crouch" fill="none" stroke-width="1.9"><path d="M1150 452C1226 456 1256 527 1320 535" stroke="currentColor"/></g>
+<g class="node" id="n0" transform="translate(545 23)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="5" x="35">蛛洞</text></g>
+<g class="node" id="n1" transform="translate(539 87)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="4" x="46">落根坡</text></g>
+<g class="node" id="n2" transform="translate(542 157)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="3" x="-46">三萼门</text></g>
+<g class="node" id="n3" transform="translate(593 236)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">倒星湖</text></g>
+<g class="node" id="n4" transform="translate(466 224)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">回水湾</text></g>
+<g class="node" id="n5" transform="translate(385 215)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">沉叶</text></g>
+<g class="node" id="n6" transform="translate(373 316)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">泄水喉</text></g>
+<g class="node" id="n7" transform="translate(491 316)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">干廊</text></g>
+<g class="node" id="n8" transform="translate(444 60)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">滴露</text></g>
+<g class="node" id="n9" transform="translate(358 141)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">叶舟滩</text></g>
+<g class="node" id="n10" transform="translate(340 63)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">蜕壳</text></g>
+<g class="node" id="n11" transform="translate(583 329)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">旧岸</text></g>
+<g class="node" id="n12" transform="translate(705 352)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">舟花</text></g>
+<g class="node" id="n13" transform="translate(552 413)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">泥隙</text></g>
+<g class="node" id="n14" transform="translate(646 470)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">根底</text></g>
+<g class="node" id="n15" transform="translate(780 460)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">缠根</text></g>
+<g class="node" id="n16" transform="translate(809 373)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">空腔</text></g>
+<g class="node" id="n17" transform="translate(450 422)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">盲溪</text></g>
+<g class="node" id="n18" transform="translate(359 468)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">鲸骨</text></g>
+<g class="node" id="n19" transform="translate(890 479)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">沉井</text></g>
+<g class="node" id="n20" transform="translate(953 390)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">回音</text></g>
+<g class="node" id="n21" transform="translate(979 299)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">瀑后</text></g>
+<g class="node" id="n22" transform="translate(723 236)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="25" x="0">浮萼</text></g>
+<g class="node" id="n23" transform="translate(824 221)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">东岸</text></g>
+<g class="node" id="n24" transform="translate(924 227)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">风隙</text></g>
+<g class="node" id="n25" transform="translate(997 158)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">螺梯</text></g>
+<g class="node" id="n26" transform="translate(901 116)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">蛾巢</text></g>
+<g class="node" id="n27" transform="translate(787 135)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">垂铃</text></g>
+<g class="node" id="n28" transform="translate(681 105)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">花冠</text></g>
+<g class="node" id="n29" transform="translate(718 41)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">星背</text></g>
+<g class="node" id="n30" transform="translate(867 42)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">根桥</text></g>
+<g class="node" id="n31" transform="translate(639 181)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="6" x="26">门外</text></g>
+<g class="node" id="n32" transform="translate(628 48)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">旧巢</text></g>
+<g class="node" id="n33" transform="translate(266 158)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">芦管</text></g>
+<g class="node" id="n34" transform="translate(194 115)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">倒雨</text></g>
+<g class="node" id="n35" transform="translate(121 58)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">伞冠</text></g>
+<g class="node" id="n36" transform="translate(42 130)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="4" x="36">漏斗</text></g>
+<g class="node" id="n37" transform="translate(136 210)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">承露叶</text></g>
+<g class="node" id="n38" transform="translate(234 262)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">齿蕨</text></g>
+<g class="node" id="n39" transform="translate(49 275)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="23" x="-4">苔井</text></g>
+<g class="node" id="n40" transform="translate(105 365)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">双瓢</text></g>
+<g class="node" id="n41" transform="translate(208 288)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="0" x="33">根闸</text></g>
+<g class="node" id="n42" transform="translate(60 444)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">盲鱼</text></g>
+<g class="node" id="n43" transform="translate(191 466)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">弧廊</text></g>
+<g class="node" id="n44" transform="translate(90 515)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">旧渡</text></g>
+<g class="node" id="n45" transform="translate(364 592)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">鲸口</text></g>
+<g class="node" id="n46" transform="translate(439 544)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">舌桥</text></g>
+<g class="node" id="n47" transform="translate(526 585)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">肋庭</text></g>
+<g class="node" id="n48" transform="translate(448 680)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="25" x="0">空肺</text></g>
+<g class="node" id="n49" transform="translate(617 683)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="25" x="0">风囊</text></g>
+<g class="node" id="n50" transform="translate(690 560)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">折脊</text></g>
+<g class="node" id="n51" transform="translate(788 635)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">鳍帆</text></g>
+<g class="node" id="n52" transform="translate(885 585)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">盐床</text></g>
+<g class="node" id="n53" transform="translate(968 665)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="25" x="0">尾骨</text></g>
+<g class="node" id="n54" transform="translate(1037 560)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">白沙</text></g>
+<g class="node" id="n55" transform="translate(1108 659)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="25" x="0">潮痕</text></g>
+<g class="node" id="n56" transform="translate(312 697)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="25" x="0">鲸耳</text></g>
+<g class="node" id="n57" transform="translate(1098 184)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="27" x="0">纱廊</text></g>
+<g class="node" id="n58" transform="translate(1102 76)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">空茧</text></g>
+<g class="node" id="n59" transform="translate(1207 44)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">蛾窗</text></g>
+<g class="node" id="n60" transform="translate(1281 109)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="-15" x="0">冷泉</text></g>
+<g class="node" id="n61" transform="translate(1197 182)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">灯蕊</text></g>
+<g class="node" id="n62" transform="translate(1091 284)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">鳞池</text></g>
+<g class="node" id="n63" transform="translate(1190 331)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">叠翅</text></g>
+<g class="node" id="n64" transform="translate(1298 265)"><circle class="ring" r="12" fill="none"/><circle r="5"/><text y="-15" x="0">蚀月</text></g>
+<g class="node" id="n65" transform="translate(1278 404)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">白蛾庭</text></g>
+<g class="node" id="n66" transform="translate(1150 452)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">绒井</text></g>
+<g class="node" id="n67" transform="translate(1049 418)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">蜕道</text></g>
+<g class="node" id="n68" transform="translate(1320 535)"><circle class="ring" r="12" fill="none"/><path d="M0 -7L7 0L0 7L-7 0Z"/><text y="27" x="0">星冢</text></g>
+<g font-size="15" fill="#bbb" transform="translate(24 608)">
+<text>◇　可改变环境的位置</text>
+<text y="28">┄　低姿穿行　　▸　单向</text>
+<text y="56">━　舟花上浮　　Ⅲ　根门</text>
+</g></svg>

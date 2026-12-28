@@ -1,0 +1,210 @@
+extends SceneTree
+var g
+var frames:=0
+var last:=Vector2.ZERO
+var biggest:=0.0
+
+func _initialize():
+	call_deferred("run")
+func _physics_process(_dt):
+	frames+=1
+	if frames>105000:
+		print("timeout ",g.feet,g.lane,g.prompt())
+		quit(1)
+	if is_instance_valid(g):
+		if frames>5: biggest=maxf(biggest,last.distance_to(g.camera.position))
+		last=g.camera.position
+		if g.grounded and not g.climbing and not g.flying and g.shaft.is_empty():
+			var h=g.world.height(g.lane,g.feet.x) if g.lane else g.floor_at(g.deck)
+			if absf(g.feet.y-h)>1:
+				print("bad feet ",g.feet," ",h," ",g.lane);quit(1)
+	return false
+func wait(n=2):
+	for j in n: await physics_frame
+func go(x):
+	var s=signf(x-g.feet.x)
+	var key="move_right" if s>0 else "move_left"
+	Input.action_press(key)
+	var pos:=0.0
+	var halt:=0
+	while (x-g.feet.x)*s>9:
+		if g.low_at(g.feet.x,65):Input.action_press("climb_down")
+		else: Input.action_release("climb_down")
+		await physics_frame
+		halt=halt+1 if pos==g.feet.x else 0
+		pos=g.feet.x
+		if halt>50:
+			print("stuck ",g.feet," target ",x," lane ",g.lane," ",g.deck," ",g.prompt());quit(1);return
+	Input.action_release(key)
+	Input.action_release("climb_down")
+	await wait(19)
+func press(key="interact",n=3):
+	Input.action_press(key)
+	await wait(n)
+	Input.action_release(key)
+	await wait()
+func shot(id):
+	print(id," ",g.feet," ",g.lane," ",g.prompt()," ",frames)
+
+func ladder(key):
+	Input.action_press(key)
+	await wait(4)
+	while g.climbing or not g.shaft.is_empty(): await physics_frame
+	Input.action_release(key)
+	await wait()
+func via(x,up=false):
+	await go(x)
+	await ladder("climb_up" if up else "climb_down")
+func run():
+	g=load("res://scenes/demos/labyrinth.tscn").instantiate()
+	root.add_child(g)
+	await wait(20)
+	await shot("start")
+	await via(-1380)
+	await via(-1020)
+	await go(-855)
+	await shot("seal")
+	assert(not g.open("exit") and not g.open("down"))
+	await via(-780)
+	await go(0)
+	await shot("mill")
+	await via(-3100)
+	await go(-3210)
+	await via(-3100,true)
+	await via(-2940,true)
+	await go(-2830)
+	await via(-5130,true)
+	await via(-10040)
+	await go(-6940)
+	await via(-6770,true)
+	await via(-8310)
+	await via(-10410)
+	await go(-9100)
+	await via(-10020)
+	await via(-10220)
+	await go(-9830)
+	await shot("west")
+	await via(-7900,true)
+	await via(-7490,true)
+	await go(-7550)
+	await press()
+	assert(g.riding)
+	while g.riding: await physics_frame
+	await shot("cart")
+	assert(g.cart_x==-5570)
+	await via(-5480)
+	await via(-4760,true)
+	await go(-1380)
+	await press()
+	await go(-1150)
+	await press()
+	await go(-198)
+	await ladder("climb_down")
+	await via(4940,true)
+	await via(7970)
+	await go(9450)
+	await via(9260,true)
+	await go(9450)
+	await via(7750,true)
+	await via(11200)
+	await via(11270)
+	await go(10820)
+	for layer in [36,34]:
+		await press()
+		assert(g.soaring)
+		while g.soaring: await physics_frame
+		await shot("lift")
+		assert(g.lane==layer)
+	await via(11200)
+	await via(11270)
+	await via(11450)
+	await go(11580)
+	await shot("east")
+	await via(11450,true)
+	await via(5620,true)
+	await go(988)
+	await press()
+	await go(1460)
+	await press("interact",154)
+	await go(1590)
+	await press()
+	await go(1280)
+	await ladder("climb_down")
+	await go(-198)
+	await ladder("climb_up")
+	await go(0)
+	await shot("before")
+	await press("interact",156)
+	var y=g.drop
+	await wait(38)
+	if g.drop!=y: print("creep");quit(1);return
+	await shot("half")
+	await press("interact",173)
+	await shot("after")
+	await go(-198)
+	await ladder("climb_down")
+	await go(-352)
+	await press()
+	await go(-668)
+	Input.action_press("interact")
+	await press("move_left",180)
+	Input.action_release("interact")
+	await go(320)
+	await shot("bridge")
+	await go(1130)
+	await ladder("climb_up")
+	await go(328)
+	await ladder("climb_up")
+	await press()
+	await press("climb_up",230)
+	await shot("roof")
+	assert(not g.open("ridge") and not g.open("exit"))
+	await ladder("climb_down")
+	await ladder("climb_down")
+	await go(1130)
+	await ladder("climb_down")
+	await via(4960,true)
+	await via(4960)
+	await via(2300)
+	await go(-840)
+	await via(4100)
+	await via(5670)
+	await go(6660)
+	await shot("mine")
+	await via(4700,true)
+	await go(-2100)
+	await via(3760)
+	await go(-5950)
+	await via(-5210,true)
+	await go(-3050)
+	assert(g.lane==48)
+	await go(-5100)
+	await shot("bone")
+	await via(-4960,true)
+	await via(-1650,true)
+	await go(0)
+	await ladder_at(-198,"climb_down")
+	await ladder_at(1130,"climb_up")
+	await ladder_at(328,"climb_up")
+	await ladder("climb_up")
+	await via(2050)
+	await via(4940,true)
+	await go(1600)
+	await shot("ridge")
+	assert(g.open("exit"))
+	await via(1120,true)
+	await go(-460)
+	assert(g.secret)
+	await via(1120)
+	await via(1890,true)
+	await via(4600)
+	await via(-305)
+	await go(685)
+	await shot("exit")
+	print("FINISH ",g.finished," frames ",frames," cam ",biggest," ",g.seen.keys())
+	for i in 69:
+		if not g.seen.has(i): print("miss ",i)
+	quit(0 if g.finished and g.seen.size()==69 else 1)
+func ladder_at(x,key):
+	await go(x)
+	await ladder(key)

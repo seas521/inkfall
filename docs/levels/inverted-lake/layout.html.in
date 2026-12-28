@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倒星湖 · 三萼门 | 墨坠</title>
+<style>
+*{box-sizing:border-box}
+body{background:#090a0b;color:#eeede9;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:0 auto;max-width:1900px;padding:1.6vw 2.5vw}
+header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:18px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC",serif;letter-spacing:.12em;font-size:28px}
+small,.muted,footer{font-size:13px;color:#aaa}small{letter-spacing:.12em}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{border:1px solid #393939;background:#17181a;border-radius:5px;padding:7px 12px;text-align:left}
+button:hover:enabled{border-color:white;background:#292929}
+button:disabled{cursor:default;color:#666}
+#demo,.act{color:#ffbd84;border-color:#795637}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,25vw,400px);gap:1.6vw;align-items:start}
+section,aside{border:1px solid #2b2d30;border-radius:8px;overflow:hidden;background:#111214}
+.bar,.body{padding:14px 18px}.bar{border-bottom:1px solid #292a2c}
+#art{display:block;width:100%;aspect-ratio:2.2;object-fit:cover}
+#map{display:block;width:100%}
+#scroll{overflow:auto}#scroll.zoom #map{min-width:1500px}
+#notice{min-height:64px;color:#e1ded9;margin:8px 0 12px}
+#go,#do{display:grid;gap:7px}
+#go{grid-template-columns:1fr 1fr}
+#go button{display:flex;align-items:center;justify-content:space-between;gap:4px}
+h3{font-size:13px;font-weight:400;color:#aaa;letter-spacing:.1em;margin:12px 0 6px}
+#barrier{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2b2d30}
+.flower{display:flex;align-items:center;gap:10px;padding:15px;border-right:1px solid #2b2d30;color:#aaa}
+.flower svg{width:40px;flex-shrink:0}
+.flower.on{color:white;background:radial-gradient(ellipse at 20% center,#323437,transparent 63%)}
+.flower.on svg{filter:drop-shadow(0 0 5px #fff8)}
+#locked p{margin-top:10px;font-size:13px;color:#aaa}
+#locked b{color:#ddd;font-weight:400}
+footer{padding-top:16px}#log{margin-top:8px;max-height:90px;overflow:auto}
+details{border-top:1px solid #2b2d30}summary{cursor:pointer}
+@media(max-width:1050px){main{grid-template-columns:1fr}#art{width:35%;float:right;margin:15px}#scroll #map{min-width:900px}}
+@media(max-width:640px){body{padding:14px}.flower{padding:7px;display:block;font-size:12px}.flower svg{width:26px}#art{width:38%}#scroll #map{min-width:1140px}h1,h2{font-size:22px}button{padding:6px 8px}}
+</style>
+<header><div><small>墨坠　 /　地下世界　 02</small><h1>倒星湖 · 三萼门</h1></div>
+<nav><button id="reset">重新开始</button><button id="undo">退一步</button><button id="step">推演下一步</button><button id="demo">自动推演</button></nav></header>
+<main>
+<section>
+<div class="bar row"><span id="stats"></span><nav><span class="muted">白线为足迹　圆环可前往</span><button id="zoom">放大地图</button></nav></div>
+<div id="scroll"><!--map--></div>
+<div id="barrier"></div>
+<details class="body"><summary>推演记录</summary><div class="muted" id="log"></div></details>
+</section>
+<aside>
+<img id="art" src="01-lake.png" alt="所在区域的概念稿">
+<div class="body">
+<div class="row"><h2 id="name"></h2><small id="water"></small></div>
+<p id="notice" aria-live="polite"></p>
+<div id="do"></div>
+<h3 id="ways">相邻通道</h3><div id="go"></div><div id="locked"></div>
+</div>
+</aside></main>
+<footer><span>路线推演　 /　点击相邻地点或尝试现场动作。自动推演会演示一种解法，可随时暂停接手。</span><a href="routes.svg" target="_blank">查看完整剖面 ↗</a></footer>
+<!--code-->
+</html>

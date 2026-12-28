@@ -8,13 +8,21 @@ const DISPLAY:=0.42*Pose.HOOD_VISUAL_SCALE
 # The up-take was filmed with a larger body than the down-take. Normalize
 # its full silhouette and hand-to-feet tracking together, never the camera.
 const UP_BODY_SCALE:=0.82
-const LENGTH:=340.0
-const MIN_GRIP:=110.0
+@export var swing_body_radius := 0.0
+@export var keep_grip_pose := false
+@export var actor_size := 1.0
+@export var touch_response := Vector2.ONE
+@export var rope_length:=340.0
+@export var minimum_grip:=110.0
+@export var require_grab_input:=false
+@export var monochrome_actor := false
+@export var body_to_feet := Vector2(13,54)
 const CLIMB_SPEED:=62.0
-var grip:=MIN_GRIP
+var grip:=110.0
 var climb_pose:=true
 var climb_phase:=0.0
 var climbing_up:=false
+@export var loaded_straightening := 24.0
 const FIBER_COUNT:=40
 const GRAVITY:=850.0
 var fibers:=PackedVector2Array()
@@ -55,7 +63,7 @@ func _ready()->void:
 func _prepare_fibers()->void:
 	if not fibers.is_empty():return
 	var a:=anchor()
-	for i in FIBER_COUNT+1:fibers.append(a+Vector2(0,(LENGTH+28.0)*i/FIBER_COUNT))
+	for i in FIBER_COUNT+1:fibers.append(a+Vector2(0,(rope_length+28.0)*i/FIBER_COUNT))
 	fiber_previous=fibers.duplicate()
 	_rebuild_strands()
 
@@ -63,7 +71,7 @@ func _rebuild_strands()->void:
 	rope_points.clear()
 	tail_points.clear()
 	for i in LINKS+1:rope_points.append(_sample_fiber(grip*i/LINKS))
-	for i in 9:tail_points.append(_sample_fiber(grip+(LENGTH+28.0-grip)*i/8.0))
+	for i in 9:tail_points.append(_sample_fiber(grip+(rope_length+28.0-grip)*i/8.0))
 	last_rope_tip=fibers[-1]
 
 # Fixed material nodes: climbing moves the grip constraint, never stretches the rope
@@ -71,12 +79,12 @@ func _rebuild_strands()->void:
 # strand retains Verlet inertia. After release only the top knot remains pinned.
 func _sample_fiber(distance:float)->Vector2:
 	if fibers.is_empty():return anchor()+Vector2(0,distance)
-	var u:=clampf(distance/(LENGTH+28.0)*FIBER_COUNT,0,FIBER_COUNT)
+	var u:=clampf(distance/(rope_length+28.0)*FIBER_COUNT,0,FIBER_COUNT)
 	var i:=mini(int(u),FIBER_COUNT-1)
 	return fibers[i].lerp(fibers[i+1],u-i)
 
 func _pin_grip(target:Vector2)->void:
-	var u:=grip/(LENGTH+28.0)*FIBER_COUNT
+	var u:=grip/(rope_length+28.0)*FIBER_COUNT
 	var i:=mini(int(u),FIBER_COUNT-1)
 	var t:=u-i
 	var error:=target-fibers[i].lerp(fibers[i+1],t)
@@ -94,7 +102,7 @@ func _touch_free_rope(delta:float)->void:
 		for i in range(1,fibers.size()):
 			var closest:=Geometry2D.get_closest_point_to_segment(fibers[i],previous_body,center)
 			if absf(fibers[i].x-closest.x)<15 and absf(fibers[i].y-closest.y)<32:
-				var impulse:=displacement.limit_length(6.0)*0.4
+				var impulse:=displacement.limit_length(6.0)*0.4*touch_response
 				fiber_previous[i]-=impulse
 				contact_impulses+=1
 	previous_body=center
@@ -107,7 +115,7 @@ func _step_fibers(delta:float)->void:
 	else:body_history=false
 	var substeps:=maxi(1,ceili(delta/(1.0/120.0)))
 	var dt:=delta/substeps
-	var segment:float=(LENGTH+28.0)/FIBER_COUNT
+	var segment:float=(rope_length+28.0)/FIBER_COUNT
 	for substep in substeps:
 		for i in range(1,FIBER_COUNT+1):
 			var old:=fibers[i]
@@ -129,7 +137,7 @@ func _step_fibers(delta:float)->void:
 			var target:=shown_hand if state==State.CATCH else hand()
 			for i in range(1,int(grip/segment)):
 				var equilibrium:=a.lerp(target,i*segment/grip)
-				var correction:Vector2=(equilibrium-fibers[i])*(1.0-exp(-24.0*dt))
+				var correction:Vector2=(equilibrium-fibers[i])*(1.0-exp(-loaded_straightening*dt))
 				fibers[i]+=correction
 				fiber_previous[i]+=correction
 	_rebuild_strands()
@@ -152,11 +160,11 @@ func hand()->Vector2:
 
 func _nearest_grip(hands:Vector2)->Vector2:
 	# Search the visible strand, not the single previous/minimum grip point.
-	var best:=Vector2(INF,MIN_GRIP)
-	var a:=_sample_fiber(MIN_GRIP)
+	var best:=Vector2(INF,minimum_grip)
+	var a:=_sample_fiber(minimum_grip)
 	for i in 24:
-		var d0:=lerpf(MIN_GRIP,LENGTH,float(i)/24.0)
-		var d1:=lerpf(MIN_GRIP,LENGTH,float(i+1)/24.0)
+		var d0:=lerpf(minimum_grip,rope_length,float(i)/24.0)
+		var d1:=lerpf(minimum_grip,rope_length,float(i+1)/24.0)
 		var b:=_sample_fiber(d1)
 		var segment:=b-a
 		var t:=clampf((hands-a).dot(segment)/maxf(segment.length_squared(),0.001),0,1)
@@ -166,7 +174,7 @@ func _nearest_grip(hands:Vector2)->Vector2:
 		a=b
 	return best
 
-func tail_link()->float:return (LENGTH+28.0-grip)/8.0
+func tail_link()->float:return (rope_length+28.0-grip)/8.0
 
 func track(key:String,at:float)->Vector2:
 	var data:Dictionary=(UpFrames.DATA if climbing_up else ClimbFrames.DATA) if climb_pose else Frames.DATA
@@ -175,7 +183,7 @@ func track(key:String,at:float)->Vector2:
 	var b:int=mini(a+1,end)
 	var p:Array=data.tracks[a][key]
 	var q:Array=data.tracks[b][key]
-	return Vector2(p[0],p[1]).lerp(Vector2(q[0],q[1]),at-a)*DISPLAY*(UP_BODY_SCALE if climb_pose and climbing_up else 1.0)
+	return Vector2(p[0],p[1]).lerp(Vector2(q[0],q[1]),at-a)*DISPLAY*actor_size*(UP_BODY_SCALE if climb_pose and climbing_up else 1.0)
 
 func source_angle(at:float)->float:
 	if climb_pose:return 0.0
@@ -186,7 +194,7 @@ func presenting()->bool:return state!=State.FREE
 
 func reset()->void:
 	state=State.FREE
-	grip=MIN_GRIP
+	grip=minimum_grip
 	climb_pose=true
 	climb_phase=0
 	climbing_up=false
@@ -208,6 +216,27 @@ func reset()->void:
 	_prepare_fibers()
 	queue_redraw()
 
+func prepare_catch()->void:
+	var level=route.level
+	level.climb_time=-1
+	level.jump_buffer=0
+	level.jump_windup_left=0
+	level.scene1.low_stance.reset()
+
+func step_climb(delta:float,climb_input:float)->void:
+	var previous_grip:=grip
+	grip=clampf(grip+climb_input*CLIMB_SPEED*delta,minimum_grip,rope_length)
+	if absf(climb_input)>0.1:
+		var wants_up:=climb_input<0
+		if not climb_pose or wants_up!=climbing_up:climb_phase=0.0
+		climb_pose=true
+		climbing_up=wants_up
+		climb_phase+=absf(grip-previous_grip)/CLIMB_SPEED
+		frame=(14.0+fmod(climb_phase*24.0,71.0)) if climbing_up else (42.0+fmod(climb_phase*24.0,52.0))
+
+func wants_catch() -> bool:
+	return Input.is_action_pressed("climb_up") if require_grab_input else (grab_intent>0 or Input.is_action_pressed("jump"))
+
 func tick(delta:float)->bool:
 	cooldown=maxf(0,cooldown-delta)
 	grab_intent=maxf(0,grab_intent-delta)
@@ -219,13 +248,13 @@ func tick(delta:float)->bool:
 	fiber_motion+=fiber_velocity*delta
 	queue_redraw()
 	if state==State.FREE:
-		grip=move_toward(grip,MIN_GRIP,delta*90.0)
+		grip=move_toward(grip,minimum_grip,delta*90.0)
 		var wind:=0.12*sin(route.clock*0.82)+0.045*sin(route.clock*1.37+0.8)
 		omega+=(-850.0/grip*sin(angle)-omega*3.2+wind)*delta
 		angle+=omega*delta
-		var hands:Vector2=route.feet()+Vector2(-7,-61)
+		var hands:Vector2=route.feet()+Vector2(-7,-61)*actor_size
 		var nearest:=_nearest_grip(hands)
-		if cooldown<=0 and not level.player.is_on_floor() and (grab_intent>0 or Input.is_action_pressed("jump")) and nearest.x<GRAB_RADIUS+12.0:
+		if cooldown<=0 and not level.player.is_on_floor() and wants_catch() and nearest.x<GRAB_RADIUS+12.0:
 			grip=nearest.y
 			state=State.REACH
 			climbing_up=false
@@ -238,10 +267,7 @@ func tick(delta:float)->bool:
 			shown_hand=catch_origin
 			reach_velocity=level.player.velocity
 			level.player.collision_mask=route.PLAYER_COLLISION_MASK
-			level.climb_time=-1
-			level.jump_buffer=0
-			level.jump_windup_left=0
-			level.scene1.low_stance.reset()
+			prepare_catch()
 			level.actor.load_group("rope_swing")
 			level.actor.begin_rope_ladder()
 
@@ -253,7 +279,7 @@ func tick(delta:float)->bool:
 		frame=minf(23,18+age*24)
 		level.player.velocity.y+=1500*delta
 		level.player.move_and_slide()
-		var reach_hand:Vector2=route.feet()+Vector2(-7,-61)
+		var reach_hand:Vector2=route.feet()+Vector2(-7,-61)*actor_size
 		if reach_hand.distance_to(hand())<GRAB_RADIUS+22.0:
 			var contact:=hand()-anchor()
 			angle=atan2(contact.x,contact.y)
@@ -291,21 +317,14 @@ func tick(delta:float)->bool:
 	if state==State.HANG:
 		# A loaded rope conserves angular momentum as the grip radius changes.
 		var previous_grip:=grip
-		grip=clampf(grip+climb_input*CLIMB_SPEED*delta,MIN_GRIP,LENGTH)
-		omega*=pow(previous_grip/grip,2.0)
-		if absf(climb_input)>0.1:
-			var wants_up:=climb_input<0
-			if not climb_pose or wants_up!=climbing_up:climb_phase=0.0
-			climb_pose=true
-			climbing_up=wants_up
-			climb_phase+=absf(grip-previous_grip)/CLIMB_SPEED
-			frame=(14.0+fmod(climb_phase*24.0,71.0)) if climbing_up else (42.0+fmod(climb_phase*24.0,52.0))
-		elif absf(direction)>0.1 and climb_pose:
+		step_climb(delta,climb_input)
+		omega*=pow((previous_grip+swing_body_radius)/(grip+swing_body_radius),2.0)
+		if absf(climb_input)<=0.1 and absf(direction)>0.1 and climb_pose and not keep_grip_pose:
 			climb_pose=false
 			frame=73
 	var previous_angle:=angle
 	var limit_force:float=-signf(angle)*maxf(0,absf(angle)-0.48)*50.0
-	omega+=(-850.0/grip*sin(angle)-omega*1.1+(direction*3.2 if state==State.HANG and absf(climb_input)<0.1 else 0.0)+limit_force)*delta
+	omega+=(-850.0/(grip+swing_body_radius)*sin(angle)-omega*1.1+(direction*3.2 if state==State.HANG and absf(climb_input)<0.1 else 0.0)+limit_force)*delta
 	angle+=omega*delta
 	if state==State.CATCH:
 		frame=minf(42,frame+delta*24)
@@ -324,14 +343,16 @@ func tick(delta:float)->bool:
 	var feet:Vector2=shown_hand+track("feet_local",floorf(frame)).rotated(rotation_value)
 	if state==State.HANG and absf(climb_input)<0.1 and absf(omega)>0.1:
 		level.player.collision_mask=route.PLAYER_COLLISION_MASK
-		var blocked:bool=level.player.test_move(level.player.global_transform,feet-Vector2(13,54)-level.player.position)
+		var move:Vector2 = feet-body_to_feet-level.player.position
+		var world_move:Vector2 = level.player.get_parent().global_transform.basis_xform(move)
+		var blocked:bool=level.player.test_move(level.player.global_transform,world_move)
 		level.player.collision_mask=0
 		if blocked:
 			angle=previous_angle
 			omega*=-0.12
 			shown_hand=hand()
 			feet=shown_hand+track("feet_local",floorf(frame)).rotated(source_angle(floorf(frame))-angle)
-	level.player.position=feet-Vector2(13,54)
+	level.player.position=feet-body_to_feet
 	level.player.velocity=Vector2.ZERO
 	route.fall_origin=feet.y
 	if state==State.HANG and age>0.12 and Input.is_action_just_pressed("jump"):
@@ -361,7 +382,7 @@ func present(delta:float)->void:
 		rotation_value=lerpf(release_rotation,0,smoothstep(0,0.5,age))
 		root=route.feet()-track("feet_local",floorf(frame)).rotated(rotation_value)
 	var pose:=Pose.new()
-	pose.apply({"feet":root,"grounded":false,"velocity":Vector2.ZERO,"facing":-1,"action":(&"rope_climb_up" if climbing_up else &"rope_climb") if climb_pose else &"rope_swing","action_progress":frame/(120.0 if climb_pose else 240.0),"visual_scale":Pose.HOOD_VISUAL_SCALE*(UP_BODY_SCALE if climb_pose and climbing_up else 1.0),"fog_blur":level.ACTOR_EDGE_SOFTNESS})
+	pose.apply({"feet":root,"grounded":false,"velocity":Vector2.ZERO,"facing":-1,"action":(&"rope_climb_up" if climbing_up else &"rope_climb") if climb_pose else &"rope_swing","action_progress":frame/(120.0 if climb_pose else 240.0),"visual_scale":Pose.HOOD_VISUAL_SCALE*actor_size*(UP_BODY_SCALE if climb_pose and climbing_up else 1.0),"monochrome":monochrome_actor,"fog_blur":level.ACTOR_EDGE_SOFTNESS})
 	level.actor.sync_pose(delta,pose)
 	level.actor.body_offset=Vector2.ZERO
 	level.actor.body.position=Vector2.ZERO
@@ -396,7 +417,7 @@ func _draw()->void:
 		var wrap:=PackedVector2Array([at+Vector2(-4,-4),at+Vector2(-5,0),at+Vector2(-1,4),at+Vector2(4,2),at+Vector2(5,-2)])
 		draw_polyline(wrap,Color(0.009,0.009,0.009),1.7,true)
 	# Rope continues BELOW the hands. The unweighted tail lags and curls freely.
-	var tail:=_smooth_rope(tail_points) if not tail_points.is_empty() else PackedVector2Array([b,a+axis*(LENGTH+28.0)])
+	var tail:=_smooth_rope(tail_points) if not tail_points.is_empty() else PackedVector2Array([b,a+axis*(rope_length+28.0)])
 	for i in range(tail.size()-1):
 		draw_line(tail[i],tail[i+1],Color(0.009,0.009,0.009),lerpf(2.25,1.1,float(i)/maxf(1,tail.size()-1)),true)
 	for i in 3:

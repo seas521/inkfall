@@ -4,13 +4,6 @@ const GameContext = preload("res://scripts/core/game_context.gd")
 const PlayerController = preload("res://scripts/core/player_controller.gd")
 const Palette = preload("res://scripts/shared/inkfall_palette.gd")
 const LandmarkArt = preload("res://scripts/shared/landmark_art.gd")
-const Level01Controller = preload("res://scripts/levels/level_01_controller.gd")
-const Level02Controller = preload("res://scripts/levels/level_02_controller.gd")
-const Level03Controller = preload("res://scripts/levels/level_03_controller.gd")
-const CinematicDepthDemoController = preload("res://scripts/demos/cinematic_depth_demo_controller.gd")
-const ACTOR_STYLE_HOST = preload("res://scripts/actors/actor_style_host.gd")
-const ENV_FX = preload("res://scripts/inkfall_env_fx.gd")
-const CAVERN_FOREGROUND_ART = preload("res://scripts/art/cavern_limbo_foreground_art.gd")
 const SCREEN := Palette.SCREEN
 const PLAYER_SIZE := Palette.PLAYER_SIZE
 const INK := Palette.INK
@@ -28,23 +21,29 @@ const STATION_DEBUG_INDEX := 9
 const SCREE_DEBUG_INDEX := 10
 const ROOT_CLIFF_DEBUG_INDEX := 11
 const VALLEY_ENTRY_DEBUG_INDEX := 17
-const FOG_BAY_DEBUG_INDEX := 18
-const MAX_DEBUG_INDEX := 18
+const LEGACY_BAY_EXIT_DEBUG_INDEX := 19
+const DEW_LEAF_DEBUG_INDEX := 20
+const DEW_DEPTH_DEBUG_INDEX := 21
+const WESTWORKS_DEBUG_INDEX := 22
+const MAX_DEBUG_INDEX := WESTWORKS_DEBUG_INDEX
 # Keep stable launch IDs for stored scenes and old standalone test tools.
-# Only these three gameplay entries are exposed in either menu.
 const DEBUG_ENTRIES := [
-	{"id":SCENE1_DEBUG_INDEX,"title":"第一章 · 完整版","detail":"上方森林 → 悬崖绳梯 → 崖间树枝 → 矿洞 → 谷底森林"},
+	{"id":SCENE1_DEBUG_INDEX,"title":"第一章 · 完整版","detail":"上方森林 → 悬崖绳梯 → 矿洞 → 雾湾 → 对岸山坡"},
 	{"id":ROPE_LADDER_DEBUG_INDEX,"title":"测试 · 悬崖绳梯","detail":"从绳梯顶部进入；可沿第一章路线继续向下游玩"},
-	{"id":VALLEY_ENTRY_DEBUG_INDEX,"title":"测试 · 谷底森林入口","detail":"从矿洞出口进入谷底森林；保留矿洞与森林的往返衔接"},
-	{"id":FOG_BAY_DEBUG_INDEX,"title":"测试 · 雾湾行船与绳梯","detail":"浅滩上船 → 挥扇渡水 → 跳抓旧绳梯上岸；Esc 返回菜单"},
+	{"id":VALLEY_ENTRY_DEBUG_INDEX,"title":"测试 · 上岸后","detail":"从雾湾对岸的坡道出发，向右进入第一章树林"},
+	{"id":LEGACY_BAY_EXIT_DEBUG_INDEX,"title":"测试 · 旧谷底森林路线","detail":"从矿洞出口出发，过雾湾后接入旧的谷底森林路线"},
+	{"id":WESTWORKS_DEBUG_INDEX,"title":"地下 · 蛛洞至吊索台","detail":"A / D 移动　F 操作　W / S 攀梯　空格 跳跃　Esc 返回"},
+	{"id":DEW_LEAF_DEBUG_INDEX,"title":"独立 Demo · 承露叶","detail":"A / D 移动　空格 跳跃　F 推拉或攀根　W 开关泉水　R 重置"},
+	{"id":DEW_DEPTH_DEBUG_INDEX,"title":"独立 Demo · 承露叶与双瓢","detail":"A / D 移动　F 推拉或攀根　空格 跳跃　S + 空格 下落　W 泉水　R 重置"},
 ]
 const CHAPTER_ROUTE := "res://scenes/chapters/chapter_01_route.tscn"
+const LEGACY_BAY_EXIT := "res://scenes/debug/chapter_01_legacy_bay_exit.tscn"
 const DEBUG_RETURN_META := &"inkfall_debug_return"
 const RiverTransition = preload("res://scripts/levels/level01_river_transition.gd")
 const FilmLook = preload("res://scripts/effects/film_look.gd")
 
 @export_category("DEBUG")
-@export_enum("运行时关卡菜单:0", "第一章 · 完整版:5", "测试 · 悬崖绳梯:8", "测试 · 谷底森林入口:18", "测试 · 雾湾行船与绳梯:19")
+@export_enum("运行时关卡菜单:0", "第一章 · 完整版:5", "测试 · 悬崖绳梯:8", "测试 · 上岸后:18", "测试 · 旧谷底森林路线:20", "独立 Demo · 承露叶:21", "独立 Demo · 承露叶与双瓢:22", "地下 · 蛛洞至吊索台:23")
 var debug_start_level: int = 0
 
 var game_context = GameContext.new()
@@ -64,21 +63,31 @@ var river_transition: CanvasLayer
 var last_window_size := Vector2i.ZERO
 var resize_revision := 0
 
-func _ready() -> void:
-	ui_font = ThemeDB.fallback_font
-	FilmLook.attach(self)
-	last_window_size = get_window().size
-	get_window().size_changed.connect(_on_window_size_changed)
-	level_controllers = [Level01Controller.new(), Level02Controller.new(), Level03Controller.new(), CinematicDepthDemoController.new()]
+# Keep references until the actor takes ownership. In 4.8 Metal, even a
+# standalone worker loading textures leaves zero-reference objects at exit.
+# Yield between upload batches so loading still presents progress frames.
+const MotionManifest=preload("res://scripts/actors/hood_actor_manifest.gd")
+var loading:=false
+var _pending_scene:PackedScene
+
+func _prepare_legacy()->void:
+	if env_fx!=null:return
+	level_controllers = [load("res://scripts/levels/level_01_controller.gd").new(), load("res://scripts/levels/level_02_controller.gd").new(), load("res://scripts/levels/level_03_controller.gd").new(), load("res://scripts/demos/cinematic_depth_demo_controller.gd").new()]
 	for controller in level_controllers:
 		add_child(controller)
 		controller.hide()
 	level_controllers[0].completed.connect(func(): _activate_level(1))
 	level_controllers[0].river_requested.connect(_begin_river_transition)
 	level_controllers[1].completed.connect(func(): _activate_level(2))
-	env_fx = ENV_FX.new(); add_child(env_fx)
-	art_actor = ACTOR_STYLE_HOST.new(); add_child(art_actor)
-	cavern_foreground = CAVERN_FOREGROUND_ART.new(); add_child(cavern_foreground)
+	env_fx = load("res://scripts/inkfall_env_fx.gd").new(); add_child(env_fx)
+	art_actor = load("res://scripts/actors/actor_style_host.gd").new(); add_child(art_actor)
+	cavern_foreground = load("res://scripts/art/cavern_limbo_foreground_art.gd").new(); add_child(cavern_foreground)
+
+func _ready() -> void:
+	ui_font = ThemeDB.fallback_font
+	FilmLook.attach(self)
+	last_window_size = get_window().size
+	get_window().size_changed.connect(_on_window_size_changed)
 	# Menu labels live above the film pass: gameplay keeps its approved blur,
 	# while the launcher stays readable during repeated test launches.
 	menu_layer=CanvasLayer.new();menu_layer.layer=101;add_child(menu_layer)
@@ -89,7 +98,7 @@ func _ready() -> void:
 		get_tree().remove_meta(DEBUG_RETURN_META)
 	elif debug_start_level > 0:
 		debug_selection = _menu_selection(debug_start_level - 1)
-		_start_debug_level()
+		_start_debug_level.call_deferred()
 	queue_redraw()
 
 func _on_window_size_changed() -> void:
@@ -116,10 +125,11 @@ func _keep_window_aspect() -> void:
 	DisplayServer.window_set_size(target)
 
 func _physics_process(delta: float) -> void:
-	env_fx.call("begin_frame")
+	if loading:return
+	if env_fx!=null:env_fx.call("begin_frame")
 	if debug_selector_open:
-		art_actor.hide()
-		cavern_foreground.hide()
+		if art_actor!=null:art_actor.hide()
+		if cavern_foreground!=null:cavern_foreground.hide()
 		if Input.is_action_just_pressed("ui_up"): _move_menu_selection(-1)
 		if Input.is_action_just_pressed("ui_down"): _move_menu_selection(1)
 		if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("interact"): _start_debug_level()
@@ -151,6 +161,8 @@ func _present_controller(delta: float) -> void:
 	cavern_foreground.call("sync", delta, float(state.get("camera_axis", 0.0)), bool(state.get("cavern_foreground", false)))
 
 func _menu_selection(value:int)->int:
+	# An older startup preset selected the standalone boat test.
+	if value==18:return VALLEY_ENTRY_DEBUG_INDEX
 	for entry in DEBUG_ENTRIES:
 		if entry.id==value:return value
 	return SCENE1_DEBUG_INDEX
@@ -169,21 +181,126 @@ func _show_debug_selector() -> void:
 	menu_layer.show();menu_canvas.queue_redraw()
 	if active_controller != null: active_controller.leave()
 	active_controller = null
-	art_actor.hide()
-	cavern_foreground.hide()
+	if art_actor!=null:art_actor.hide()
+	if cavern_foreground!=null:cavern_foreground.hide()
 	queue_redraw()
 
+func _add_wordmark(curtain:Control)->ProgressBar:
+	var center:=CenterContainer.new()
+	curtain.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var column:=VBoxContainer.new()
+	column.add_theme_constant_override("separation",24)
+	center.add_child(column)
+	var title:=Label.new()
+	title.text="I N K F A L L"
+	var face:=SystemFont.new()
+	face.font_names=PackedStringArray(["Baskerville","Times New Roman","Liberation Serif"])
+	title.add_theme_font_override("font",face)
+	title.add_theme_font_size_override("font_size",56)
+	title.add_theme_color_override("font_color",Color("dadada"))
+	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(title)
+	var bar:=ProgressBar.new()
+	bar.show_percentage=false
+	bar.max_value=1.0
+	bar.step=0.0
+	bar.custom_minimum_size=Vector2(294,2)
+	var track:=StyleBoxFlat.new()
+	track.bg_color=Color("343434")
+	var fill:=StyleBoxFlat.new()
+	fill.bg_color=Color("bcbcbc")
+	bar.add_theme_stylebox_override("background",track)
+	bar.add_theme_stylebox_override("fill",fill)
+	column.add_child(bar)
+	return bar
+
+# Import progress arrives in coarse steps. Ease toward measured work only.
+func _advance_bar(bar:ProgressBar,done:float)->void:
+	var blend:=1.0-exp(-get_process_delta_time()*2.8)
+	bar.value=lerpf(bar.value,maxf(bar.value,done),blend)
+
 func _start_debug_level() -> void:
-	if debug_selection==FOG_BAY_DEBUG_INDEX:
-		get_tree().change_scene_to_file("res://scenes/debug/fog_bay_playable_v91.tscn")
-		return
-	if debug_selection==12:
-		get_tree().change_scene_to_file("res://scenes/demos/mine_art_gallery.tscn")
-		return
-	debug_selector_open = false
+	if loading:return
+	loading=true
 	menu_layer.hide()
-	# the menu entries start level 0 (1-01) normally, or level 0's C zone directly at a later act
-	_activate_level(0)
+	var path:=CHAPTER_ROUTE
+	match debug_selection:
+		DEW_DEPTH_DEBUG_INDEX:path="res://scenes/demos/dew_twins.tscn"
+		DEW_LEAF_DEBUG_INDEX:path="res://scenes/demos/dew_leaf.tscn"
+		LEGACY_BAY_EXIT_DEBUG_INDEX:path=LEGACY_BAY_EXIT
+		12:path="res://scenes/demos/mine_art_gallery.tscn"
+		MARSH_DEBUG_INDEX,CLIFF_DEBUG_INDEX,FOREST_DEBUG_INDEX,DESCENT_DEBUG_INDEX,LOG_BRIDGE_DEBUG_INDEX:
+			path="res://scenes/debug/c_zone_river.tscn"
+	var layer:=CanvasLayer.new()
+	layer.layer=160
+	add_child(layer)
+	var curtain:=ColorRect.new()
+	curtain.color=Color.BLACK
+	layer.add_child(curtain)
+	curtain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var bar:=_add_wordmark(curtain) if DisplayServer.get_name()!="headless" else null
+	await get_tree().process_frame
+	var frames:Array[Texture2D]=[]
+	if bar and path in [CHAPTER_ROUTE,LEGACY_BAY_EXIT]:
+		var names:Array=[]
+		var total:=0
+		for group in MotionManifest.ZONES.river+["shove","tired","hanging","rope_swing","rope_climb","rope_climb_up"]:
+			for clip in MotionManifest.GROUPS[group]:
+				names.append(clip)
+				total+=int(MotionManifest.CLIPS[clip].frames)
+		var deadline:=Time.get_ticks_usec()+10000
+		for clip in names:
+			for i in int(MotionManifest.CLIPS[clip].frames):
+				frames.append(load(MotionManifest.frame_path(clip,i)))
+				if Time.get_ticks_usec()>=deadline:
+					_advance_bar(bar,.82*frames.size()/total)
+					await get_tree().process_frame
+					deadline=Time.get_ticks_usec()+10000
+		bar.value=.82
+		await get_tree().process_frame
+	var packed:PackedScene
+	if not bar or path in [CHAPTER_ROUTE,LEGACY_BAY_EXIT]:
+		packed=load(path) as PackedScene
+	elif ResourceLoader.load_threaded_request(path,"PackedScene")==OK:
+		# Independent demos do not use the chapter motion preload.
+		var progress:=[]
+		var status:=ResourceLoader.load_threaded_get_status(path,progress)
+		while status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_advance_bar(bar,.92*float(progress[0]))
+			await get_tree().process_frame
+			status=ResourceLoader.load_threaded_get_status(path,progress)
+		if status==ResourceLoader.THREAD_LOAD_LOADED:
+			packed=ResourceLoader.load_threaded_get(path)
+	if packed==null:
+		push_error("Scene load failed: "+path)
+		layer.queue_free()
+		loading=false
+		_show_debug_selector()
+		return
+	if bar:bar.value=.92
+	if debug_selection in [DEW_DEPTH_DEBUG_INDEX,DEW_LEAF_DEBUG_INDEX,12]:
+		if bar:bar.value=1.0
+		await get_tree().process_frame
+		get_tree().change_scene_to_packed(packed)
+		return
+	await get_tree().process_frame
+	_pending_scene=packed
+	_enter_selection()
+	_pending_scene=null
+	frames.clear()
+	if bar:bar.value=1.
+	await get_tree().process_frame
+	loading=false
+	var fade:=layer.create_tween()
+	fade.tween_property(curtain,"modulate:a",0.,.26)
+	fade.tween_callback(layer.queue_free)
+
+func _enter_selection()->void:
+	debug_selector_open=false
+	# Direct chapter launches do not need the legacy level runtimes.
+	if debug_selection==0:
+		_activate_level(0)
 	match debug_selection:
 		MARSH_DEBUG_INDEX:
 			_mount_river(false)
@@ -205,9 +322,18 @@ func _start_debug_level() -> void:
 		ROPE_LADDER_DEBUG_INDEX:
 			_mount_river(false,CHAPTER_ROUTE)
 			river.debug_enter_rope_ladder(false)
+		WESTWORKS_DEBUG_INDEX:
+			_mount_river(false,CHAPTER_ROUTE)
+			river.enter_shore_test()
+			river.debug_return_index=WESTWORKS_DEBUG_INDEX
+			river.fog_bay.stage.start_above_works()
 		VALLEY_ENTRY_DEBUG_INDEX:
 			_mount_river(false,CHAPTER_ROUTE)
+			river.enter_shore_test()
+		LEGACY_BAY_EXIT_DEBUG_INDEX:
+			_mount_river(false,LEGACY_BAY_EXIT)
 			river.enter_valley_test()
+			river.debug_return_index=LEGACY_BAY_EXIT_DEBUG_INDEX
 		CLIFF_ENTRY_DEBUG_INDEX:
 			_mount_river(false,CHAPTER_ROUTE)
 			river.enter_cliff_test()
@@ -238,6 +364,7 @@ func _start_debug_level() -> void:
 
 # `index` is the level controller (0 = 1-01; the others are the earlier prototypes the old progression still reaches)
 func _activate_level(index: int) -> void:
+	_prepare_legacy()
 	_clear_river()
 	if active_controller != null: active_controller.leave()
 	active_controller = level_controllers[index]
@@ -271,11 +398,12 @@ func _tick_river_transition(delta: float) -> void:
 		river_transition = null
 
 func _mount_river(cinematic: bool,scene_path: String = "res://scenes/debug/c_zone_river.tscn") -> void:
-	active_controller.leave()
-	art_actor.hide()
-	cavern_foreground.hide()
-	env_fx.hide()
-	river = load(scene_path).instantiate()
+	if active_controller!=null:active_controller.leave()
+	if art_actor!=null:art_actor.hide()
+	if cavern_foreground!=null:cavern_foreground.hide()
+	if env_fx!=null:env_fx.hide()
+	var packed:PackedScene=_pending_scene if _pending_scene!=null else load(scene_path)
+	river=packed.instantiate()
 	river.hosted_in_level = true
 	add_child(river)
 	queue_redraw()
@@ -300,7 +428,7 @@ func _clear_river() -> void:
 		river.queue_free()
 		river = null
 		get_viewport().canvas_transform = Transform2D.IDENTITY
-	env_fx.show()
+	if env_fx!=null:env_fx.show()
 
 func update_shared_player(context, delta: float, platforms: Array[Rect2], horizontal_bounds: Vector2, allow_input: bool) -> void:
 	PlayerController.update_player(context, delta, platforms, horizontal_bounds, allow_input)

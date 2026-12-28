@@ -23,22 +23,6 @@ uniform sampler2D valley_profile:filter_linear,repeat_disable;
 uniform vec3 mine_sampling;
 uniform vec3 valley_sampling;
 
-float aperture(vec2 p,float opening_x,float width_scale){
-	// The opening is above the bright clearing, and its widening penumbra
-	// continues all the way down to the actual terrain. No detached light
-	// circles or frame-relative character highlights.
-	float depth=p.y+4860.0;
-	float axis=opening_x+depth*.36;
-	float width=(78.0+max(depth,0.0)*.16)*width_scale;
-	float across=abs(p.x-axis)/width;
-	return exp(-pow(across,4.0))*smoothstep(-5050.,-4800.,p.y);
-}
-
-float opening_energy(vec2 p){
-	return max(aperture(p,-9410.,1.1)*.65,
-		max(aperture(p,-7370.,.9)*.8,aperture(p,-6710.,1.0)));
-}
-
 float lamp_energy(vec2 p){
 	float result=0.0;
 	for(int i=0;i<12;i++){
@@ -99,8 +83,8 @@ void fragment(){
 	if(profile.a<99999. && world.y>profile.r+8.)profile.r=profile.a;
 	float ground=profile.r;
 	float depth=world.y-ground;
-	float forest_zone=(1.-smoothstep(-4150.,-3800.,world.y))*(1.-smoothstep(-3450.,-3100.,world.x));
-	float energy=opening_energy(world)*forest_zone+lamp_energy(world);
+	// Upper forest sunlight has been removed from air and solid receivers.
+	float energy=lamp_energy(world);
 	if(valley_relighting)energy+=chapter_valley_sun(valley_world)*smoothstep(-600.,-300.,valley_world.y)*smoothstep(-800.,-300.,valley_world.x);
 	energy=min(energy,1.)*strength;
 	// Water changes transport/material response, not whether a world-space

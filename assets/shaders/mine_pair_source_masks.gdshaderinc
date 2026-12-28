@@ -50,7 +50,16 @@ float layer_coverage(int role,vec2 uv,float l){
  float rear_lane=max(ladder_lane,box_coverage(pixel,vec4(1287,439,92,217),1.2));
  float foreground=smoothstep(.02,.92,grown(foreground_mask,uv,20.0))*near_key;
  if(role==1)return foreground*(1.0-rear_lane);
- if(role==2)return max(smoothstep(.02,.92,grown(structure_mask,uv,16.0))*near_key,foreground*rear_lane);
+ if(role==2){
+  // The central under-deck brace is continuous near timber. Its lower
+  // end is brightened in the source painting, so luminance cannot decide
+  // its coverage. The original alpha supplies the exact timber contour.
+  float brace=box_coverage(pixel,vec4(560,530,130,82),1.2);
+  float brace_alpha=smoothstep(.02,.92,texture(structure_mask,uv).a)*brace;
+  // Restore the straight upright segment omitted by the extracted matte.
+  brace_alpha=max(brace_alpha,box_coverage(pixel,vec4(568,540,28,60),.8));
+  return max(max(smoothstep(.02,.92,grown(structure_mask,uv,16.0))*near_key,foreground*rear_lane),brace_alpha);
+ }
  float rear_key=smoothstep(.022,.065,l);
  if(role==3)return grown(gallery_mask,uv,18.0)*rear_key;
  if(role==4)return grown(supports_mask,uv,28.0)*rear_key;

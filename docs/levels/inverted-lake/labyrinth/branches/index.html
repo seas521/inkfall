@@ -1,0 +1,326 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨坠 · 地下迷宫 / 回到地面 · 主支线推演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#e2e2da;font:15px/1.6 system-ui,sans-serif;--gold:#ffc083;--dim:#a2a7aa}main{max-width:1920px;margin:auto;padding:24px 3vw}header,nav,footer,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}h1,h2{margin:0;font:normal 28px/1.45 serif;letter-spacing:.08em}h2{font-size:24px}small,summary,footer,p{color:var(--dim)}small{letter-spacing:.1em;font-size:12px}button{background:none;color:inherit;border:1px solid #41464a;padding:8px 15px;font:inherit;cursor:pointer;border-radius:3px}button:hover,button.active{color:var(--gold);border-color:var(--gold);background:#30271f}button:disabled{opacity:.35;cursor:default}section{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:22px;margin:22px 0}#map{width:100%;background:radial-gradient(ellipse at 55% 47%,#222629,#131618 90%);border:1px solid #32373a;display:block}aside{border-left:1px solid #35393c;padding-left:22px}p{margin:10px 0 16px}aside button{width:100%;text-align:left;margin:3px 0;display:flex;justify-content:space-between;align-items:center}em{font-style:normal;color:var(--gold)}b{font-weight:500}#near{margin-bottom:12px}#near small{letter-spacing:0}#advice{font-size:14px}svg text{font-size:17px;fill:#dadad4;paint-order:stroke;stroke:#171a1c;stroke-width:4;stroke-linejoin:round;text-anchor:middle}svg g.live{cursor:pointer}g.live:hover text{fill:white;font-weight:700}svg .here text,svg .live text{fill:#ffca91}#legend{margin-top:12px;font-size:13px;color:#a3aaae;display:flex;flex-wrap:wrap;gap:16px}footer{border-top:1px solid #373b3e;padding-top:12px;font-size:13px}summary{cursor:pointer}#trail{margin-top:12px;font-size:14px;color:#b8b9b6}details{margin-top:15px}#log{font-size:13px;margin-top:8px;color:#b5b9bd}#gate{color:#b5b9bd;border-top:1px solid #35393c;padding-top:12px}#gate div{font-size:14px;margin-top:5px}#gate .yes{color:var(--gold)}@media(max-width:970px){section{grid-template-columns:1fr}aside{border:0;padding:0}#near{display:flex;gap:6px;flex-wrap:wrap}aside button{width:auto;gap:10px}.scroll{overflow:auto}#map{min-width:900px}header{gap:16px}}
+#task{padding:10px 0;margin:8px 0;border-top:1px solid #424242}#task p{color:#d3cabe;margin:5px 0}#advice{margin-bottom:4px}#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:#33373a}#groups div{background:#16191b;padding:14px}#groups p{margin:4px 0}#groups span{color:#b5c9c3;font-size:14px}
+section{grid-template-columns:minmax(0,1fr) 300px} .flow{display:flex;align-items:center;gap:12px;padding:18px 0;margin-top:18px;border-block:1px solid #444b50;overflow:auto}.flow b{display:block;font-size:14px;white-space:nowrap;padding:6px 10px;border-left:2px solid #505659}.flow b.ok{color:#add4bc;border-color:#add4bc}.flow b.now{color:var(--gold);border-color:var(--gold)}.flow i{color:#797f82}#fallbacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:12px 0 26px}#fallbacks article{border-top:1px solid #48504c;padding-top:9px}#task:empty{display:none}#task button{color:var(--gold);border-color:#846748}button:hover:not(:disabled){background:#382e23}button small{align-self:center}summary{cursor:pointer;color:#dbd5c4}aside p{font-size:14px}#gate{color:#ecdabe}#groups{margin-top:14px}#note{border-left:2px solid #bd986d;padding-left:12px;color:#e7c599}#note:empty{display:none}h1{font-weight:500}#legend{margin-bottom:10px}#map{border-radius:6px}.tag{color:#b3c9bd}#near button{padding:6px 10px}#near button:disabled{opacity:.55}
+@media(max-width:970px){section{grid-template-columns:1fr}#map{min-width:780px}.flow{gap:6px}aside{grid-row:1}}
+#detail svg{width:100%;display:block;margin:12px 0}#inspect{cursor:pointer}#inspect:focus-visible{stroke:#eee}.veil{animation:breeze 4s ease-in-out infinite alternate;transform-origin:top center}.dust{animation:drift 3.7s ease-out infinite}@keyframes breeze{to{transform:skewX(-3deg)}}@keyframes drift{from{transform:translate(-16px,-6px);opacity:0}45%{opacity:.9}to{transform:translate(6px,8px);opacity:0}}@media(prefers-reduced-motion:reduce){.veil,.dust{animation:none}}body.blind .spoiler{display:none}
+</style>
+<main><header><div><small>INKFALL　 /　 地下迷宫　 02　 ·　 设计推演</small><h1>回到地面</h1></div>
+<nav><a style="color:var(--gold)" href="west.html">西矿操作草图 ↗</a><button id="rail">旧轨</button><button id="reset">从蛛洞开始</button><small>试走</small><button id="west">吊钩</button><button id="cart">矿车</button><button id="east">飞蛾</button><button id="sand">砂斗</button><button id="deep">骨桥</button><button id="axle">吊索</button><button id="curtain">帘后</button><button id="old">旧巢</button><button id="undo">撤回一步</button></nav></header>
+<div class="flow" id="flow"></div>
+<section><div><div class="scroll"><svg id="map" viewBox="-18 -22 1408 775" aria-label="地下迷宫路线"></svg></div>
+<div class="row"><div id="legend"><em>◎ 所在地　● 可走</em><span>◇ 关键动作　┄ 窄洞　→ 单向　··· 有条件</span></div><nav><button id="full">全图</button><button id="mist">探索模式</button></nav></div>
+<details id="steps"><summary>查看本次选择与足迹</summary><div id="trail"></div></details></div>
+<aside><small id="place"></small><h2 id="title"></h2><p id="note"></p><div id="gate"></div><div id="detail"></div><div id="task"></div><small>相邻通道</small><div id="near"></div><p id="advice"></p></aside></section>
+<footer><span>点亮点或选右侧动作试走。探索模式中可点局部剪影里的缝隙。顶部入口重放到失手前。文字仅用于设计讨论，游戏中用动作与画面表现。</span><span id="count"></span></footer>
+<details open class="spoiler"><summary>六处失手后的选择　/　无需撤回</summary><div id="fallbacks"></div></details><details open class="spoiler"><summary>路线册　 /　 21 段行程与 69 处地标</summary><div id="groups"></div></details>
+</main><script>
+const data={"rooms":[{"id":0,"name":"蛛洞","x":545,"y":23},{"id":1,"name":"落根坡","x":539,"y":87},{"id":2,"name":"升降机","x":542,"y":157},{"id":3,"name":"悬楼","x":593,"y":236},{"id":4,"name":"旧轨","x":466,"y":224},{"id":5,"name":"岔道","x":385,"y":215},{"id":6,"name":"落砂井","x":373,"y":316},{"id":7,"name":"风廊","x":491,"y":316},{"id":8,"name":"吊索台","x":444,"y":60},{"id":9,"name":"断梁","x":358,"y":141},{"id":10,"name":"鸦巢","x":340,"y":63},{"id":11,"name":"下站","x":583,"y":329},{"id":12,"name":"装卸坑","x":705,"y":352},{"id":13,"name":"泥隙","x":552,"y":413},{"id":14,"name":"根底","x":646,"y":470},{"id":15,"name":"绞盘间","x":780,"y":460},{"id":16,"name":"空腔","x":809,"y":373},{"id":17,"name":"盲沟","x":450,"y":422},{"id":18,"name":"鲸骨谷","x":359,"y":468},{"id":19,"name":"沉井","x":890,"y":479},{"id":20,"name":"回音壁","x":953,"y":390},{"id":21,"name":"帘后","x":979,"y":299},{"id":22,"name":"东栈","x":723,"y":236},{"id":23,"name":"东岸","x":824,"y":221},{"id":24,"name":"风隙","x":924,"y":227},{"id":25,"name":"螺梯","x":997,"y":158},{"id":26,"name":"蛾巢","x":901,"y":116},{"id":27,"name":"垂铃","x":787,"y":135},{"id":28,"name":"屋脊","x":681,"y":105},{"id":29,"name":"星窗","x":718,"y":41},{"id":30,"name":"根桥","x":867,"y":42},{"id":31,"name":"地面","x":639,"y":181},{"id":32,"name":"旧巢","x":628,"y":48},{"id":33,"name":"过秤桥","x":266,"y":158},{"id":34,"name":"斜巷","x":194,"y":115},{"id":35,"name":"高炉顶","x":121,"y":58},{"id":36,"name":"漏斗","x":42,"y":130},{"id":37,"name":"双轨","x":136,"y":210},{"id":38,"name":"侧洞","x":234,"y":262},{"id":39,"name":"苔井","x":49,"y":275},{"id":40,"name":"车场","x":105,"y":365},{"id":41,"name":"摘钩台","x":208,"y":288},{"id":42,"name":"灰坑","x":60,"y":444},{"id":43,"name":"弧廊","x":191,"y":466},{"id":44,"name":"卸料崖","x":90,"y":515},{"id":45,"name":"鲸口","x":364,"y":592},{"id":46,"name":"舌桥","x":439,"y":544},{"id":47,"name":"肋庭","x":526,"y":585},{"id":48,"name":"空肺","x":448,"y":680},{"id":49,"name":"风囊","x":617,"y":683},{"id":50,"name":"折脊","x":690,"y":560},{"id":51,"name":"斜帆","x":788,"y":635},{"id":52,"name":"盐床核心","x":885,"y":585},{"id":53,"name":"尾骨","x":968,"y":665},{"id":54,"name":"白沙","x":1037,"y":560},{"id":55,"name":"末端矿脉","x":1108,"y":659},{"id":56,"name":"听风洞","x":312,"y":697},{"id":57,"name":"纱廊","x":1098,"y":184},{"id":58,"name":"空茧","x":1102,"y":76},{"id":59,"name":"蛾窗","x":1207,"y":44},{"id":60,"name":"光井","x":1281,"y":109},{"id":61,"name":"灯室","x":1197,"y":182},{"id":62,"name":"旧库","x":1091,"y":284},{"id":63,"name":"叠台","x":1190,"y":331},{"id":64,"name":"侧烟道","x":1298,"y":265},{"id":65,"name":"蛾庭","x":1278,"y":404},{"id":66,"name":"回风井","x":1150,"y":452},{"id":67,"name":"蜕道","x":1049,"y":418},{"id":68,"name":"远烟囱","x":1320,"y":535}],"paths":[{"from":0,"to":1,"type":"drop","controls":[556,51,520,55]},{"from":1,"to":2,"type":"passage","controls":[577,120,522,120]},{"from":2,"to":3,"type":"crouch","controls":[548,205,601,183]},{"from":3,"to":4,"type":"passage","controls":[541,233,518,254]},{"from":4,"to":5,"type":"passage","controls":[434,244,424,208]},{"from":5,"to":6,"type":"passage","controls":[348,250,400,277]},{"from":6,"to":7,"type":"passage","controls":[409,315,421,285]},{"from":7,"to":4,"type":"updraft","controls":[507,270,448,283]},{"from":8,"to":1,"type":"drop","controls":[477,52,505,65]},{"from":8,"to":9,"type":"passage","controls":[412,103,398,149]},{"from":9,"to":5,"type":"drop","controls":[344,171,399,185]},{"from":8,"to":4,"type":"lift","controls":[473,149,420,179]},{"from":9,"to":10,"type":"passage","controls":[318,132,359,83]},{"from":7,"to":11,"type":"passage","controls":[515,343,544,310]},{"from":3,"to":11,"type":"passage","controls":[622,267,564,288]},{"from":11,"to":12,"type":"passage","controls":[634,316,640,366]},{"from":11,"to":13,"type":"crouch","controls":[594,376,545,372]},{"from":13,"to":14,"type":"passage","controls":[598,417,589,470]},{"from":14,"to":15,"type":"passage","controls":[687,479,735,437]},{"from":15,"to":16,"type":"passage","controls":[772,427,822,423]},{"from":16,"to":12,"type":"passage","controls":[762,382,757,341]},{"from":13,"to":17,"type":"passage","controls":[512,419,484,395]},{"from":17,"to":18,"type":"passage","controls":[414,431,407,475]},{"from":17,"to":14,"type":"passage","controls":[496,468,550,493]},{"from":15,"to":19,"type":"passage","controls":[812,488,856,452]},{"from":19,"to":20,"type":"passage","controls":[962,477,932,423]},{"from":20,"to":16,"type":"crouch","controls":[909,398,856,355]},{"from":20,"to":21,"type":"passage","controls":[999,379,957,334]},{"from":12,"to":22,"type":"lift","controls":[684,291,745,306]},{"from":22,"to":23,"type":"passage","controls":[757,238,790,215]},{"from":23,"to":24,"type":"passage","controls":[856,200,897,240]},{"from":24,"to":25,"type":"passage","controls":[959,219,1007,208]},{"from":25,"to":26,"type":"passage","controls":[955,169,955,110]},{"from":23,"to":26,"type":"crouch","controls":[858,185,877,170]},{"from":24,"to":26,"type":"passage","controls":[897,191,944,157]},{"from":26,"to":27,"type":"passage","controls":[853,107,832,151]},{"from":27,"to":28,"type":"passage","controls":[743,137,721,98]},{"from":28,"to":2,"type":"drop","controls":[640,128,608,122]},{"from":28,"to":29,"type":"passage","controls":[704,87,685,63]},{"from":29,"to":30,"type":"passage","controls":[780,20,811,67]},{"from":2,"to":31,"type":"gate","controls":[579,163,601,193]},{"from":28,"to":32,"type":"passage","controls":[615,105,658,72]},{"from":30,"to":26,"type":"drop","controls":[866,70,910,61]},{"from":9,"to":33,"type":"passage","controls":[327,162,294,142]},{"from":33,"to":34,"type":"passage","controls":[246,131,212,137]},{"from":34,"to":35,"type":"passage","controls":[158,106,151,68]},{"from":35,"to":36,"type":"passage","controls":[80,72,75,116]},{"from":36,"to":37,"type":"passage","controls":[90,145,97,195]},{"from":34,"to":37,"type":"drop","controls":[157,141,165,186]},{"from":33,"to":38,"type":"crouch","controls":[271,202,233,225]},{"from":38,"to":37,"type":"passage","controls":[206,227,162,237]},{"from":37,"to":40,"type":"passage","controls":[149,272,98,312]},{"from":36,"to":39,"type":"passage","controls":[21,185,63,228]},{"from":39,"to":40,"type":"passage","controls":[84,299,77,342]},{"from":40,"to":41,"type":"passage","controls":[142,383,176,357]},{"from":41,"to":6,"type":"drop","controls":[260,282,326,313]},{"from":40,"to":42,"type":"passage","controls":[76,387,83,424]},{"from":42,"to":43,"type":"passage","controls":[112,431,147,473]},{"from":43,"to":41,"type":"passage","controls":[213,433,192,399]},{"from":42,"to":44,"type":"passage","controls":[82,465,73,496]},{"from":44,"to":43,"type":"crouch","controls":[135,513,153,471]},{"from":18,"to":45,"type":"passage","controls":[381,513,349,553]},{"from":45,"to":46,"type":"passage","controls":[399,586,410,551]},{"from":46,"to":47,"type":"passage","controls":[478,545,494,581]},{"from":45,"to":48,"type":"passage","controls":[381,638,431,643]},{"from":48,"to":47,"type":"crouch","controls":[462,632,511,624]},{"from":48,"to":56,"type":"passage","controls":[395,665,357,707]},{"from":48,"to":49,"type":"passage","controls":[511,654,563,701]},{"from":47,"to":50,"type":"passage","controls":[591,602,635,550]},{"from":50,"to":49,"type":"passage","controls":[683,617,627,636]},{"from":49,"to":51,"type":"passage","controls":[688,693,728,632]},{"from":51,"to":52,"type":"passage","controls":[816,601,859,612]},{"from":52,"to":50,"type":"passage","controls":[817,545,750,589]},{"from":52,"to":53,"type":"passage","controls":[929,601,933,649]},{"from":53,"to":54,"type":"passage","controls":[1010,637,1003,586]},{"from":54,"to":52,"type":"crouch","controls":[985,594,931,560]},{"from":54,"to":55,"type":"passage","controls":[1047,608,1096,620]},{"from":53,"to":55,"type":"passage","controls":[1019,640,1064,676]},{"from":52,"to":19,"type":"passage","controls":[904,547,877,512]},{"from":14,"to":50,"type":"drop","controls":[677,496,666,536]},{"from":25,"to":57,"type":"passage","controls":[1030,184,1069,165]},{"from":57,"to":58,"type":"passage","controls":[1082,143,1113,111]},{"from":58,"to":59,"type":"passage","controls":[1146,81,1170,43]},{"from":59,"to":60,"type":"passage","controls":[1245,56,1250,96]},{"from":60,"to":61,"type":"passage","controls":[1238,123,1232,168]},{"from":61,"to":57,"type":"passage","controls":[1161,199,1129,172]},{"from":57,"to":62,"type":"passage","controls":[1079,220,1104,253]},{"from":62,"to":63,"type":"passage","controls":[1135,286,1153,327]},{"from":63,"to":61,"type":"crouch","controls":[1216,277,1178,229]},{"from":61,"to":64,"type":"passage","controls":[1248,197,1257,250]},{"from":60,"to":64,"type":"passage","controls":[1262,169,1310,213]},{"from":64,"to":65,"type":"passage","controls":[1313,320,1269,357]},{"from":65,"to":66,"type":"passage","controls":[1223,401,1196,451]},{"from":66,"to":67,"type":"passage","controls":[1107,456,1085,418]},{"from":67,"to":62,"type":"passage","controls":[1086,375,1063,322]},{"from":63,"to":66,"type":"passage","controls":[1195,382,1149,409]},{"from":65,"to":68,"type":"passage","controls":[1273,459,1321,488]},{"from":66,"to":68,"type":"crouch","controls":[1226,456,1256,527]},{"from":10,"to":35,"controls":[294,12,180,18],"type":"link"},{"from":24,"to":67,"controls":[1020,230,992,348],"type":"link"},{"from":3,"to":22,"controls":[640,240,672,226],"type":"link"},{"from":44,"to":45,"controls":[140,606,242,588],"type":"link"},{"from":67,"to":20,"controls":[1000,436,985,419],"type":"link"}]};
+// Design-only, no Godot side effects. Each choice has a visible consequence.
+const chapters=[
+ ['看见地面',[0,1,2,31],'开场与终点','落根坡上能透过井口看见日光。试乘时，轿厢上蹿半尺，被两边的钢索拽回。两条索分别伸往矿场和风塔。'],
+ ['歪灯下的悬楼',[3,11],'世界变化','吊楼悬在两枚托爪上。先卸掉西侧载荷，或先退开东爪。两边都松开才可下沉。歪灯随楼移动，固定刻度留在井壁。'],
+ ['旧轨上下层',[4,5,6,7],'识路与回程','岔道上方能看见断梁，斜撑却断在半空。只有旧轨的配重吊台能送人上去。井沿不能下跳，绕到风廊能接通上返风机。走下层能看见断轨下的卸车坡，稍后从坡上滑回。悬楼落座后风廊直通下站。'],
+ ['吊索台',[8,9,10],'观察与回环','配重降到底，吊台与上层栈道齐平，鸦巢能看清矿车的去向。跳回入口有落差，绕上高炉顶能从另一面进矿。'],
+ ['断开的秤桥',[33,34,38],'操作或绕路','追着吊钩越过秤桥，或主动钻入秤底。失手落进同一个侧洞，从车轮下方看见钩销怎样咬住。'],
+ ['高炉腹地',[35,36,39],'支线','沿内壁下滑到苔井，避开双轨落差。回望井顶，可以认出鸦巢旁的吊钩。'],
+ ['摘钩台',[37,40,41],'西翼主线','空车与满车互相牵住。让空车压低短轨，挂钩失去张力时抽销。满车开始向卸料崖滑动。'],
+ ['失控的矿车',[42,43,44],'西翼主线','沿灰坑下切或走弧廊追车，借车冲开料斗。矿石分批落入配重井，西轮开始转，空车沿坡返回。'],
+ ['东栈与蛾巢',[22,23,24,25,26,27],'识路与回程','看见高处的制动臂和白蛾往来。垂铃下的横梁缺了一截，等深处转轴接上才会伸出。风隙的梯子从井底放下。'],
+ ['竖井下沿',[57,58],'操作路线','出口在上方。蹲行接近，按住 F 搭蛾。站直惊飞时，蛾群追着亮斑飞过格栅，脚下旧布滑入库房。'],
+ ['借光引蛾',[61,60,59],'观察路线','从旧库回到灯室。遮住近窗，把一束光引到低处的布上。蛾停稳后抓住它，布被配重收起，亮斑沿井壁上移。高窗另一面能看清托爪。'],
+ ['风机检修道',[62,63,66,65],'探索路线','拨开遮布能看到卡在叶轮上的断帆。先在叠台用配重反转半圈，松开断帆。到蛾庭展开兜风布，随气流升到侧烟道。全程不用抓蛾。'],
+ ['高位制动臂',[64,68,67],'东翼主线','从高处卸去制动臂的负载，沿悬索下到远烟囱。配重落到底，托爪回缩，回风井垂下返程梯。'],
+ ['装卸坑',[12,16],'局部水路','两池接通后，浮台仍差半层。把重轮压进浅池，排开的水托起浮台。可以上空腔，也可以完全走干路。'],
+ ['根底廊',[13,14,17,18],'干路与分岔','沿根系往西能找鲸口，向东经绞盘间可达沉井。根底的单向口落在折脊，从侧梯绕回。'],
+ ['旧居与沉井',[15,19,20,21],'东半轴','帘后两张椅子面向同一扇窄窗。窗外能看到缆绳从沉井绕至矿脉。把空吊篮送到底，让松索从滑轮下垂出来。'],
+ ['鲸骨上缘',[45,46,47],'西半轴','鲸口原来是断桥的支座。踩下骨梁让它绕天然关节倾斜，顺势穿过。失足落入空肺，也可以先走下面。两路都在肋庭接回西半轴。'],
+ ['空肺',[48,49,56],'失败承接与奇观','从骨缝侧面钻回肋庭。背离出口走进听风洞，镜头拉开，头顶整排弧梁拼成巨兽胸腔。风囊下沿通往盐床。'],
+ ['盐床核心',[50,51,52],'最终汇合','两边的轴分别对上后，借偏心轮的重心变化将套筒推过中点。传动沿竖井向上，垂铃横梁伸出。'],
+ ['末端矿脉',[53,54,55],'东半轴','沿尾骨或白沙从两面绕入。用沉井垂下的松索套住脱轨轴头，借吊篮回升把轴头提回轴瓦。'],
+ ['屋脊回门',[28,29,30,32],'回程与秘密','沿屋脊看见开场的轿厢。拔掉运输锁后从井口滑回。星窗通往根桥，旧巢藏着成群白蛾，两处都不影响出口。']
+]
+const flags=['试乘','摘钩','西轮','惊飞','引光','风机','卸载','东爪','落座','浮台','松索','西轴','东轴','主轴','运输锁','骨梁落位','断钩','翻车','漏砂','骨梁断裂','吊索脱槽','西矿通风','岔轨支稳']
+const yes=(s,id)=>Boolean(s.bits&(1<<id))
+const stages=[[0,'试乘'],[2,'西轮转动'],[7,'东爪退开'],[8,'悬楼落座'],[11,'西轴归位'],[12,'东轴归位'],[13,'核心接合'],[14,'屋脊解锁']]
+function options(s){
+ const out=[],h=i=>yes(s,i)
+ const add=(title,at,flag,note)=>out.push({title,at,bits:s.bits|(flag==null?0:1<<flag),note})
+ switch(s.at){
+ case 2:
+  if(!h(0))add('拉手柄试乘',2,0,'轿厢被拽回。左边的轮不转，右边的托爪没松开。')
+  else if(h(14))add('乘升降机回地面',31,null,'头顶的光慢慢铺满整个井口。')
+  break
+ case 4:
+  add('摇轮拔销，跑跳登上吊索台',8,null,'铁块下坠，吊台上升。跳上右侧栈道，能看见断梁和通往入口的斜槽。')
+  add('错过吊台，反摇收回配重',4,null,'铁块缩回吊柜，锁销弹回。重新摇轮，趁吊台还低时跑跳上去。')
+  if(!h(21))add('从井沿跳下',4,null,'落差致命，回到井沿。沿岔道和落砂井能安全下到风廊。')
+  break
+ case 7:
+  add(h(21)?'再乘风回旧轨':'接通六块铜片，借风返回旧轨',4,21,'风机持续运转。接线盒的电缆只接到井底，没有连到西轮。')
+  break
+ case 33:
+  if(h(16))break
+  add('抓住吊钩，越过秤桥',34,null,'从上面看见满车压着秤桥。')
+  add('没抓稳，落到秤底',38,16,'吊钩折断。铁网向双轨弯下，背后还有条爬回断梁的窄缝。')
+  break
+ case 41:if(!h(1))add('压低短轨，卸下车钩',41,1,h(22)?'岔轨已经撑住，跟着满车去卸料崖。':'满车滑向卸料崖。跟车下坡，或穿过灰坑抄近路。');break
+ case 44:
+  if(h(1)&&!h(2)&&!h(17)){
+   add(h(22)?'沿支好的岔轨撞开料斗':'抢先踩住岔轨，借车撞开料斗',44,2,'西轮开始转动。摘钩台的卸车坡通回旧轨。')
+   if(!h(22))add('错过岔轨，矿车侧翻',44,17,'矿石撒进左下的灰坑，车架挂在右侧弧廊的链条上。两边都能看到料斗的另一端。')
+  }
+  break
+ case 42:if(h(17)&&!h(2))add('逐块移开挡石，让散矿压下秤盘',42,2,'灰坑的旧秤下沉，经连杆拉开斗门，西轮开始转动。');break
+ case 43:
+  if(!h(1)&&!h(22))add('托起垂下的撑杆，卡进岔轨下的旧铰座',43,22,'岔轨不再回弹，两道轮痕接成一条。回摘钩台放车，无需赛跑。')
+  if(h(17)&&!h(2))add('攀上悬挂的车架，摆撞斗门侧销',43,2,'侧销脱出，斗门翻开。车架落在廊边，西轮开始转动。');break
+ case 57:
+  if(!h(3)&&!h(4)){
+   add('蹲近抓蛾，随它升空',58,null,'飞蛾把你送到空茧。高处能看见制动臂的背面。')
+   add('模拟失手，惊飞白蛾',62,3,'白蛾追向窗边亮斑，旧布带你滑入库房。左上能回纱廊，右边的叠台通向灯室和风机。')
+  }
+  if(h(4))add('抓住停在亮斑里的蛾',58,null,'白蛾随光上升。这里免去潜行判定。')
+  break
+ case 61:if(!h(4))add('移布引光，照向纱廊',61,4,'透过窗缝能看见蛾群降到纱廊，回去就能搭乘。');break
+ case 63:if(!h(5))add('用配重反转叶轮，抽掉断帆',63,5,'布条依次扬起，指向回风井另一侧的蛾庭。');break
+ case 66:if(h(18)&&!h(7))add('旋转百叶，让风灌满制动臂下的风囊',66,7,'风囊顶开制动臂，止退齿扣住。蜕道的回程梯落下。');break
+ case 65:
+  if(h(18)&&!h(7))add('从检修梯穿过爪背，用旧支架撬开棘齿',65,7,'空砂斗向上弹起，东爪退开，蜕道的回程梯落下。')
+  if(h(5))add('张开帆布，乘风升井',64,null,'帆布兜住风，飞过风扇旁的检修井。');break
+ case 64:if(!h(6))add('将制动臂的重量移到悬索',64,6,'下行悬索绷紧，现在可以沿蛾庭去远烟囱。');break
+ case 68:
+  if(h(6)&&!h(7)&&!h(18)){
+   add('翻下砂斗，释放东爪',68,7,'东爪退出。蜕道上方垂下一架通往风隙的梯子。')
+   add('砂斗倾斜过早，砂从破口漏空',68,18,'砂尘被吸向回风井的百叶。空斗升起后，蛾庭露出一段通往爪背的检修梯。')
+  }
+  break
+ case 3:if(h(2)&&h(7)&&!h(8))add('拉住制动链，让楼下沉',11,8,'歪灯随你落下一层。装卸坑、根底廊、东西侧井同时接通。');break
+ case 12:if(!h(9))add('接通两池，再压入重轮',12,9,'浮台接上空腔，东栈也有了直达下站的近路。');break
+ case 19:if(!h(10))add('沉下吊篮，松出钢索',19,10,'东侧白沙上垂下一圈钢索。');break
+ case 45:
+  if(h(15)||h(19))break
+  add('从下沿撑稳骨梁，钻入空肺',48,15,'骨梁落在支座上，沿下方骨缝去肋庭。')
+  add('压低骨梁，走上缘',46,15,'沿骨梁上缘接近肋庭。')
+  add('骨梁滑脱，落进空肺',48,19,'骨梁摔成两截。近处断骨还会绕关节摆动，远处风囊随裂隙的气流鼓起。')
+  break
+ case 48:if(h(19)&&!h(15))add('钻进骨缝，转动短骨撑起轴座',48,15,'短骨卡入天然凹槽，肋庭的支点已经稳住。上缘仍然断开。');break
+ case 49:if(h(19)&&!h(15))add('封住泄风口，让骨膜托起轴座',49,15,'风囊鼓起，支撑齿落入凹槽。沿空肺回肋庭即可。');break
+ case 47:if(h(15)&&!h(11))add('以肋骨支起西半轴',47,11,'西爪扣住轴颈，盐床西侧的偏心轮开始摇摆。');break
+ case 55:
+  if(h(10)&&!h(12)&&!h(20)){
+   add('套上钢索，吊回东半轴',55,12,'东轴落回轴瓦。钢索的影子指向盐床。')
+   add('吊索脱槽，轴头跌上斜床',55,20,'轴头滚向白沙的斜床，另一端翘起，露出尾骨下的旧检修孔。')
+  }
+  break
+ case 53:if(h(20)&&!h(12))add('从检修孔逐齿顶起旧千斤顶',53,12,'每顶一齿，止退爪就锁一齿。轴头落回轴瓦。');break
+ case 54:if(h(20)&&!h(12))add('把滚木送进轴下，用吊篮余重沿斜床牵引',54,12,'利用斜面把滚动的轴头导回轴瓦，无需悬吊。');break
+ case 52:if(h(11)&&h(12)&&!h(13))add('借偏心轮合上套筒',52,13,'两轴同步旋转。抬头能看见垂铃横梁伸向屋脊。');break
+ case 28:if(h(13)&&!h(14))add('拔出轿厢运输锁',28,14,'井下的轿厢微微升起，沿屋脊缺口回到开场。');break
+ }
+ return out
+}
+function reason(s,p){
+ const a=Math.min(p.from,p.to),b=Math.max(p.from,p.to),h=i=>yes(s,i)
+ if(p.type==='updraft')return s.at===4?(h(21)?'逆风无法下行':'落差致命'):'需乘风'
+ if(p.type==='lift'&&s.at===4)return '需配重'
+ if(a===5&&b===9&&s.at===5)return '只能从断梁滑下'
+ if(p.type==='drop'&&s.at===p.to)return '单向落差'
+ if(a===2&&b===31)return h(14)?'乘轿厢':'轿厢尚未就绪'
+ if(a===2&&b===3&&!h(0))return '先试乘'
+ if(['3-11','7-11','44-45','20-67'].includes(a+'-'+b)&&!h(8))return '楼层未对齐'
+ if((a===12&&[16,22].includes(b))&&!h(9))return '浮台未升'
+ if(a===24&&b===67&&!h(7))return '梯子未落'
+ if(a===27&&b===28&&!h(13))return '横梁未伸出'
+ if(a===33&&b===34&&h(16))return '吊钩已断'
+ if(a===33&&b===34&&s.at===33)return '需借吊钩'
+ if(a===45&&b===46&&h(19))return '骨梁已断'
+ if(a===45&&b===48&&s.at===45&&!h(15)&&!h(19))return '需撑骨梁'
+ if(a===45&&b===46&&s.at===45&&!h(15))return '需压骨梁'
+ if(a===57&&b===58&&s.at===57)return h(3)&&!h(4)?'蛾已飞走':'需搭蛾'
+ if(a===60&&b===61&&s.at===61)return '高窗单向落下'
+ if(a===61&&b===64&&s.at===61)return '检修口只出'
+ if(a===64&&b===65&&s.at===65)return h(5)?'需乘风':'风机停转'
+ if(b===68&&!h(6))return '悬索松弛'
+ return ''
+}
+function choices(s,paths){
+ if(s.at===31)return []
+ const out=options(s)
+ for(const p of paths){
+  if(p.from!==s.at&&p.to!==s.at||reason(s,p))continue
+  const at=p.from===s.at?p.to:p.from
+  out.push({at,bits:s.bits,note:'',title:''})
+ }
+ return out
+}
+// While a failed device remains unresolved, keep the changed scenery and routes visible.
+const failures=[
+ [16,1,33,'断钩','沿侧洞去双轨看车钩，或退回断梁，从鸦巢绕上高炉顶。'],
+ [17,2,44,'翻车','灰坑有一盘散矿，弧廊下悬着空车架。斗门还关着。'],
+ [3,6,57,'惊蛾','灯室能把亮斑移回纱廊。叠台下还有一台卡死的风机。'],
+ [18,7,68,'漏砂','回风井有一只瘪风囊，蛾庭的检修梯也露出来了。'],
+ [19,15,45,'断梁','上缘已经断开。空肺有短骨，风囊下有泄风口。'],
+ [20,12,55,'脱索','尾骨下有检修孔，白沙一侧可以走斜床。']
+]
+if(typeof module!=='undefined')module.exports={chapters,choices,yes,reason,stages,failures}
+
+// Route-review sketches, not game textures. Only the actual opening is interactive.
+const recesses=[
+ [33,38,16,178,128,'秤盘下的铁网掀起，里面能蹲着穿过去。'],
+ [57,62,3,242,138,'掀开帆布，身后是一条滑进旧库的斜槽。'],
+ [20,21,null,85,135,'帘布后面有桌椅，窗外能看见钢索经过沉井。'],
+ [48,56,null,202,126,'沿着浮尘钻过骨缝，头顶的弧梁逐渐连成整具胸腔。'],
+ [28,32,null,107,88,'跟着白蛾爬进残墙，另一侧是旧巢。']
+]
+function recessAt(s,seen,found){
+ return recesses.find(([at,to,lost])=>s.at===at&&!seen.has(to)&&!found.has(to)&&(lost===null||!yes(s,lost)))
+}
+function sketch(r){
+ const [at,to,lost,x,y]=r
+ const cloth=at===57||at===20
+ let scene=''
+ if(at===33){
+  scene='<path d="M0 56L146 62 142 81 0 76ZM194 69L320 40V60L196 87Z"/><path fill="none" stroke="#111" stroke-width="3" d="M5 72Q132 193 287 68M12 75Q148 168 294 64"/>'
+  for(let j=0;j<15;j++)scene+='<path stroke="#141414" stroke-width="2" d="M'+(j*18+22)+' '+(80+44*Math.sin(j/14*Math.PI))+'l18 13"/>'
+ }else if(cloth){
+  scene='<path d="M0 17H320V27H0ZM20 22H48V151H20ZM286 22H301V153H286Z"/>'
+  for(const a of [x-112,x+10])scene+='<path class="veil" d="M'+a+' 22h105q-9 66 2 114l-16 -6 -4 11 -39 -6 -19 8 -35 -2Z"/>'
+ }else if(at===48){
+  for(let j=-1;j<6;j++)scene+='<path d="M'+(j*68)+' -7q-62 95 14 165h14q-50 -62 16 -165Z"/>'
+ }else{
+  scene='<path d="M0 0H191L167 28 140 38 112 66 107 90 126 126 104 156 0 178ZM142 142L235 43 242 52 165 154Z"/>'
+ }
+ let flecks=''
+ for(let j=0;j<8;j++)flecks+='<circle class="dust" style="animation-delay:-'+j*.47+'s" cx="'+(x+Math.sin(j*7)*21)+'" cy="'+(y-4-j*3)+'" r="'+(at===28?1.7:1)+'" fill="#fff"/>'
+ return '<svg viewBox="0 0 320 177" aria-label="局部剪影推演"><defs><radialGradient id="mistlight"><stop stop-color="#c5c5c5"/><stop offset="1" stop-color="#373737"/></radialGradient></defs><rect width="320" height="177" fill="url(#mistlight)"/><path fill="#242424" opacity=".5" d="M59 0H88V177H59ZM260 0H271V177H260Z"/><g fill="#090909">'+scene+'<path d="M0 142Q52 150 103 145T210 146L320 131V177H0Z"/></g><g transform="translate('+x+' '+y+')"><path fill="#111" d="M-28 15Q-20 -20 -10 -11L-1 -16Q19 -16 29 15Z"/><path fill="#999" d="M-14 5Q0 -8 11 -5L18 5Z"/></g>'+flecks+'<circle id="inspect" role="button" aria-label="查看缝隙" tabindex="0" cx="'+x+'" cy="'+y+'" r="27" fill="transparent"/></svg>'
+}
+
+const {rooms,paths}=data
+const $=id=>document.getElementById(id),num=i=>String(i).padStart(2,'0')
+const sites=[2,3,4,7,12,19,28,33,41,42,43,44,45,47,48,49,52,53,54,55,57,61,63,64,65,66,68]
+const start={at:0,bits:0,title:'',note:'蛛洞塌了。坡下有一束日光，光里悬着一只轿厢。'}
+let historySteps=[start],fog=true
+$('groups').innerHTML=chapters.map(([name,ids,type,desc],i)=>'<div><em>'+num(i+1)+'　'+name+'</em>　<small>'+type+'</small><p>'+ids.map(n=>num(n)+' '+rooms[n].name).join(' · ')+'</p>'+desc+'</div>').join('')
+$('fallbacks').innerHTML=failures.map(([,,,label,clue],i)=>'<article><em>'+label+'</em><p>'+clue+'</p></article>').join('')
+function take(t){if(t){historySteps.push(t);paint()}}
+function goal(s){
+ const h=i=>yes(s,i)
+ const pending=failures.filter(([lost,solved])=>h(lost)&&!h(solved))
+ if(pending.length)return pending.map(([,,,title,clue])=>title+' · '+clue).join('　／　')
+ if(s.at===31)return '日光越过头顶，已回到地面。'
+ if(!h(0))return '到升降机里试乘，看看它为什么升不上去。'
+ if(!h(2)||!h(7))return [!h(2)?h(1)?'西 · 追上满车，释放配重':'西 · 让卷扬轮转起来':'',!h(7)?h(6)?'东 · 去远烟囱退开托爪':'东 · 从高处松开制动臂':''].filter(Boolean).join('　／　')
+ if(!h(8))return '回到歪灯下，让整栋楼下降。'
+ if(!h(11)||!h(12))return [!h(11)?h(15)?'西 · 在肋庭支轴':'西 · 到鲸口放稳骨梁':'',!h(12)?h(10)?'东 · 去末端矿脉吊轴':'东 · 到沉井松索':''].filter(Boolean).join('　／　')
+ if(!h(13))return '两轴到位。回盐床核心接合套筒。'
+ return h(14)?'沿缺口滑回开场的升降机。':'经垂铃登屋脊，取下运输锁。'
+}
+function paint(){
+ const s=historySteps.at(-1),{at,bits}=s,seen=new Set(historySteps.map(t=>t.at)),known=new Set(seen),used=new Set()
+ document.body.classList.toggle('blind',fog)
+ const found=new Set(historySteps.map(t=>t.found))
+ const hidden=fog?recesses.filter(([a,b,k])=>!seen.has(b)&&!found.has(b)&&(k===null||!yes(s,k))).map(r=>r[1]):[]
+ const r=fog&&recessAt(s,seen,found)
+ $('detail').innerHTML=r?sketch(r):''
+ if(r){
+  const inspect=()=>take({at,bits,found:r[1],title:'查看缝隙',note:r[5]})
+  $('inspect').onclick=inspect
+  $('inspect').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspect()}}
+ }
+ for(const [i,p] of paths.entries()){
+  if(hidden.includes(p.from)||hidden.includes(p.to))continue
+  if(seen.has(p.from))known.add(p.to)
+  if(seen.has(p.to))known.add(p.from)
+  if(historySteps.some((t,j)=>j&&((t.at===p.from&&historySteps[j-1].at===p.to)||(t.at===p.to&&historySteps[j-1].at===p.from))))used.add(i)
+ }
+ const opts=choices(s,paths).filter(o=>o.title||!hidden.includes(o.at)),next=opts.filter(o=>o.at!==at&&!hidden.includes(o.at)).map(o=>o.at)
+ let svg='<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H50V50" fill="none" stroke="#bbb" opacity=".045"/></pattern></defs><rect x="-18" y="-22" width="1408" height="775" fill="url(#grid)"/>'
+ for(const [i,p] of paths.entries()){
+  if(hidden.includes(p.from)||hidden.includes(p.to))continue
+  if(fog&&!seen.has(p.from)&&!seen.has(p.to))continue
+  const a=rooms[p.from],b=rooms[p.to],closed=reason(s,p),on=next.includes(a.id)&&b.id===at||next.includes(b.id)&&a.id===at
+  const color=on?'#ffc083':closed?'#656d72':used.has(i)?'#f1ece3':'#78838a'
+  const dash=closed?'2 7':p.type==='crouch'?'7 5':'none'
+  svg+='<path d="M'+a.x+' '+a.y+' C'+p.controls.join(' ')+' '+b.x+' '+b.y+'" fill="none" stroke="'+color+'" stroke-width="'+(on?4:used.has(i)?3.5:2.5)+'" stroke-dasharray="'+dash+'"/>'
+  if(p.type==='drop'||p.type==='updraft'){
+   const [x,y,u,v]=p.controls,ang=Math.atan2(b.y+v-y-a.y,b.x+u-x-a.x)*180/Math.PI
+   svg+='<path d="M-8 -6L8 0L-8 6Z" transform="translate('+((a.x+3*x+3*u+b.x)/8)+' '+((a.y+3*y+3*v+b.y)/8)+') rotate('+ang+')" fill="'+color+'"/>'
+  }
+ }
+ for(const {x,y,id,name} of rooms){
+  if(fog&&!known.has(id))continue
+  const live=next.includes(id),here=at===id,hot=live||here
+  const col=seen.has(id)&&!hot?"#a5d8bd":hot?'#ffc083':seen.has(id)?'#f1ede3':'#abb4b8'
+  const tag=sites.includes(id)
+  svg+='<g transform="translate('+x+' '+y+')" class="'+(live?'live':here?'here':'')+'" data-id="'+id+'"><title>'+num(id)+' '+name+'</title><circle r="21" fill="transparent"/>'
+  if(here)svg+='<circle r="14" fill="#493729" stroke="#ffc083" stroke-width="2"/>'
+  svg+=tag?'<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="'+col+'"/>':'<circle r="'+(hot?7:5)+'" stroke="'+col+'" stroke-width="2" fill="'+(hot||seen.has(id)?col:'#181b1c')+'"/>'
+  svg+='<text y="'+([1,7,16,21,31,40,41,44,48,49,53,55,56,66,68].includes(id)?29:-17)+'">'+name+'</text></g>'
+ }
+ $('map').innerHTML=svg
+ $('map').querySelectorAll('.live').forEach(el=>el.onclick=()=>take(opts.find(o=>o.at===+el.dataset.id)))
+ const chapter=chapters.find(c=>c[1].includes(at))
+ $('place').textContent=num(at)+'　 /　'+chapter[2]
+ $('title').textContent=rooms[at].name
+ $('note').textContent=s.note
+ $('gate').textContent=goal(s)
+ const damage=failures.find(([lost,,site])=>site===at&&yes(s,lost))
+ $('advice').textContent=damage?(yes(s,damage[1])?'已经从另一条路解决。原处保留失手后的变化。':'原来的操作已失效。可以离开这里，从其他方向继续。'):chapter[3]
+ if(at===9)$('advice').textContent='脚下的斜撑通向岔道。滑下去后，要回旧轨乘吊台才能再上来。'
+ if(r)$('advice').textContent=''
+ $('count').textContent=seen.size+' / 69 处已走过　·　103 条通道'
+ $('task').replaceChildren()
+ $('near').replaceChildren()
+ for(const o of opts){
+  const el=document.createElement('button')
+  el.textContent=o.title||rooms[o.at].name
+  if(!o.title)el.innerHTML+='<small>'+(seen.has(o.at)?'已走过':'前往')+'</small>'
+  el.onclick=()=>take(o)
+  $(o.title?'task':'near').append(el)
+ }
+ if(at!==31)for(const p of paths){
+  if(![p.from,p.to].includes(at))continue
+  const to=p.from===at?p.to:p.from
+  if(next.includes(to)||hidden.includes(to))continue
+  const el=document.createElement('button')
+  el.disabled=true;el.innerHTML=rooms[to].name+'<small>'+reason(s,p)+'</small>'
+  $('near').append(el)
+ }
+ const show=([k,title])=>'<b class="'+(yes(s,k)?'ok':(k===0||k===2&&yes(s,0)||k===7&&yes(s,0)||k===8&&yes(s,2)&&yes(s,7)||[11,12].includes(k)&&yes(s,8)||k===13&&yes(s,11)&&yes(s,12)||k===14&&yes(s,13))?'now':'')+'">'+(yes(s,k)?'✓ ':'')+title+'</b>'
+ $('flow').innerHTML=[[0],[1,2],[3],[4,5],[6],[7]].map(ids=>'<div>'+ids.map(i=>show(stages[i])).join('')+'</div>').join('<i>→</i>')+'<i>→</i><b class="'+(at===31?'ok':'')+'">乘梯回地面</b>'
+ $('trail').textContent=historySteps.map(t=>(t.title?'〔'+t.title+'〕':'')+rooms[t.at].name).join(' → ')
+ $('undo').disabled=historySteps.length<2
+ $('mist').classList.toggle('active',fog);$('full').classList.toggle('active',!fog)
+}
+const west=[1,2,2,3,4,8,9,33],east=[1,2,2,3,22,23,24,25,57]
+function replay(ids){
+ historySteps=[start]
+ for(const id of ids){
+  const t=choices(historySteps.at(-1),paths).find(o=>o.at===id)
+  if(!t)throw Error('invalid preview '+id)
+  historySteps.push(t)
+ }
+ paint()
+}
+$('rail').onclick=()=>replay(west.slice(0,5))
+$('west').onclick=()=>replay(west)
+$('east').onclick=()=>replay(east)
+const cart=[...west,34,37,40,41,41,43,44]
+const sand=[...east,58,59,60,64,64,65,68]
+const lower=[...cart,44,43,41,6,5,4,...sand.slice(3),68,66,67,24,23,22,3,11]
+$('cart').onclick=()=>replay(cart)
+$('sand').onclick=()=>replay(sand)
+$('deep').onclick=()=>replay([...lower,13,17,18,45])
+const axle=[...lower,13,14,15,19,19,52,54,55]
+$('axle').onclick=()=>replay(axle)
+$('curtain').onclick=()=>replay([...lower,13,14,15,19,20])
+$('old').onclick=()=>replay([...lower,13,17,18,45,46,47,47,50,52,19,19,52,53,55,55,54,52,52,19,20,67,24,26,27,28])
+$('mist').onclick=()=>{fog=true;paint()}
+$('full').onclick=()=>{fog=false;paint()}
+$('undo').onclick=()=>{if(historySteps.length>1)historySteps.pop();paint()}
+$('reset').onclick=()=>replay([])
+paint()
+</script></html>

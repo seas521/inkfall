@@ -7,7 +7,7 @@ const JOIN_X:=3420.0
 const INK:=Color("050606")
 const ROOTS=preload("res://assets/art/descent/mine-valley-exit-v8/rooted-rock-bank.png")
 const Softness=preload("res://scripts/chapters/mine_cached_softness.gd")
-const Plants=preload("res://scripts/chapters/mine_valley_plants.gd")
+const Plants=preload("res://scripts/chapters/fog_bay_v94/approach_grass.gd")
 var relay
 var detached:=false
 var terrain:Polygon2D
@@ -25,8 +25,8 @@ func _ready()->void:
  curve.add_point(Vector2(x+39,y+585),Vector2(-18,-80),Vector2(29,116))
  curve.add_point(Vector2(x+116,y+1200),Vector2(-33,-130),Vector2.ZERO)
  face=curve.get_baked_points()
- for at in range(int(x),int(JOIN_X+180),6):top.append(Vector2(at,ground_y(at)))
- top.append(Vector2(JOIN_X+180,ground_y(JOIN_X+180)))
+ for at in range(int(x),2770,6):top.append(Vector2(at,ground_y(at)))
+ top.append(Vector2(2770,ground_y(2770)))
  collider_points=top.duplicate()
  collider_points.append(Vector2(top[-1].x,y+1500))
  collider_points.append(Vector2(face[-1].x,y+1500))
@@ -44,20 +44,21 @@ func _ready()->void:
  var bounds:=Rect2(collider_points[0],Vector2.ZERO)
  for point in collider_points:bounds=bounds.expand(point)
  Softness.node(self,terrain,bounds,1.35,3).name="soft_rooted_valley_bank"
- var plants:=Plants.new();plants.ground=ground_y;plants.start_x=x;add_child(plants)
+ # The same clumps continue from the mine landing into the bay. Mine-local
+ # x=2950+2*bay_x, including after detach_to_c changes this node's origin.
+ var plants:=Plants.new();plants.ground=ground_y
+ plants.path_scale=2.;plants.path_origin=2950.;plants.depth=7
+ plants.start_x=(x-2950.)*.5;plants.end_x=-90.
+ add_child(plants)
+ var near_grass:=Plants.new();near_grass.ground=ground_y;near_grass.foreground=true
+ near_grass.path_scale=2.;near_grass.path_origin=2950.;near_grass.depth=12
+ near_grass.start_x=(x-2950.)*.5;near_grass.end_x=-90.
+ add_child(near_grass)
  z_as_relative=false;z_index=3
  queue_redraw()
 func ground_y(x:float)->float:
- var start:float=relay.EXIT_X+450
- if x<=start:return relay.EXIT_Y
- if x>=C_START:return relay.room.gap.level.ground_y(x-C_OFFSET.x)+C_OFFSET.y
- var t:float=clampf((x-start)/(C_START-start),0,1)
- # Hermite end tangents join the level landing and C's existing 1:10 bank.
- var end:float=280+C_OFFSET.y
- var h00:=2*t*t*t-3*t*t+1
- var h01:=-2*t*t*t+3*t*t
- var h11:=t*t*t-t*t
- return h00*relay.EXIT_Y+h01*end+h11*(C_START-start)*.1
+ # The bay takes over a few steps after the cart stop; no legacy uphill bank.
+ return relay.EXIT_Y
 func face_x(y:float)->float:
  if face.is_empty():return relay.EXIT_X
  for i in face.size()-1:

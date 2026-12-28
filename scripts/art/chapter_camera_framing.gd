@@ -80,6 +80,12 @@ func target(level:Node2D)->float:
   return forest_target(level,feet)
  intent=&"traversal"
  if route==null or not route.active or route.failure_time>0:return 1.0
+ if route.mine_trial!=null and level.fog_bay!=null and level.fog_bay.initialized:
+  var cart=route.mine_trial.gap.art.pair_room.relay
+  if (cart.airborne or cart.cart_landed) and not cart.wrecked and not cart.exit_cart_falling:
+   intent=&"mine-bay-vista"
+   var extent:Vector2=level.get_viewport_rect().size
+   return maxf(extent.x/1914.,extent.y/822.)*.501
  feet=route.feet()
  if feet.y< -3510. or feet.x< -3100.:return 1.0
  var hoist:=band(feet.x,-560.,430.,260.)

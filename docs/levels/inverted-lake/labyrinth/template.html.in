@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨坠 · 地下迷宫 / 路线试走</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#e2e2da;font:15px/1.6 system-ui,sans-serif;--gold:#ffc083;--dim:#a2a7aa}main{max-width:1920px;margin:auto;padding:24px 3vw}header,nav,footer,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}h1,h2{margin:0;font:normal 28px/1.45 serif;letter-spacing:.08em}h2{font-size:24px}small,summary,footer,p{color:var(--dim)}small{letter-spacing:.1em;font-size:12px}button{background:none;color:inherit;border:1px solid #41464a;padding:8px 15px;font:inherit;cursor:pointer;border-radius:3px}button:hover,button.active{color:var(--gold);border-color:var(--gold);background:#30271f}button:disabled{opacity:.35;cursor:default}section{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:22px;margin:22px 0}#map{width:100%;background:radial-gradient(ellipse at 55% 47%,#222629,#131618 90%);border:1px solid #32373a;display:block}aside{border-left:1px solid #35393c;padding-left:22px}p{margin:10px 0 16px}aside button{width:100%;text-align:left;margin:3px 0;display:flex;justify-content:space-between;align-items:center}em{font-style:normal;color:var(--gold)}b{font-weight:500}#near{margin-bottom:12px}#near small{letter-spacing:0}#advice{font-size:14px}svg text{font-size:17px;fill:#dadad4;paint-order:stroke;stroke:#171a1c;stroke-width:4;stroke-linejoin:round;text-anchor:middle}svg g.live{cursor:pointer}g.live:hover text{fill:white;font-weight:700}svg .here text,svg .live text{fill:#ffca91}#legend{margin-top:12px;font-size:13px;color:#a3aaae;display:flex;flex-wrap:wrap;gap:16px}footer{border-top:1px solid #373b3e;padding-top:12px;font-size:13px}summary{cursor:pointer}#trail{margin-top:12px;font-size:14px;color:#b8b9b6}details{margin-top:15px}#log{font-size:13px;margin-top:8px;color:#b5b9bd}#gate{color:#b5b9bd;border-top:1px solid #35393c;padding-top:12px}#gate div{font-size:14px;margin-top:5px}#gate .yes{color:var(--gold)}@media(max-width:970px){section{grid-template-columns:1fr}aside{border:0;padding:0}#near{display:flex;gap:6px;flex-wrap:wrap}aside button{width:auto;gap:10px}.scroll{overflow:auto}#map{min-width:900px}header{gap:16px}}
+#task{padding:10px 0;margin:8px 0;border-top:1px solid #424242}#task p{color:#d3cabe;margin:5px 0}#advice{margin-bottom:4px}#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:#33373a}#groups div{background:#16191b;padding:14px}#groups p{margin:4px 0}#groups span{color:#b5c9c3;font-size:14px}
+</style>
+<main>
+<header><div><small>INKFALL　 /　 路线研究　 01</small><h1>地下迷宫　<span style="color:#93989a;font-size:18px">路线与房间联动</span></h1></div>
+<nav><button id="full">全图</button><button id="mist">探索</button><button id="undo">撤回一步</button><button id="reset">回到入口</button></nav></header>
+<section><div><div class="scroll"><svg id="map" viewBox="-18 -22 1408 775" role="group" aria-label="路线网络"></svg></div>
+<div id="legend"><em>◎ 当前位置　● 可走</em><span>白线　已走过</span><span>┄┄　窄洞</span><span>→　单向落差</span><span>···　尚未接通</span><span>◇　段落关键点</span></div>
+<details><summary>足迹与路线记录</summary><div id="trail"></div></details></div>
+<aside><small id="place"></small><h2 id="title"></h2><p id="advice"></p><div id="task"></div><small>相邻通道</small><div id="near"></div><div id="gate"></div><div id="log"></div></aside></section>
+<footer><span>点击相邻亮点试走，菱形处可模拟完成本段。探索模式只显示走过的地方与邻接路口。撤回仅用于设计验收。</span><span id="count"></span></footer>
+<details><summary>首次游玩预算　/　90–130 分钟（未实测）</summary><p>入口 5–8 分钟 · 西矿 20–28 分钟 · 东翼 20–28 分钟 · 悬楼与装卸坑 7–10 分钟 · 谷底 30–42 分钟 · 屋脊回门 8–14 分钟。69 处是路标，24 段中含 6 段动作、2 段过渡。路线图只模拟结果，不统计为游玩时间。</p></details><details><summary>24 个段落　/　查看每段的地点、前置条件和影响</summary><div id="groups"></div></details>
+<details><summary>路线边界与验收约定</summary><p>沿用倒星湖原图的空间坐标与 98 条连线，另接 5 条通道。这里的地点是认路用的地标，无须切房间。图上距离与实际步行时间无关。到达关键位置后可单独模拟完成当地内容，正式玩法未定。</p><p>卸料崖与远烟囱可任意换序。两翼处理完毕，回到悬楼放行才改变连接。深部可从两端进入，装卸坑、鲸口与末端矿脉三处都处理后才能在盐床接通上行路。由屋脊单向回落到开场的封门。屋顶只解决局部通路，不能从悬楼直接出谷。</p><p>保留的玩法原型只占地图中的局部。03／11 是悬楼上下站，12 是装卸坑，33–44 是西矿，57–68 是东翼。图中的动作被略过，未修改现有独立白盒。</p></details>
+</main>
+<script>
+const data=/*DATA*/;
+/*MODEL*/
+const {rooms,paths}=data,{initial,step,edges,block,solve}=network(data)
+const $=id=>document.getElementById(id), num=i=>String(i).padStart(2,'0')
+const zones=i=>i<=3||i===31?'入口与悬楼':i<=10?'旧轨层':i<=21?'下层断谷':i<=32?'东岸与屋脊':i<=44?'西矿':i<=56?'深部骨谷':'东翼烟道'
+const info={0:'从森林蛛网破口向下。落差不能逆爬。',2:'出路就在这里。先记住门上方那处缺口。',3:'西边通旧轨，东边通栈道。歪灯下方还能看见一层。',4:'沿上缘挤过去，或从下方干廊反绕。',8:'下方是入口。跳下去会回到最初的坡道。',11:'歪灯又出现了。可以从两侧向谷底绕行。',14:'折脊在下方。跳落后，需要另找回程。',28:'下方就是第一次看见的那扇门。',31:'已从开场的门走出。可撤回一步复查其他通道。',44:'西矿尽头。可以从高炉顶回旧轨，也能绕到摘钩台。',45:'两排肋骨通向不同高度，中间有一处窄缝。',55:'矿脉在这里折返，沿盐床能回到东边的沉井。',68:'可以沿回风井找回风隙，也可以从上层回灯室。'}
+$('groups').innerHTML=puzzles.map(([name,ids,target,req,q,effect],i)=>'<div><em>'+num(i+1)+'　'+name+'</em>　<small>'+types[i]+'</small><p>'+ids.map(n=>rooms[n].name).join(' · ')+'</p>'+q+'<p>前置　'+(req.map(g=>g.map(n=>puzzles[n][0]).join(' 或 ')).join('、')||'无')+'</p><span>↳ '+effect+'</span></div>').join('')
+let historySteps=[initial],fog=false
+function resolveHere(){
+ const s=solve(historySteps.at(-1))
+ if(s){historySteps.push(s);paint()}
+}
+function move(id){
+ const s=step(historySteps.at(-1),id)
+ if(s){historySteps.push(s);paint()}
+}
+function paint(){
+ const {at,bits}=historySteps.at(-1),seen=new Set(historySteps.map(s=>s.at)),known=new Set(seen),used=new Set()
+ for(const i of seen)for(const e of edges[i])known.add(e.to)
+ for(let i=1;i<historySteps.length;i++)if(historySteps[i].at!==historySteps[i-1].at)used.add(edges[historySteps[i-1].at].find(e=>e.to===historySteps[i].at).i)
+ const next=edges[at].filter(e=>!block(bits,e.i,at)&&at!==31).map(e=>e.to)
+ let svg='<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H50V50" fill="none" stroke="#bbb" opacity=".045"/></pattern></defs><rect x="-18" y="-22" width="1408" height="775" fill="url(#grid)"/>'
+ for(const [i,p] of paths.entries()){
+  if(fog&&!seen.has(p.from)&&!seen.has(p.to))continue
+  const a=rooms[p.from],b=rooms[p.to],closed=block(bits,i,p.from),on=next.includes(a.id)&&b.id===at||next.includes(b.id)&&a.id===at
+  const color=on?'#ffc083':closed?'#656d72':used.has(i)?'#f1ece3':'#78838a'
+  const dash=closed?'2 7':p.type==='crouch'?'7 5':'none'
+  svg+='<path d="M'+a.x+' '+a.y+' C'+p.controls.join(' ')+' '+b.x+' '+b.y+'" fill="none" stroke="'+color+'" stroke-width="'+(on?4:used.has(i)?3.5:2.5)+'" stroke-dasharray="'+dash+'"/>'
+  if(p.type==='drop'){
+   const [x,y,u,v]=p.controls,ang=Math.atan2(b.y+v-y-a.y,b.x+u-x-a.x)*180/Math.PI
+   svg+='<path d="M-8 -6L8 0L-8 6Z" transform="translate('+((a.x+3*x+3*u+b.x)/8)+' '+((a.y+3*y+3*v+b.y)/8)+') rotate('+ang+')" fill="'+color+'"/>'
+  }
+ }
+ for(const {x,y,id,name} of rooms){
+  if(fog&&!known.has(id))continue
+  const live=next.includes(id),here=at===id,hot=live||here
+  const col=has(bits,who(id))&&!hot?"#a5d8bd":hot?'#ffc083':seen.has(id)?'#f1ede3':'#abb4b8'
+  const tag=puzzles[who(id)][2]===id
+  svg+='<g transform="translate('+x+' '+y+')" class="'+(live?'live':here?'here':'')+'" data-id="'+id+'"><title>'+num(id)+' '+name+'</title><circle r="21" fill="transparent"/>'
+  if(here)svg+='<circle r="14" fill="#493729" stroke="#ffc083" stroke-width="2"/>'
+  svg+=tag?'<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="'+col+'"/>':'<circle r="'+(hot?7:5)+'" stroke="'+col+'" stroke-width="2" fill="'+(hot||seen.has(id)?col:'#181b1c')+'"/>'
+  svg+='<text y="'+([1,7,16,21,31,40,41,44,48,49,53,55,56,66,68].includes(id)?29:-17)+'">'+name+'</text></g>'
+ }
+ $('map').innerHTML=svg
+ $('map').querySelectorAll('.live').forEach(el=>el.onclick=()=>move(+el.dataset.id))
+ $('title').textContent=rooms[at].name
+ $('place').textContent=num(at)+'　 /　'+zones(at)
+ $('advice').textContent=at===3&&has(bits,2)?'悬楼已落座。下站与干廊、装卸坑相通，两翼深处也能入谷。':info[at]||('这里有 '+next.length+' 条可走的路。'+(next.every(i=>seen.has(i))?'邻近路口都见过了。':'有尚未走过的方向。'))
+ $('near').innerHTML=''
+ if(at!==31)for(const {to,i} of edges[at]){
+  const reason=block(bits,i,at),p=paths[i],b=document.createElement('button')
+  b.disabled=!!reason;b.title=reason
+  b.innerHTML='<b>'+rooms[to].name+'</b><small>'+(reason?(p.type==='drop'?'落差':reason):p.type==='drop'?'↓ 单向':p.type==='crouch'?'窄洞':seen.has(to)?'走过':'前往')+'</small>'
+  b.onclick=()=>move(to);$('near').appendChild(b)
+ }
+ const id=who(at), room=puzzles[id],done=has(bits,id)
+ const needed=missing(bits,id).map(group=>group.map(n=>puzzles[n][0]).join(' 或 ')).join('、')
+ const label=types[id]==='动作'?'模拟通过动作段':types[id]==='过渡'?'继续穿行':'模拟解开本房间'
+ $('task').innerHTML=at===31?'':'<small>'+types[id]+'　/　'+room[0]+'</small><p>'+(done?room[5]:room[4])+'</p>'+(done?'':at!==room[2]?'<p>关键位置 · '+rooms[room[2]].name+'</p>':needed?'<p>还需要 · '+needed+'</p>':'<button class="active" id="resolve">'+label+'</button>') 
+ if($('resolve'))$('resolve').onclick=resolveHere
+ $('gate').innerHTML=fog?'':[[8,'西侧配重'],[14,'东侧托爪'],[2,'悬楼落座'],[20,'谷底接通'],[22,'屋脊松闩'],[1,'封门开启']].map(([m,n])=>'<div class="'+(has(bits,m)?'yes':'')+'">'+(has(bits,m)?'●　':'○　')+n+'</div>').join('')
+ $('log').textContent='走过 '+seen.size+' 处　/　完成 '+puzzles.filter((r,i)=>has(bits,i)).length+' 段'
+ $('count').textContent=rooms.length+' 处地标　'+paths.length+' 条通道'
+ $('trail').textContent=historySteps.map((s,i)=>s.at===historySteps[i-1]?.at?'✓':rooms[s.at].name).join(' → ')
+ $('undo').disabled=historySteps.length<2
+ $('mist').classList.toggle('active',fog);$('full').classList.toggle('active',!fog)
+}
+$('mist').onclick=()=>{fog=true;paint()}
+$('full').onclick=()=>{fog=false;paint()}
+$('undo').onclick=()=>{if(historySteps.length>1)historySteps.pop();paint()}
+$('reset').onclick=()=>{historySteps=[initial];paint()}
+paint()
+</script></html>

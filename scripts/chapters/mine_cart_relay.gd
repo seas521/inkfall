@@ -775,11 +775,17 @@ func _integrate(h:float)->void:
   else:flight_rotation=move_toward(flight_rotation,atan2(flight_velocity.y,flight_velocity.x),h*.8)
   pitches[1]=flight_rotation
   var wall_x:float=exit_scene.face_x(positions[1].y-18)
-  if before.x<wall_x-24 and positions[1].x>=wall_x-24 and positions[1].y>EXIT_Y+14:
+  # A marginal shot can cross the horizontal contact line above the wall,
+  # then descend below the landing tolerance on the next substep. Resolve
+  # that penetration too; otherwise the car/passenger fall inside the bank.
+  # A landed car deliberately rolling back over the lip keeps its own axle
+  # support/fall rule rather than becoming a new frontal impact.
+  if not exit_cart_falling and positions[1].x>=wall_x-24 and positions[1].y>EXIT_Y+14:
    _crash_into_bank(wall_x)
    return
   if before.y<=EXIT_Y and positions[1].y>=EXIT_Y and flight_velocity.y>0 and positions[1].x>=EXIT_X+20:
    airborne=false;exit_cart_falling=false;cart_landed=true;state=State.LANDED;positions[1].y=EXIT_Y;pitches[1]=0
+   impact_driven[1]=true;ramp_return[1]=false
    landing_speed=flight_velocity.length();suspension_v[1]=minf(120,flight_velocity.y*.22);velocities[1]=flight_velocity.x*.70;terminal_age=0
    room.mechanical_impulse(positions[1],.16);art.impact(positions[1],70)
   elif positions[1].y>room.TRACK_Y+650:

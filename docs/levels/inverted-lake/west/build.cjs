@@ -1,0 +1,6 @@
+const fs=require("node:fs")
+const src=fs.readFileSync(__dirname+'/layout.html.in','utf8')
+const data=require('../routes.json')
+const paths=data.paths.filter(e=>e.phase===1||e.from===6&&e.to===7).map(({from,to,type,phase})=>({from,to,type,phase}))
+const rooms=data.rooms.map(r=>({name:r.name}))
+fs.writeFileSync(__dirname+'/index.html',src.replace("/*DATA*/",JSON.stringify({rooms,paths})))

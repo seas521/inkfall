@@ -17,7 +17,7 @@ const ROPE_PICK_SECONDS := 1.10  # the controller's rope_pick_time
 const ROPE_LET_GO_SECONDS := 0.40
 const FOOT_SINK := 3.0  # px below the contact line
 const GRIP_CYCLE_DISTANCE := 73.0  # px of travel per loop (the previous art used 73.5): feet do not slide much
-const GRIP_ACTIONS := [&"grip_engage", &"grip_hold", &"push", &"pull", &"grip_release"]
+const GRIP_ACTIONS := [&"grip_engage", &"grip_hold", &"push", &"pull", &"grip_release", &"brace_push"]
 # The fan: the controller locks him for FAN_LOCK_TIME while the clip plays up to FAN_LOCK_FRAMES, then the rest of the
 # clip carries on in real time until he moves. The swing plays in full (the wind comes at the power stroke).
 const FAN_LOCK_FRAMES := 60.0
@@ -114,11 +114,12 @@ func finish_rope_ladder()->void:
 # The player's capsule is round at the bottom, so on slopes, planks and the raft his feet would hover above the surface.
 # Rays from the visible sole down to what he stands on give the small drop that puts them on it (the previous actor
 # does the same with surface_contact.gd).
-func apply_surface_contact(delta: float, body: CharacterBody2D, grounded: bool) -> void:
+func apply_surface_contact(delta: float, body: CharacterBody2D, grounded: bool, contact_scale: float = 1.0, drag_ground: Callable = Callable()) -> void:
 	if pose.action==&"mine_cart_ride":
 		support_valid=false;support_offset=0
 		return
 	var target := 0.0
+	var dragging_frame := drag_ground.is_valid()
 	support_valid = false
 	# Climbing: once he is over the ledge (knees, hands, then feet on it) the picture is sunk onto the surface by the same few pixels
 	# a standing figure is, so that by the last frame it is exactly where the idle will draw him: no gap while he kneels on the
@@ -130,7 +131,7 @@ func apply_surface_contact(delta: float, body: CharacterBody2D, grounded: bool) 
 		# top edge float above it by a bright sliver otherwise. A pixel deeper while he kneels on it, then back to the idle's
 		# FOOT_SINK by the end.
 		var kneel := smoothstep(0.56, 0.62, progress) * (1.0 - smoothstep(0.76, 0.88, progress))
-		support_offset = FOOT_SINK * smoothstep(0.12, 0.27, progress) + 1.0 * kneel
+		support_offset = (FOOT_SINK * smoothstep(0.12, 0.27, progress) + 1.0 * kneel)*contact_scale
 		support_valid = false
 		position.y += support_offset
 		return
@@ -139,22 +140,30 @@ func apply_surface_contact(delta: float, body: CharacterBody2D, grounded: bool) 
 		var space := body.get_world_2d().direct_space_state
 		for pixel in _sole_points_of_frame():
 			var foot := sprite.to_global(pixel)
-			var query := PhysicsRayQueryParameters2D.create(foot - Vector2(0, 12), foot + Vector2(0, 18), body.collision_mask, [body.get_rid()])
+			if dragging_frame:
+				# Gripping shifts the drawn body sideways independently of the capsule.
+				# On a slope the planted shoe can be outside the normal short ray.
+				best = minf(best, float(drag_ground.call(foot.x)) - foot.y)
+				continue
+			var query := PhysicsRayQueryParameters2D.create(foot - Vector2(0, 12)*contact_scale, foot + Vector2(0, 18)*contact_scale, body.collision_mask, [body.get_rid()])
 			var hit := space.intersect_ray(query)
 			if hit.is_empty() or Vector2(hit.normal).dot(Vector2.UP) < cos(body.floor_max_angle):
 				continue
 			best = minf(best, float(hit.position.y) - foot.y)
 		if best != INF:
 			support_valid = true
-			target = clampf(best, -8.0, 12.0)
+			target = best if dragging_frame else clampf(best, -8.0*contact_scale, 12.0*contact_scale)
 	if grounded:
 		# The ink around every step, plank and floor is soft: its visible edge lies a little under the collision line, and
 		# the silhouette's own edge is softened too, so a foot exactly on the line reads as hovering. Down a little more.
-		target += FOOT_SINK
+		target += FOOT_SINK*contact_scale
 	# a sub-pixel change of the surface under the sole must not make a still figure shiver
-	if support_valid and absf(target - support_offset) < 0.6:
+	if support_valid and absf(target - support_offset) < 0.6*contact_scale:
 		target = support_offset
-	support_offset = move_toward(support_offset, target, delta * 100.0) if delta > 0.0 else target
+	support_offset = move_toward(support_offset, target, delta * 100.0*contact_scale) if delta > 0.0 else target
+	if dragging_frame and support_valid:
+		# Keep one sole on the bank while the other follows the recorded step.
+		support_offset = clampf(support_offset, target - contact_scale, target + contact_scale)
 	position.y += support_offset
 
 const Soles = preload("res://scripts/actors/hood_actor_soles.gd")
@@ -443,6 +452,10 @@ func _rope_pickup_frame() -> Dictionary:
 func _grip_frame() -> Dictionary:
 	var progress_now := float(pose.action_progress)
 	match pose.action:
+		&"brace_push":
+			if progress_now < .25:
+				return {"clip": &"grip_engage", "progress": progress_now / .25}
+			return {"clip": &"push", "frame": lerpf(17.0, 27.0, inverse_lerp(.25, 1.0, progress_now))}
 		&"grip_engage":
 			reset_grip_animation()
 			return {"clip": &"grip_engage", "progress": progress_now}
@@ -510,6 +523,8 @@ func _alignment_target(data: Dictionary, scale_value: float) -> float:
 			return face * (contact_reach + contact_sink - scale_value * first) * (1.0 - float(current_frame_index) / 24.0)
 		return 0.0
 	if pose.action in GRIP_ACTIONS and data.has("hand_offset"):
+		if pose.action == &"brace_push" and current_clip == &"grip_engage":
+			return face * (contact_reach + contact_sink - scale_value * _hand_distance(data)) * smoothstep(0.0, .25, float(pose.action_progress))
 		if pose.action == &"grip_release":
 			# let go: the hands leave the object as the body settles, not tracking it frame by frame
 			var offsets: Array = data.get("hand_offsets", [])

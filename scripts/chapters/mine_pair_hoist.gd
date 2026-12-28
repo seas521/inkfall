@@ -11,6 +11,19 @@ const BASKET_PICKUP_TIME:=BASKET_REACH+BASKET_LIFT
 const BASKET_CONTACT_FRAME:=46.0
 const BASKET_LIFT_FRAME:=65.0
 const THROW_VELOCITY:=Vector2(85,-230)
+const STONE_GRAVITY:=980.0
+# Relative masses and centre-of-mass estimates for the existing art.
+const EMPTY_BASKET_MASS:=1.0
+const BALLAST_MASS:=2.2
+const BASKET_CENTRE_DEPTH:=94.0
+const BASKET_EYE_Y:=-84.0
+const ROPE_SPRING:=980.0
+const ROPE_DAMPING:=24.0
+# The free leg leaves a side-mounted sheave. Take-up and braking transmit
+# a small lateral disturbance, with opposite signs when lowering.
+const GUIDE_LATERAL_COUPLING:=.20
+const LOWER_BASKET_RIM_CLEARANCE:=7.0
+const BASKET_OPENING_HALF_WIDTH:=28.0
 const PUT_TIME:=.92
 const LEVER_TIME:=.78
 const STONE_SCALE:=.62
@@ -21,8 +34,9 @@ const STONE_CENTER:=33.0*STONE_SCALE
 const ROCK_HAND_OFFSET:=Vector2(0,STONE_CENTER)
 const THROW_WINDUP:=float(Clips.CLIPS.hug_throw_charge.frames)/60.0
 const THROW_RELEASE:=float(Clips.CLIPS.hug_throw_release.frames)/60.0
+const THROW_RECOVER:=float(Clips.CLIPS.hug_recover.frames)/60.0
 const THROW_DETACH:=THROW_WINDUP+float(Clips.CLIPS.hug_throw_release.detach_frame)/60.0
-const THROW_TOTAL:=THROW_WINDUP+THROW_RELEASE+float(Clips.CLIPS.hug_recover.frames)/60.0
+const THROW_TOTAL:=THROW_WINDUP+THROW_RELEASE+THROW_RECOVER
 enum Task {NONE, APPROACH, PICKUP, CARRY, PUTDOWN, LEVER, THROW}
 enum Location {GROUND, ARMS, BASKET, AIR, CART}
 var room
@@ -143,8 +157,7 @@ func _try_interact()->bool:
  # pickup approach through the cart body or steal its stationary F press.
  var p:Vector2=room.gap.route.feet()
  if task==Task.CARRY:
-  # The throw is the same action everywhere: no destination mark, automatic
-  # walk, turn-to-target, or velocity calculated from the plate/basket seat.
+  # Start from the player's current position and facing.
   place_in_cart=room.relay!=null and room.relay.can_load(p)
   place_in_basket=not place_in_cart and docked() and absf(p.x-room.scenery.mechanisms.basket.position.x)<85 and absf(p.y-_basket_floor())<12
   facing=level.facing
@@ -233,7 +246,9 @@ func apply_pose(pose)->void:
    elif age<THROW_WINDUP+THROW_RELEASE:
     pose.action=Pose.ACTION_THROW_RELEASE;pose.action_progress=(age-THROW_WINDUP)/THROW_RELEASE
    else:
-    pose.action=&"heavy_recover";pose.action_progress=(age-THROW_WINDUP-THROW_RELEASE)/(THROW_TOTAL-THROW_WINDUP-THROW_RELEASE)
+    pose.action=&"heavy_recover"
+    var recovery_age:=age-THROW_WINDUP-THROW_RELEASE
+    pose.action_progress=recovery_age/THROW_RECOVER
  elif task==Task.LEVER:
   pose.held=-1;pose.equipment=Pose.EQUIPMENT_NONE
   pose.action=&"lever";pose.action_progress=selector_stroke
@@ -246,7 +261,11 @@ func post_present(delta:float)->void:
  if task==Task.PICKUP and age>=grasp_at and not attached and hand!=null:
   var palm:Vector2=actor.body.to_global(hand)
   var center:Vector2=stone_origin-Vector2(0,STONE_CENTER)
-  if absf(palm.x-center.x)<(12 if basket_pickup else 29) and absf(palm.y-center.y)<(24 if basket_pickup else 27):
+  var within_reach:=absf(palm.y-center.y)<27
+  if basket_pickup:
+   # The reaching hands scoop under the stone before lifting it.
+   within_reach=palm.y>center.y-24 and palm.y<stone_origin.y+STONE_BOTTOM+10
+  if absf(palm.x-center.x)<(12 if basket_pickup else 29) and within_reach:
    hand_offset=stone_origin-(palm+ROCK_HAND_OFFSET)
    attached=true;location=Location.ARMS
  if attached and hand!=null:
@@ -258,11 +277,13 @@ func post_present(delta:float)->void:
    _place_stone()
   else:
    stone_origin=carried;stone.position=stone_origin;stone.rotation=0
-   if extracting and stone_origin.y+STONE_BOTTOM<room.scenery.mechanisms.basket.position.y+room.scenery.mechanisms.BASKET_RIM_Y+2:
+   var art=room.scenery.mechanisms
+   # Clear the tilted opening in basket space before changing occlusion.
+   if extracting and art.basket.to_local(stone_origin+Vector2(0,STONE_BOTTOM)).y<art.BASKET_RIM_Y+2:
     extracting=false;inside_basket=false;_basket_occlusion(false)
  if task==Task.THROW and attached and age>=THROW_DETACH:
   attached=false;location=Location.AIR;_basket_occlusion(true);extracting=false;inside_basket=false;inside_cart=false;bounced=false;throws+=1
-  stone_velocity=Vector2(facing*THROW_VELOCITY.x,THROW_VELOCITY.y)
+  stone_velocity=_throw_velocity()
  if task==Task.LEVER:
   var palm:Vector2=actor.grip_hand_world()
   var grip:Vector2=room.scenery.mechanisms.selector_grip()
@@ -273,6 +294,18 @@ func post_present(delta:float)->void:
    target_top=lever_raising;trip_started=true
    room.mechanical_impulse(grip,.018)
  _register_weight()
+func _throw_velocity()->Vector2:
+ var free_throw:=Vector2(facing*THROW_VELOCITY.x,THROW_VELOCITY.y)
+ if not place_in_basket or target_top or not docked():return free_throw
+ var art=room.scenery.mechanisms
+ var rim:Vector2=art.basket.to_global(Vector2(0,art.BASKET_RIM_Y))
+ if (rim.x-room.gap.route.feet().x)*facing<=0:return free_throw
+ # A nearby toss just clears the rim. Keep the flight ballistic after release.
+ var rise_to_rim:=stone_origin.y+STONE_BOTTOM-rim.y
+ var lift_speed:=sqrt(2.0*STONE_GRAVITY*maxf(LOWER_BASKET_RIM_CLEARANCE,rise_to_rim+LOWER_BASKET_RIM_CLEARANCE))
+ # Keep the same forward impulse at every standing distance. The release
+ # point and ballistic travel determine which side receives the stone.
+ return Vector2(facing*THROW_VELOCITY.x,-lift_speed)
 func _place_stone()->void:
  attached=false;hand_offset=Vector2.ZERO;_basket_occlusion(true);extracting=false
  location=Location.BASKET if place_in_basket else Location.GROUND
@@ -291,11 +324,11 @@ func tick_world(delta:float)->void:
   # A changing load releases / takes up tension, then settles naturally.
   if not now_loaded:
    sway_speed+=load_tilt*.12
-   basket_bob_velocity-=12.
   load_pulse=1.0 if now_loaded else -1.0
   room.mechanical_impulse(room.scenery.mechanisms.basket.position,-.018 if now_loaded else .009)
   was_loaded=now_loaded
- load_blend=move_toward(load_blend,1.0 if now_loaded else 0.0,delta*3.2)
+ var supported_load:=now_loaded or (location==Location.AIR and inside_basket and bounced)
+ load_blend=move_toward(load_blend,1.0 if supported_load else 0.0,delta*3.2)
  load_pulse*=exp(-delta*4.5)
  var travel:float=room.scenery.mechanisms.basket_travel
  var target:float=travel if target_top else 0.0
@@ -308,30 +341,42 @@ func tick_world(delta:float)->void:
  var next:=rise+speed*delta
  if (target-rise)*(target-next)<=0 or absf(remaining)<.05:
   if absf(speed)>1:
-   completed_trips+=1;sway_speed+=.020 if loaded() else .033
+   completed_trips+=1
    room.mechanical_impulse(room.scenery.mechanisms.basket.position,-.024 if loaded() else -.010)
    room.pressure._emit_dust(room.scenery.mechanisms.basket.position+Vector2(0,26),4 if loaded() else 2)
   rise=target;speed=0
  else:rise=clampf(next,0,travel)
+ var lift_acceleration:float=(speed-previous_speed)/maxf(delta,.001)
+ var length:float=maxf(100,room.scenery.mechanisms.basket_rest.y-rise-room.scenery.mechanisms.CROWN.y+BASKET_EYE_Y)
+ var rest_length:float=maxf(100,room.scenery.mechanisms.basket_rest.y-room.scenery.mechanisms.CROWN.y+BASKET_EYE_Y)
+ var rope_stiffness:float=ROPE_SPRING*rest_length/length
+ var ballast_mass:float=BALLAST_MASS*load_blend
+ var mass:float=EMPTY_BASKET_MASS+ballast_mass
+ var stone_depth:float=room.scenery.mechanisms.BASKET_SEAT_Y-STONE_BOTTOM-STONE_CENTER-BASKET_EYE_Y
+ var centre_x:float=ballast_mass*load_offset_x
+ var centre_y:float=EMPTY_BASKET_MASS*BASKET_CENTRE_DEPTH+ballast_mass*stone_depth
+ var inertia:float=EMPTY_BASKET_MASS*BASKET_CENTRE_DEPTH*BASKET_CENTRE_DEPTH+ballast_mass*(stone_depth*stone_depth+load_offset_x*load_offset_x)
+ var effective_gravity:float=maxf(1.,STONE_GRAVITY+lift_acceleration)
  var left:=delta
- var length:float=maxf(100,room.scenery.mechanisms.basket_rest.y-rise-room.scenery.mechanisms.CROWN.y-128)
- while left>0:
+ while left>.000001:
   var step:=minf(left,1.0/120.0);left-=step
-  var effort:float=lerpf(.35,1.0,load_blend)
-  var drive:float=sin(rise/18.0)*absf(speed)*.00035*effort
-  # A dock parks the hoist, but the cradle hangs clear of the ground.
-  # Keep gravity and damping active rather than pinning the load flat.
-  var stiffness:float=maxf(980.0/length,3.0 if docked() else 0.0)
-  var damping:float=1.35 if docked() else lerpf(1.7,1.05,load_blend)
-  basket_bob_velocity+=(-65.*basket_bob-5.8*basket_bob_velocity)*step
+  # Variable-length pendulum. Shortening the rope retains angular
+  # momentum; paying it out reduces angular speed. Mass cancels from
+  # gravity, while the same drag damps a loaded basket more slowly.
+  var damping:float=1.35/mass-2.*speed/length
+  var drive:float=lift_acceleration*GUIDE_LATERAL_COUPLING/length
+  sway_speed+=(-STONE_GRAVITY/length*sin(sway)-damping*sway_speed+drive)*step
+  sway+=sway_speed*step
+  # The empty basket's static extension is included in its rest pose.
+  # Additional weight stretches the rope. A shorter free leg is stiffer,
+  # and lift acceleration excites a transient around that equilibrium.
+  basket_bob_velocity+=((ballast_mass*STONE_GRAVITY-rope_stiffness*basket_bob-ROPE_DAMPING*basket_bob_velocity)/mass+lift_acceleration)*step
   basket_bob+=basket_bob_velocity*step
-  # An off-centre load rolls the basket underneath its suspension eye;
-  # it does not leave a permanently diagonal suspension rope.
-  var target_tilt:float=atan(load_offset_x*.65/84.)*load_blend
-  load_tilt_velocity+=((target_tilt-load_tilt)*24.-4.*load_tilt_velocity)*step
+  # Gravity acts on the combined centre of mass. The actual lateral
+  # seat sets the equilibrium tilt; inertia sets its settling response.
+  var torque:float=effective_gravity*(centre_x*cos(load_tilt)-centre_y*sin(load_tilt))
+  load_tilt_velocity+=(torque/inertia-9.6*EMPTY_BASKET_MASS/mass*load_tilt_velocity)*step
   load_tilt+=load_tilt_velocity*step
-  sway_speed+=(-stiffness*sin(sway)-damping*sway_speed+drive)*step
-  sway=clampf(sway+sway_speed*step,-.065,.065)
  _present_basket()
  room.scenery.mechanisms.basket_rope.tick_motion(delta,loaded(),speed)
  if location==Location.AIR:_tick_stone_flight(delta)
@@ -355,7 +400,8 @@ func _stone_impact(at:Vector2)->void:
   motes[i].opacity=2.1;motes[i].tone=.34
 func _tick_stone_flight(delta:float)->void:
  var old:=stone_origin
- stone_velocity.y+=980*delta;stone_origin+=stone_velocity*delta
+ stone_origin+=stone_velocity*delta+Vector2(0,.5*STONE_GRAVITY*delta*delta)
+ stone_velocity.y+=STONE_GRAVITY*delta
  if place_in_cart:
   var car:Vector2=room.relay.cart_at(0)
   if not inside_cart and stone_velocity.y>0 and old.y<car.y-52 and stone_origin.y>=car.y-52 and absf(stone_origin.x-car.x)<32:
@@ -367,11 +413,16 @@ func _tick_stone_flight(delta:float)->void:
    stone_origin.y=_contact_floor(stone_origin)-STONE_BOTTOM+2;location=Location.GROUND;stone_velocity=Vector2.ZERO;_stone_impact(stone_origin)
   stone.position=stone_origin;stone.rotation=0
   return
- var basket=room.scenery.mechanisms.basket
- var rim:float=basket.position.y+room.scenery.mechanisms.BASKET_RIM_Y
- if not inside_basket and stone_velocity.y>0 and old.y+STONE_BOTTOM<rim and stone_origin.y+STONE_BOTTOM>=rim:
-  if absf(stone_origin.x-basket.position.x)<28:
-   inside_basket=true
+ var art=room.scenery.mechanisms
+ var basket:Node2D=art.basket
+ if not inside_basket and stone_velocity.y>0:
+  var sole_offset:=Vector2(0,STONE_BOTTOM)
+  var from:=basket.to_local(old+sole_offset)
+  var to:=basket.to_local(stone_origin+sole_offset)
+  var rim:float=art.BASKET_RIM_Y
+  if from.y<rim and to.y>=rim:
+   var crossing_x:=lerpf(from.x,to.x,inverse_lerp(from.y,to.y,rim))
+   inside_basket=absf(crossing_x)<BASKET_OPENING_HALF_WIDTH
  # Resolve actual basket-wall contact while airborne. Do not clamp the
  # landing to a preferred seat; the retained x is the load's real location.
  if inside_basket:
@@ -381,18 +432,22 @@ func _tick_stone_flight(delta:float)->void:
    local.x=side*20.;stone_origin=basket.to_global(local)
    if stone_velocity.x*side>0:stone_velocity.x*= -.28
  var landing:Vector2=basket.to_local(stone_origin)
- if inside_basket and stone_velocity.y>0 and landing.y>=room.scenery.mechanisms.BASKET_SEAT_Y-STONE_BOTTOM:
+ if inside_basket and stone_velocity.y>0 and landing.y>=art.BASKET_SEAT_Y-STONE_BOTTOM:
   var impact_speed:float=stone_velocity.y
   load_offset_x=landing.x
-  landing.y=room.scenery.mechanisms.BASKET_SEAT_Y-STONE_BOTTOM
+  landing.y=art.BASKET_SEAT_Y-STONE_BOTTOM
   stone_origin=basket.to_global(landing)
   if not bounced:
    bounced=true
    # Vertical momentum compresses the rope; eccentric impact also rolls
    # the cradle. Both impulses depend on the actual contact, then decay.
-   basket_bob_velocity+=clampf(impact_speed*.20,30.,70.)
-   load_tilt_velocity+=clampf(impact_speed*load_offset_x*.000045,-.24,.24)
-   sway_speed+=clampf(stone_velocity.x*.0035,-.15,.15)
+   var mass:float=EMPTY_BASKET_MASS+BALLAST_MASS
+   var stone_depth:float=art.BASKET_SEAT_Y-STONE_BOTTOM-STONE_CENTER-BASKET_EYE_Y
+   var inertia:float=EMPTY_BASKET_MASS*BASKET_CENTRE_DEPTH*BASKET_CENTRE_DEPTH+BALLAST_MASS*(stone_depth*stone_depth+load_offset_x*load_offset_x)
+   var length:float=maxf(100,art.basket_rest.y-rise-art.CROWN.y+BASKET_EYE_Y)
+   basket_bob_velocity+=impact_speed*BALLAST_MASS*.14/mass
+   load_tilt_velocity+=impact_speed*BALLAST_MASS*load_offset_x*.28/inertia
+   sway_speed+=stone_velocity.x*BALLAST_MASS*.65/(mass*length)
    stone_velocity=Vector2(stone_velocity.x*.35,-minf(40,impact_speed*.12))
    _stone_impact(stone_origin);room.mechanical_impulse(stone_origin,-.04)
   else:
@@ -408,16 +463,13 @@ func _tick_stone_flight(delta:float)->void:
 func _present_basket()->void:
  var art=room.scenery.mechanisms
  art.set_basket_rise(rise)
- var length:float=maxf(100,art.basket_rest.y-rise-art.CROWN.y-128)
+ var length:float=maxf(100,art.basket_rest.y-rise-art.CROWN.y+BASKET_EYE_Y)
  art.basket.position+=Vector2(sin(sway)*length,(cos(sway)-1)*length)
- # The cradle now hangs above both landings, including while docked.
- var suspended:=.55+.45*sin(PI*clampf(rise/maxf(1,art.basket_travel),0,1))
- art.basket.position.y+=suspended*(load_blend*2.2+load_pulse*1.5)
  art.basket.position.y+=basket_bob
  art.basket.rotation=-sway+load_tilt
  # Rotate around the suspension eye, not the basket's floor. The eye
  # stays attached while a right-heavy basket hangs lower on its right.
- var eye:=Vector2(0,-84)
+ var eye:=Vector2(0,BASKET_EYE_Y)
  art.basket.position+=eye-eye.rotated(art.basket.rotation)
  art.sync_basket_front()
  art._sync_ropes()

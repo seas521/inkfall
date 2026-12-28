@@ -7,15 +7,20 @@ signal bridge_unlocked
 var bridge_unlocked_once:=false
 const DescentRoute=preload("res://scripts/chapters/descent_route_act.gd")
 const BridgeToC=preload("res://scripts/chapters/mine_descent_act.gd")
+@export var enable_legacy_bay_exit := false
 var post_bridge:Node2D
 var bridge_to_c:Node2D
+var fog_bay:Node
 var chapter_framing=preload("res://scripts/art/chapter_camera_framing.gd").new()
 
 func sync_chapter_camera(delta:float)->void:
+	if fog_bay!=null and fog_bay.active:return
+	if fog_bay!=null and fog_bay.present_mine_camera(delta):return
 	chapter_framing.sync(self,delta)
 
 func reset_all() -> void:
 	chapter_framing.reset()
+	if fog_bay!=null:fog_bay.reset()
 	if bridge_to_c!=null:bridge_to_c.reset()
 	if post_bridge!=null:post_bridge.reset()
 	super.reset_all()
@@ -32,6 +37,8 @@ func reset_all() -> void:
 	bridge_to_c.reset()
 	log_bridge.set_exit_open(true)
 	bridge_unlocked_once=false
+	if fog_bay==null:
+		fog_bay=preload("res://scripts/chapters/fog_bay_v94/route.gd").new();fog_bay.level=self;add_child(fog_bay)
 	debug_enter_scene1()
 	debug_return_index=4
 
@@ -53,16 +60,24 @@ func enter_valley_test()->void:
 	relay.positions[1]=Vector2(relay.CART_STOP_X,relay.EXIT_Y)
 	room.cart_bodies[1].position=relay.positions[1]
 	relay.velocities[1]=0.0
-	var foot:=Vector2(3490.,relay.exit_scene.ground_y(3490.))
+	var foot:=Vector2(2710.,relay.exit_scene.ground_y(2710.))
 	player.position=foot-Vector2(13,54);player.velocity=Vector2.ZERO
 	camera_x=foot.x-525.;camera_y=bridge_to_c.camera_target_y()
 	camera.position=Vector2(camera_x+640.,camera_y+360.)
-	relay._begin_handoff()
+	relay.completed=true
+	relay.arrival_checkpoint=true
 	intro_time=0.;debug_return_index=17
 	_present(0.)
 
+func enter_shore_test() -> void:
+	# The mine must already have its arrival checkpoint when travelling back
+	# across the bay from this later starting point.
+	enter_valley_test()
+	fog_bay.enter_shore_test()
+
 func _physics_process(delta:float) -> void:
 	if paused:return
+	if fog_bay!=null and fog_bay.tick(delta):return
 	if bridge_to_c!=null and bridge_to_c.tick(delta):return
 	if post_bridge!=null and post_bridge.tick(delta):return
 	super._physics_process(delta)
@@ -71,6 +86,12 @@ func _physics_process(delta:float) -> void:
 		bridge_unlocked.emit()
 
 func restore_checkpoint() -> void:
+	if fog_bay!=null and fog_bay.finished and not fog_bay.active and checkpoint<=2 and marsh_save==0:
+		super.restore_checkpoint()
+		fog_bay.restore_exit()
+		return
+	if fog_bay!=null and fog_bay.active:
+		fog_bay.restore();return
 	if bridge_to_c!=null and bridge_to_c.active:
 		bridge_to_c.restore_checkpoint()
 		return

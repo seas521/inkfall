@@ -14,10 +14,6 @@ float pool(vec2 p,vec2 origin,float angle){
  float width=35.0+max(0.0,q.y)*.43;
  return exp(-1.5*q.x*q.x/(width*width))*reach;
 }
-float bulb_halo(vec2 p,vec2 origin){
- vec2 q=(p-origin)/vec2(42.,48.);
- return exp(-dot(q,q)*1.2)*.15;
-}
 void fragment(){
  vec4 tex=texture(TEXTURE,UV);
  if(receives_light){
@@ -26,15 +22,8 @@ void fragment(){
   for(int i=0;i<6;i++){
    if(abs(p.x-REST[i].x)>560.0)continue;
    float strength=i>=4?.26:.60;
-   float original=pool(p,REST[i],0.0)*strength;
-   rest+=original;
-   if(i==1){
-    // This middle fixture/pool was removed, including its baked hot
-    // spot. The restored basket fixture keeps its original moving pool.
-    rest+=bulb_halo(p,REST[i]);
-   }else{
-    moved+=pool(p,lamps[i].xy,lamps[i].z)*strength;
-   }
+   rest+=pool(p,REST[i],0.0)*strength;
+   moved+=pool(p,lamps[i].xy,lamps[i].z)*strength;
   }
   // Modulate the approved light values; never paint white cones over the
   // near silhouettes or re-render the expensive cached layer mattes.
