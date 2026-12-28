@@ -33,6 +33,7 @@ var clock := 0.0
 var camera_x := 0.0
 var view_camera_y:=0.0
 var mine_preview:=false
+var bay_mine_distance:=false
 var valley_near:Node2D
 var valley_front:Node2D
 var valley_depth:Node2D
@@ -787,14 +788,17 @@ func emit_gust(origin: Vector2, direction: float) -> void:
 	gust_origin = origin
 	gust_dir = direction
 	gust_ripple_gap = 0.0
+	_emit_gust_leaves(origin, direction)
+
+func _emit_gust_leaves(origin: Vector2, direction: float, world_scale: float = 1.0) -> void:
 	for i in 8:
 		var ahead := spray_rng.randf_range(10.0, 190.0)
 		gust_leaves.append({
-			"pos": Vector2(origin.x + direction * ahead, origin.y + spray_rng.randf_range(10.0, 40.0)),
-			"vel": Vector2(direction * spray_rng.randf_range(110.0, 230.0), -spray_rng.randf_range(40.0, 150.0)),
+			"pos": origin + Vector2(direction * ahead, spray_rng.randf_range(10.0, 40.0)) * world_scale,
+			"vel": Vector2(direction * spray_rng.randf_range(110.0, 230.0), -spray_rng.randf_range(40.0, 150.0)) * world_scale,
 			"delay": ahead / GUST_SPEED * 0.8, "age": 0.0, "life": spray_rng.randf_range(1.0, 1.7),
 			"angle": spray_rng.randf() * TAU, "spin": spray_rng.randf_range(-7.0, 7.0), "flip": spray_rng.randf() * TAU,
-			"flip_speed": spray_rng.randf_range(4.0, 9.0), "size": spray_rng.randf_range(4.0, 7.5),
+			"flip_speed": spray_rng.randf_range(4.0, 9.0), "size": spray_rng.randf_range(4.0, 7.5) * world_scale,
 		})
 
 func _gust_reach() -> float:
@@ -834,6 +838,9 @@ func _update_gust(delta: float) -> void:
 		gust_ripples[k].age = float(gust_ripples[k].age) + delta
 		if float(gust_ripples[k].age) > 1.2:
 			gust_ripples.remove_at(k)
+	_update_gust_leaves(delta)
+
+func _update_gust_leaves(delta: float, world_scale: float = 1.0, water_y: float = INF) -> void:
 	for k in range(gust_leaves.size() - 1, -1, -1):
 		var leaf: Dictionary = gust_leaves[k]
 		if float(leaf.delay) > 0.0:
@@ -843,13 +850,14 @@ func _update_gust(delta: float) -> void:
 		var v: Vector2 = leaf.vel
 		v.x *= exp(-1.3 * delta)
 		# a leaf in a gust rides it up, then flutters down
-		v.y += (260.0 * delta) * (1.0 if float(leaf.age) > 0.35 else 0.12)
-		v.y += sin(float(leaf.age) * 9.0 + float(leaf.flip)) * 120.0 * delta
+		v.y += (260.0 * delta * world_scale) * (1.0 if float(leaf.age) > 0.35 else 0.12)
+		v.y += sin(float(leaf.age) * 9.0 + float(leaf.flip)) * 120.0 * delta * world_scale
 		leaf.vel = v
-		leaf.pos = Vector2(leaf.pos) + v * delta
+		var at := Vector2(leaf.pos) + v * delta
+		leaf.pos = at
 		leaf.angle = float(leaf.angle) + float(leaf.spin) * delta
 		leaf.flip = float(leaf.flip) + float(leaf.flip_speed) * delta
-		if float(leaf.age) >= float(leaf.life) or Vector2(leaf.pos).y > level.ground_y(Vector2(leaf.pos).x) - 1.0 and float(leaf.age) > 0.5:
+		if float(leaf.age) >= float(leaf.life) or (float(leaf.age) > 0.5 and at.y > minf(level.ground_y(at.x), water_y) - 1.0):
 			gust_leaves.remove_at(k)
 
 func _draw_gust() -> void:
@@ -860,6 +868,9 @@ func _draw_gust() -> void:
 		var centre := Vector2(gust_origin.x + gust_dir * (reach + 20.0), gust_origin.y - 10.0)
 		var size := Vector2(70.0 + reach * 0.25, 70.0 + reach * 0.2)
 		dust_layer.draw_texture_rect(dust_texture, Rect2(centre - size * 0.5, size), false, Color(0.5, 0.51, 0.49, smoothstep(0.0, 0.1, t) * (1.0 - t) * 0.09))
+	_draw_gust_leaves(dust_layer)
+
+func _draw_gust_leaves(canvas: Node2D) -> void:
 	for leaf in gust_leaves:
 		if float(leaf.delay) > 0.0:
 			continue
@@ -874,7 +885,7 @@ func _draw_gust() -> void:
 		for point in shape:
 			var p: Vector2 = point
 			points.append(Vector2(leaf.pos) + Vector2(p.x * c - p.y * s, p.x * s + p.y * c))
-		dust_layer.draw_colored_polygon(points, Color(0.06, 0.065, 0.06, minf(1.0, (1.0 - t) * 3.0) * 0.85))
+		canvas.draw_colored_polygon(points, Color(0.06, 0.065, 0.06, minf(1.0, (1.0 - t) * 3.0) * 0.85))
 
 func _update_ground_dust(delta: float) -> void:
 	_update_gust(delta)
@@ -1046,7 +1057,11 @@ func sync(delta: float, new_camera: float, active: bool) -> void:
 	visible = active
 	clock += delta
 	var roots:Node2D=level.get("bridge_to_c") if level.get_script().resource_path.ends_with("chapter_01_route.gd") else null
-	mine_preview=roots!=null and roots.active and roots.mine_trial!=null and roots.mine_trial.gap.art.pair_room.relay.valley_preview_active()
+	var in_mine:bool=roots!=null and roots.active and not roots.in_c_zone
+	# The retained bay provides the mine exit's distance from the beginning.
+	# Do not interpose the retired C forest when camera_x crosses its old gate.
+	bay_mine_distance=in_mine and level.get("fog_bay")!=null and level.fog_bay.initialized
+	mine_preview=not bay_mine_distance and roots!=null and roots.active and roots.mine_trial!=null and roots.mine_trial.gap.art.pair_room.relay.valley_preview_active()
 	# Presentation can reach the exit before the relay's next physics tick
 	# (wide camera, checkpoint restore, or a first-frame preview). Resolve the
 	# fresh valley state before projecting any of it into the visible world.
@@ -1096,7 +1111,7 @@ func sync(delta: float, new_camera: float, active: bool) -> void:
 		bat_flock.sync(delta, flock_time, player_centre - Vector2(camera_x, 0.0), view_camera_y, true)
 	else:
 		bat_flock.sync(delta, 0.0, Vector2.ZERO, 0.0, false)
-	var c_depth:bool=not in_forest and not root_context and (mine_preview or (roots!=null and roots.in_c_zone) or (roots==null and camera_x>=-200))
+	var c_depth:bool=not bay_mine_distance and not in_forest and not root_context and (mine_preview or (roots!=null and roots.in_c_zone) or (roots==null and camera_x>=-200))
 	if not in_forest and not c_depth:level.marsh_art.suspend_ink()
 	water_cove.sync(active and c_depth,clock)
 	contact_grass.visible=c_depth and active
@@ -1146,11 +1161,8 @@ func sync(delta: float, new_camera: float, active: bool) -> void:
 		plates_close.sync(camera_x,ground_screen,(Scene1Ref.START_X-525.0)*.50+700.0)
 		plates_near.set_fade(1.0) # Solid foreground exits by placement, never by fading the trunk.
 		var route := clampf((camera_x + 525.0 - Scene1Ref.START_X) / (Scene1Ref.CLIFF_X - Scene1Ref.START_X), 0.0, 1.0)
-		var centre := camera_x + 640.0
-		var shaft_strength := 1.0 - smoothstep(500.0, 1900.0, absf(centre - Scene1Ref.LIGHT_X))
-		var shaft_screen := 640.0 + (Scene1Ref.LIGHT_X - centre) * 0.30
 		var trees := 1.0 - 0.85 * smoothstep(0.68, 0.95, route)
-		forest_back.sync(camera_x, clock, Scene1Ref.GROUND_Y - view_camera_y, MistyForest.keyed(FOG_LEVEL_KEYS, route), shaft_strength, shaft_screen, trees, reveal)
+		forest_back.sync(camera_x, clock, Scene1Ref.GROUND_Y - view_camera_y, MistyForest.keyed(FOG_LEVEL_KEYS, route), 0.0, 640.0, trees, reveal)
 	# the vignette closes in and the grain thickens in the forest, and both let go as he comes out of the trees
 	predator_art.sync(delta,camera_x,view_camera_y,active and in_forest)
 	spider_art.sync(delta,camera_x,view_camera_y,active and in_forest)
@@ -1227,7 +1239,7 @@ func sync(delta: float, new_camera: float, active: bool) -> void:
 	cone_forest.modulate.a = smoothstep(6900.0, 7500.0, camera_x)
 	cone_forest.visible = cone_forest.modulate.a > 0.01
 	# The approved valley plate owns transmitted light; no uniform white overlay.
-	cone.visible=not c_depth
+	cone.visible=not c_depth and not in_forest
 	cone_act_two.visible=cone_act_two.visible and not c_depth
 	cone_forest.visible=cone_forest.visible and not c_depth
 	(cone.material as ShaderMaterial).set_shader_parameter("clock", clock)
@@ -1265,6 +1277,8 @@ func sync(delta: float, new_camera: float, active: bool) -> void:
 		dust_layer.queue_redraw()
 		mid.queue_redraw()
 		foreground.queue_redraw()
+	# The legacy river foreground draws screen-space reeds across the mine void.
+	foreground.visible = not in_mine
 	near_blur_sprite.visible = in_forest
 	var forest_zoom:float=level.camera.zoom.x if in_forest else 1.
 	near_blur_sprite.scale=Vector2.ONE*forest_zoom

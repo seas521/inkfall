@@ -59,6 +59,7 @@ var heavy_item:Sprite2D
 var body: Node2D
 var sprite: Sprite2D
 var eye_light:Node2D
+var preserve_eye_color := false
 var refresh := 60.0
 var textures := {}  # clip -> Array[Texture2D]
 var loaded_groups := {}
@@ -283,7 +284,12 @@ func load_group(group: String) -> void:
 	for clip in Manifest.GROUPS[group]:
 		var frames: Array = []
 		for index in range(int(Manifest.CLIPS[clip]["frames"])):
-			frames.append(load(Manifest.frame_path(clip, index)) as Texture2D)
+			var frame_path: String = Manifest.frame_path(clip, index)
+			if clip == "hug_recover" and index == int(Manifest.CLIPS[clip]["frames"]) - 1:
+				# This endpoint is the idle bitmap. Reuse its imported texture so
+				# compression/filtering cannot change the contour at the handoff.
+				frame_path = Manifest.frame_path("idle_left", 0)
+			frames.append(load(frame_path) as Texture2D)
 		textures[clip] = frames
 	loaded_groups[group] = true
 
@@ -500,6 +506,10 @@ func _action_frame() -> Dictionary:
 		else:heavy_was_moving=false;heavy_walk_distance=0
 		if has_clip(heavy_clip):
 			if pose.action==ActorPoseState.ACTION_NONE:return {"clip":heavy_clip}
+			if heavy_clip == &"hug_recover":
+				# Reach the matching idle frame before the action clock releases control.
+				var frames := int(Manifest.CLIPS["hug_recover"]["frames"])
+				return {"clip":heavy_clip,"frame":minf(pose.action_progress * (frames + 1), frames - 1)}
 			return {"clip":heavy_clip,"progress":pose.action_progress}
 	# Gathering for a jump: the takeoff clip, by the controller's progress
 	if pose.jump_windup >= 0.0 and pose.grounded and pose.action == ActorPoseState.ACTION_NONE:
@@ -670,7 +680,7 @@ func _apply() -> void:
 	material.set_shader_parameter("source_eye_visible",not eye_track.is_empty() and float(eye_track[3])>0.0)
 	if not eye_track.is_empty():
 		material.set_shader_parameter("source_eye",(Vector2(float(eye_track[0]),float(eye_track[1]))-sprite.position)/Vector2(sprite.texture.get_size()))
-	eye_light.sync_eye(eyes[current_frame_index] if current_frame_index<eyes.size() else [],pose.monochrome,pose.fog_blur)
+	eye_light.sync_eye(eyes[current_frame_index] if current_frame_index<eyes.size() else [],pose.monochrome and not preserve_eye_color,pose.fog_blur)
 	_update_item(scale_value)
 	heavy_item.visible=pose.small_item_kind==&"mine_heavy" and pose.held>=0 and String(clip).begins_with("hug_") and data.has("hold_points")
 	if heavy_item.visible:
@@ -793,6 +803,9 @@ func _run_frame_after_landing() -> int:
 # How long to cross-fade from one clip into the next: none where the next clip begins on the frame the last one ends
 # on, a little where two poses are merely close, longer from the bent-over panting back to standing.
 func _blend_time(from_clip: StringName, to_clip: StringName) -> float:
+	if from_clip == &"hug_recover" and to_clip == &"idle_left" and current_frame_index == int(Manifest.CLIPS["hug_recover"]["frames"]) - 1:
+		# The recovery already settles into the registered idle silhouette.
+		return 0.0
 	if from_clip==&"hanging_pickup":return 0.08
 	if from_clip==&"rope_ladder":
 		if to_clip==&"idle_left" and current_frame_index>=232:

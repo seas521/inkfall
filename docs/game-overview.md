@@ -61,7 +61,7 @@
 
 ## 技术约定
 
-- 引擎：Godot 4.7；章节是场景加脚本（内部按场景分段，检查点和机关按段管理），角色通过 `ActorStyleHost` 统一显示，当前固定为兜帽男孩（不再支持 F9 切换）。
+- 引擎使用 Godot 4.8。章节是场景加脚本（内部按场景分段，检查点和机关按段管理），角色通过 `ActorStyleHost` 统一显示，当前固定为兜帽男孩（不再支持 F9 切换）。
 - 动作片段、过渡表和状态机的约定见 `docs/art/hood-state-machine.md` 与 `docs/art/hood-integration-plan.md`。
 - 测试：每个机制有 headless smoke 脚本；跑 `--script` 的测试需要显式指定角色风格，否则会用旧角色。
 

@@ -1,0 +1,2960 @@
+[
+  {
+    "source": "scenes/chapters/chapter_01_route.tscn",
+    "line": 3,
+    "target": "scripts/chapters/chapter_01_route.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/effects/film_look.gd",
+    "line": 6,
+    "target": "assets/shaders/film_look.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/effects/film_look.gd",
+    "line": 52,
+    "target": "scripts/effects/film_look.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/chapter_01_route.gd",
+    "line": 1,
+    "target": "scripts/demos/c_zone_debug/river_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/chapter_01_route.gd",
+    "line": 8,
+    "target": "scripts/chapters/descent_route_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/chapter_01_route.gd",
+    "line": 9,
+    "target": "scripts/chapters/mine_descent_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/chapter_01_route.gd",
+    "line": 14,
+    "target": "scripts/art/chapter_camera_framing.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/chapter_01_route.gd",
+    "line": 41,
+    "target": "scripts/chapters/fog_bay_v94/route.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 3,
+    "target": "scripts/demos/c_zone_debug/river_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 4,
+    "target": "scripts/demos/c_zone_debug/hood_river_actor.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 5,
+    "target": "scripts/actors/actor_style_host.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 6,
+    "target": "scripts/shared/screen_iris.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 7,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 8,
+    "target": "scripts/demos/c_zone_debug/fan_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 9,
+    "target": "scripts/demos/c_zone_debug/drown_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 10,
+    "target": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 11,
+    "target": "scripts/actors/small_item_renderer.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 12,
+    "target": "scripts/demos/c_zone_debug/cliff_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 13,
+    "target": "scripts/demos/c_zone_debug/cliff_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 14,
+    "target": "scripts/demos/c_zone_debug/forest_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 15,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 16,
+    "target": "scripts/actors/hood_actor_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 17,
+    "target": "scripts/demos/c_zone_debug/descent_preview.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 18,
+    "target": "scripts/demos/c_zone_debug/log_bridge_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 19,
+    "target": "scripts/demos/c_zone_debug/rope_ladder_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 310,
+    "target": "scripts/effects/film_look.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 385,
+    "target": "assets/audio/level01/ambience_wind.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_controller.gd",
+    "line": 691,
+    "target": "scenes/main.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_act.gd",
+    "line": 3,
+    "target": "scripts/chapters/descent_route_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_act.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_act.gd",
+    "line": 5,
+    "target": "scripts/chapters/descent_route_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 6,
+    "target": "scripts/chapters/mine_descent_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 7,
+    "target": "scripts/chapters/cliff_swing_rope.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 8,
+    "target": "scripts/chapters/cliff_tree_platform.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 15,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 16,
+    "target": "scripts/chapters/mine_descent_geometry.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 127,
+    "target": "scripts/chapters/mine_cart_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 130,
+    "target": "scripts/chapters/mine_shaft_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_act.gd",
+    "line": 646,
+    "target": "scripts/shared/screen_iris.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/chapter_camera_framing.gd",
+    "line": 4,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/chapter_camera_framing.gd",
+    "line": 5,
+    "target": "scripts/chapters/rock_crevice_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 4,
+    "target": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 5,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 52,
+    "target": "scripts/chapters/fog_bay_v94/continuous_shore.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 57,
+    "target": "scripts/chapters/fog_bay_v101/landing_contour.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 92,
+    "target": "assets/shaders/fog_bay_route_v94/panorama.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 93,
+    "target": "assets/art/fog_bay_entry_v97/left-distance.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 93,
+    "target": "assets/art/fog_bay_static_v90/00-distant-atmosphere.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 218,
+    "target": "scenes/chapters/maze_entrance.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 415,
+    "target": "scripts/demos/c_zone_debug/crooked_tree_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/route.gd",
+    "line": 418,
+    "target": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 3,
+    "target": "assets/art/c_zone_debug/forest-panorama.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 4,
+    "target": "scripts/demos/c_zone_debug/fan_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 5,
+    "target": "scripts/demos/c_zone_debug/crooked_tree_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 6,
+    "target": "assets/shaders/cinematic_light_cone.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 11,
+    "target": "assets/art/descent/rope-ladder/destination-yard-tree-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 15,
+    "target": "scripts/art/surface_layered_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 16,
+    "target": "scripts/art/surface_bat_flock.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 17,
+    "target": "scripts/demos/c_zone_debug/hunter_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 18,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 19,
+    "target": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 20,
+    "target": "assets/art/c_zone_debug/forest/forest_grass_strip.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 21,
+    "target": "assets/art/c_zone_debug/forest/forest_boulder_block.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 22,
+    "target": "assets/art/c_zone_debug/forest/forest_bramble.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 23,
+    "target": "assets/art/c_zone_debug/forest/forest_fallen_log.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 24,
+    "target": "scripts/art/rock_crevice_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 25,
+    "target": "scripts/art/forest_spider_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 26,
+    "target": "scripts/art/forest_predator_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 27,
+    "target": "scripts/demos/c_zone_debug/misty_forest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 136,
+    "target": "scripts/art/valley_forest_depth.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 139,
+    "target": "scripts/art/river_cove_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 141,
+    "target": "scripts/art/valley_player_light.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 143,
+    "target": "scripts/art/valley_player_focus.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 145,
+    "target": "scripts/art/forest_environment_integration.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 202,
+    "target": "assets/shaders/forest_route_v1.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 203,
+    "target": "assets/art/c_zone_debug/forest/forest-route-chiaroscuro-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 210,
+    "target": "assets/shaders/forest_opening_v5.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 211,
+    "target": "assets/art/c_zone_debug/forest/forest_opening_chiaroscuro_v5.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 212,
+    "target": "assets/art/c_zone_debug/forest/forest-opening-right-tree-v6.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 334,
+    "target": "scripts/art/valley_forest_near.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 430,
+    "target": "scripts/art/valley_forest_near.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 434,
+    "target": "assets/art/descent/valley-vegetation-v25/old-buttress-tree.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 436,
+    "target": "assets/shaders/valley_plant_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 452,
+    "target": "scripts/art/valley_contact_grass.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 532,
+    "target": "assets/shaders/forest_prop_soft_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/river_art.gd",
+    "line": 585,
+    "target": "assets/shaders/river_plane_v69.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/hood_river_actor.gd",
+    "line": 1,
+    "target": "scripts/actors/hood_frame_actor.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/hood_river_actor.gd",
+    "line": 160,
+    "target": "scripts/actors/hood_actor_soles.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/actor_style_host.gd",
+    "line": 3,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/actor_style_host.gd",
+    "line": 4,
+    "target": "scripts/actors/hood_frame_actor.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "line": 12,
+    "target": "scripts/demos/c_zone_debug/cliff_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "line": 13,
+    "target": "scripts/demos/c_zone_debug/forest_ink.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "line": 14,
+    "target": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "line": 15,
+    "target": "scripts/effects/ink_flame.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/cliff_act.gd",
+    "line": 18,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/cliff_act.gd",
+    "line": 19,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/cliff_art.gd",
+    "line": 7,
+    "target": "scripts/demos/c_zone_debug/cliff_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_act.gd",
+    "line": 3,
+    "target": "scripts/demos/c_zone_debug/forest_rope.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 3,
+    "target": "scripts/chapters/forest_predator_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 4,
+    "target": "scripts/chapters/forest_predator_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 6,
+    "target": "scripts/chapters/forest_spider_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 8,
+    "target": "scripts/chapters/rock_crevice_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 9,
+    "target": "scripts/actors/low_stance_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 66,
+    "target": "scripts/demos/c_zone_debug/water_pool.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "line": 67,
+    "target": "scripts/demos/c_zone_debug/hunter_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_preview.gd",
+    "line": 5,
+    "target": "scripts/demos/c_zone_debug/descent_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_preview.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/descent_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_preview.gd",
+    "line": 7,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_act.gd",
+    "line": 5,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_act.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_act.gd",
+    "line": 3,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_act.gd",
+    "line": 4,
+    "target": "scripts/actors/rope_ladder_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_act.gd",
+    "line": 5,
+    "target": "scripts/actors/hood_eye_tracks.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_act.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_act.gd",
+    "line": 7,
+    "target": "scripts/demos/c_zone_debug/rope_ladder_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scenes/main.tscn",
+    "line": 3,
+    "target": "scripts/main.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_art.gd",
+    "line": 3,
+    "target": "scripts/chapters/polyfork_station_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_art.gd",
+    "line": 4,
+    "target": "scripts/chapters/descent_route_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_art.gd",
+    "line": 5,
+    "target": "assets/art/descent/post-bridge/silhouette-kit-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_art.gd",
+    "line": 6,
+    "target": "assets/art/descent/rope-ladder/ravine-depth.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_art.gd",
+    "line": 7,
+    "target": "assets/art/descent/05-bat-cavern-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/descent_route_art.gd",
+    "line": 8,
+    "target": "assets/shaders/cinematic_light_cone.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_descent_geometry.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 6,
+    "target": "assets/art/descent/mine-v1/cliff-ledges-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-v6/mine-interior.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 8,
+    "target": "assets/shaders/mine_interior_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 9,
+    "target": "assets/art/descent/mine-v8/support-silhouettes.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 14,
+    "target": "assets/art/descent/mine-v6/rock-mouth-final.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 16,
+    "target": "assets/art/descent/mine-v4/rock-walls.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 18,
+    "target": "assets/art/c_zone_debug/forest/forest_grass_strip.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 42,
+    "target": "assets/shaders/cliff_gorge_mist.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 46,
+    "target": "assets/shaders/cliff_grass_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 50,
+    "target": "assets/shaders/mine_mountain_exit_mask.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 59,
+    "target": "assets/shaders/mine_mouth_silhouette.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 62,
+    "target": "assets/shaders/mine_rail_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 70,
+    "target": "scripts/chapters/mine_chamber_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 74,
+    "target": "scripts/chapters/mine_chamber_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 80,
+    "target": "assets/shaders/mine_cart_rim.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_art.gd",
+    "line": 92,
+    "target": "scripts/chapters/mine_cart_visual.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_swing_rope.gd",
+    "line": 3,
+    "target": "scripts/actors/rope_swing_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_swing_rope.gd",
+    "line": 4,
+    "target": "scripts/actors/rope_climb_up_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_swing_rope.gd",
+    "line": 5,
+    "target": "scripts/actors/rope_climb_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_swing_rope.gd",
+    "line": 6,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_tree_platform.gd",
+    "line": 5,
+    "target": "assets/art/descent/mine-v4/rooted-trees.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_tree_platform.gd",
+    "line": 6,
+    "target": "assets/art/descent/mine-v6/fractured-tree-atlas.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_tree_platform.gd",
+    "line": 7,
+    "target": "assets/shaders/cliff_tree_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/cliff_tree_platform.gd",
+    "line": 156,
+    "target": "assets/audio/level01/tree_creak_03.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_geometry.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-v1/cliff-ledges-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_geometry.gd",
+    "line": 5,
+    "target": "assets/art/descent/mine-v4/rock-walls.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_descent_geometry.gd",
+    "line": 6,
+    "target": "assets/art/descent/rope-ladder/cliff-silhouette.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 3,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-cart-v1/miner-skeleton-side.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 5,
+    "target": "assets/art/descent/mine-cart-escape-v1/mineral-dust.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 6,
+    "target": "assets/art/descent/mine-cart-v1/tools.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-v12/stone-0.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-v12/stone-1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-v12/stone-2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-v12/stone-3.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 63,
+    "target": "assets/shaders/mine_miner_silhouette.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 66,
+    "target": "assets/shaders/mine_masonry_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 81,
+    "target": "assets/shaders/mine_impact_dust.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 83,
+    "target": "scripts/chapters/mine_cart_escape.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_act.gd",
+    "line": 85,
+    "target": "scripts/chapters/mine_cart_gap.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_act.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_act.gd",
+    "line": 55,
+    "target": "scripts/chapters/mine_shaft_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 1,
+    "target": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 2,
+    "target": "assets/art/fog_bay_route_v94/continuous-valley.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 38,
+    "target": "scripts/chapters/fog_bay_v101/cliff_ladder.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 44,
+    "target": "scripts/chapters/fog_bay_v97/near_extension.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 50,
+    "target": "assets/shaders/fog_bay_route_v94/panorama.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 52,
+    "target": "assets/art/fog_bay_entry_v97/left-distance.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 53,
+    "target": "assets/art/fog_bay_static_v90/00-distant-atmosphere.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 61,
+    "target": "scripts/chapters/fog_bay_v94/boat_rack.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/chapter_bay.gd",
+    "line": 62,
+    "target": "scripts/chapters/fog_bay_v94/shore_walk.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/continuous_shore.gd",
+    "line": 5,
+    "target": "assets/shaders/fog_bay_route_v94/continuous_shore.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/continuous_shore.gd",
+    "line": 6,
+    "target": "assets/art/fog_bay_static_v90/20-left-shoal.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "line": 2,
+    "target": "assets/art/fog_bay_static_v90/20-left-shoal.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "line": 3,
+    "target": "scripts/chapters/mine_cached_softness.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "line": 23,
+    "target": "assets/shaders/fog_bay_route_v94/approach_grass.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 12,
+    "target": "assets/art/level01/cinematic_surface/far-vista-v3.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 13,
+    "target": "assets/art/level01/cinematic_surface/mid-forest-ruins-v2-magenta.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 14,
+    "target": "assets/art/level01/cinematic_surface/gameplay-cliffs-house-v2-magenta.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 16,
+    "target": "assets/art/c_zone_debug/forest/valley_misty.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 17,
+    "target": "assets/art/level01/cinematic_surface/yard-tree-black.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 18,
+    "target": "scripts/effects/ink_flame.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 19,
+    "target": "assets/art/level01/cinematic_surface/foreground-left-tree.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 20,
+    "target": "assets/art/level01/cinematic_surface/campfire-v3-transparent.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 21,
+    "target": "assets/art/level01/cinematic_surface/foreground-right-black.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 22,
+    "target": "assets/shaders/level01_moonlight.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/surface_layered_art.gd",
+    "line": 23,
+    "target": "assets/shaders/level01_firelight.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/hunter_art.gd",
+    "line": 6,
+    "target": "assets/art/c_zone_debug/forest/hunter_foot.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/hunter_art.gd",
+    "line": 7,
+    "target": "assets/art/c_zone_debug/forest/hunter_arm.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 60,
+    "target": "assets/art/c_zone_debug/forest/foreground-trunks-volume-v57.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 65,
+    "target": "assets/art/c_zone_debug/forest/forest_optical_giants_v4.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 66,
+    "target": "assets/art/c_zone_debug/forest/forest_optical_giants_v4.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 67,
+    "target": "assets/art/c_zone_debug/forest/forest_optical_giants_v4.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 68,
+    "target": "assets/art/c_zone_debug/forest/forest_optical_giants_v4.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 69,
+    "target": "assets/art/c_zone_debug/forest/forest_optical_giants_v4.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 71,
+    "target": "assets/art/c_zone_debug/forest/forest_optical_giants_v4.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 73,
+    "target": "assets/art/c_zone_debug/forest/forest_sil_near_a.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 74,
+    "target": "assets/art/c_zone_debug/forest/forest_sil_near_b.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "line": 76,
+    "target": "assets/art/c_zone_debug/forest/initial-foreground-trunk-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/rock_crevice_art.gd",
+    "line": 3,
+    "target": "scripts/chapters/rock_crevice_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/rock_crevice_art.gd",
+    "line": 22,
+    "target": "assets/art/hollow-log/seedance-approved-timber-v3.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/rock_crevice_art.gd",
+    "line": 26,
+    "target": "assets/shaders/forest_prop_soft_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_spider_art.gd",
+    "line": 3,
+    "target": "scripts/art/forest_spider_view.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_spider_art.gd",
+    "line": 4,
+    "target": "assets/shaders/forest_spider_blood.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 5,
+    "target": "scripts/chapters/forest_predator_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 7,
+    "target": "assets/shaders/forest_predator_idle.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 8,
+    "target": "scripts/chapters/forest_predator_motion.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 9,
+    "target": "assets/art/polyfork/forest-v1/hanging-larch-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 10,
+    "target": "assets/art/polyfork/forest-v1/scorched-grass-no-soil-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 12,
+    "target": "assets/art/c_zone_debug/forest/predator-v1/predator-atlas-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_predator_art.gd",
+    "line": 37,
+    "target": "assets/shaders/forest_prop_soft_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/misty_forest.gd",
+    "line": 13,
+    "target": "assets/shaders/forest_original_atmosphere.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_forest_depth.gd",
+    "line": 4,
+    "target": "assets/art/c_zone_debug/valley-v42/far-light-forest.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_forest_depth.gd",
+    "line": 5,
+    "target": "assets/art/c_zone_debug/valley-v42/mid-trunk-atlas.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_forest_depth.gd",
+    "line": 6,
+    "target": "assets/shaders/valley_trunk_v42.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_forest_depth.gd",
+    "line": 7,
+    "target": "assets/shaders/valley_far_v42.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/river_cove_art.gd",
+    "line": 5,
+    "target": "assets/art/c_zone_debug/forest/foreground-trunks-volume-v57.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/river_cove_art.gd",
+    "line": 6,
+    "target": "assets/art/c_zone_debug/river-v66/reed-sedge-clumps.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/river_cove_art.gd",
+    "line": 29,
+    "target": "assets/shaders/river_cove_v59.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_player_light.gd",
+    "line": 4,
+    "target": "assets/shaders/valley_player_light.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_player_light.gd",
+    "line": 5,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_player_light.gd",
+    "line": 21,
+    "target": "assets/shaders/chapter_surface_receiver.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_player_light.gd",
+    "line": 34,
+    "target": "assets/shaders/valley_sun_transport.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_environment_integration.gd",
+    "line": 7,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_environment_integration.gd",
+    "line": 8,
+    "target": "assets/shaders/forest_environment_integration.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_environment_integration.gd",
+    "line": 9,
+    "target": "assets/art/polyfork/forest-v1/scorched-grass-no-soil-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_environment_integration.gd",
+    "line": 50,
+    "target": "assets/shaders/forest_prop_soft_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_forest_near.gd",
+    "line": 4,
+    "target": "scripts/art/valley_forest_depth.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/valley_contact_grass.gd",
+    "line": 4,
+    "target": "assets/art/c_zone_debug/forest/forest_grass_strip.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 12,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 13,
+    "target": "scripts/actors/small_item_renderer.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 14,
+    "target": "scripts/actors/hood_actor_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 15,
+    "target": "scripts/actors/hood_eye_tracks.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 16,
+    "target": "scripts/actors/hood_eye_light.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 17,
+    "target": "scripts/actors/hood_eye_repair_mask.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_frame_actor.gd",
+    "line": 121,
+    "target": "scripts/chapters/mine_cart_chock_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/forest_ink.gd",
+    "line": 7,
+    "target": "scripts/demos/c_zone_debug/forest_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/scene1_act.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "line": 7,
+    "target": "scripts/demos/c_zone_debug/forest_ink.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "line": 9,
+    "target": "assets/art/descent/rope-ladder/cliff-silhouette.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "line": 522,
+    "target": "assets/art/c_zone_debug/forest/forest_boulder_block.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "line": 523,
+    "target": "scripts/demos/c_zone_debug/forest_plates.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "line": 526,
+    "target": "assets/shaders/forest_prop_soft_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/forest_predator_act.gd",
+    "line": 3,
+    "target": "scripts/chapters/forest_predator_motion.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/forest_predator_act.gd",
+    "line": 4,
+    "target": "scripts/chapters/forest_predator_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/forest_spider_act.gd",
+    "line": 2,
+    "target": "scripts/chapters/rock_crevice_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/descent_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 7,
+    "target": "assets/shaders/cinematic_light_cone.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 8,
+    "target": "assets/shaders/descent_matte.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 10,
+    "target": "assets/art/descent/01-broken-walkway-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 11,
+    "target": "assets/art/descent/02-wet-recess-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 12,
+    "target": "assets/art/descent/03-hoist-station-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 13,
+    "target": "assets/art/descent/04-scree-chute-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 14,
+    "target": "assets/art/descent/05-bat-cavern-v2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 17,
+    "target": "assets/art/descent/01-foreground-mask.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 18,
+    "target": "assets/art/descent/02-foreground-mask.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 19,
+    "target": "assets/art/descent/03-foreground-mask.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 20,
+    "target": "assets/art/descent/04-foreground-mask.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/descent_art.gd",
+    "line": 21,
+    "target": "assets/art/descent/05-foreground-mask.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 4,
+    "target": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 5,
+    "target": "assets/shaders/log_bridge_depth.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 6,
+    "target": "assets/shaders/cinematic_light_cone.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 7,
+    "target": "assets/art/descent/rope-ladder/deadwood-silhouette.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 8,
+    "target": "assets/art/descent/rope-ladder/destination-valley-v3.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 9,
+    "target": "assets/art/descent/rope-ladder/cliff-silhouette.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/log_bridge_art.gd",
+    "line": 10,
+    "target": "assets/art/descent/rope-ladder/bank-silhouette.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_art.gd",
+    "line": 3,
+    "target": "scripts/demos/c_zone_debug/marsh_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_art.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/scene1_ink.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/rope_ladder_art.gd",
+    "line": 43,
+    "target": "assets/shaders/rope_ladder_fog.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 3,
+    "target": "scripts/core/game_context.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 4,
+    "target": "scripts/core/player_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 5,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 6,
+    "target": "scripts/shared/landmark_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 7,
+    "target": "scripts/levels/level_01_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 8,
+    "target": "scripts/levels/level_02_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 9,
+    "target": "scripts/levels/level_03_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 10,
+    "target": "scripts/demos/cinematic_depth_demo_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 11,
+    "target": "scripts/actors/actor_style_host.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 12,
+    "target": "scripts/inkfall_env_fx.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 13,
+    "target": "scripts/art/cavern_limbo_foreground_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 44,
+    "target": "scenes/chapters/chapter_01_route.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 45,
+    "target": "scenes/debug/chapter_01_legacy_bay_exit.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 47,
+    "target": "scripts/levels/level01_river_transition.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 48,
+    "target": "scripts/effects/film_look.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 182,
+    "target": "scenes/chapters/maze_entrance.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 187,
+    "target": "scenes/debug/fog_bay_playable_v91.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 190,
+    "target": "scenes/demos/mine_art_gallery.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/main.gd",
+    "line": 286,
+    "target": "scenes/debug/c_zone_river.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/polyfork_station_art.gd",
+    "line": 6,
+    "target": "scripts/chapters/descent_route_layout.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-v10/entry.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 5,
+    "target": "assets/art/descent/mine-v10/depth-exit.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 6,
+    "target": "scripts/chapters/mine_pendant.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 57,
+    "target": "assets/shaders/mine_black_plate.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 76,
+    "target": "assets/shaders/mine_black_occlusion.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 83,
+    "target": "assets/shaders/mine_earth_warp.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_chamber_art.gd",
+    "line": 145,
+    "target": "scripts/chapters/mine_gap_rock_shape.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_visual.gd",
+    "line": 4,
+    "target": "assets/art/polyfork/station-v1/mine-cart-94bd76.glb",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_visual.gd",
+    "line": 5,
+    "target": "assets/shaders/mine_cart_half.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_visual.gd",
+    "line": 110,
+    "target": "assets/shaders/mine_cart_rim.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 17,
+    "target": "assets/art/descent/mine-cart-escape-v1/roof-fragments.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 18,
+    "target": "scripts/chapters/mine_pendant.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 19,
+    "target": "scripts/chapters/mine_cart_chock_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 121,
+    "target": "scripts/chapters/mine_breakable_support.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 126,
+    "target": "assets/shaders/mine_roof_silhouette.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 142,
+    "target": "assets/shaders/mine_friction_spark.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_escape.gd",
+    "line": 568,
+    "target": "scripts/chapters/mine_gap_rock_shape.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_cart_gap_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap.gd",
+    "line": 7,
+    "target": "scripts/actors/hood_actor_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 2,
+    "target": "assets/art/descent/mine-v10/depth-exit.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 3,
+    "target": "assets/art/descent/mine-v12/ballast.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-v12/stone-2.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_pendant.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 21,
+    "target": "assets/shaders/mine_shaft_rock_depth.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 25,
+    "target": "assets/shaders/mine_shaft_depth.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_shaft_art.gd",
+    "line": 173,
+    "target": "assets/art/descent/mine-shaft-v1/shaft-depth-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 3,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 4,
+    "target": "scripts/demos/c_zone_debug/hood_river_actor.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 5,
+    "target": "scripts/demos/c_zone_debug/fan_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 74,
+    "target": "scenes/debug/fog_bay_static_v90.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 84,
+    "target": "assets/shaders/fog_bay_static_v90/live_reflection.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 86,
+    "target": "assets/shaders/fog_bay_static_v90/water_subject_air.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 88,
+    "target": "assets/shaders/fog_bay_static_v90/water_air.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 98,
+    "target": "scripts/demos/fog_bay_playable_v91/art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "line": 103,
+    "target": "scripts/demos/fog_bay_playable_v91/cliff_rope.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v101/cliff_ladder.gd",
+    "line": 1,
+    "target": "scripts/demos/fog_bay_playable_v91/cliff_rope.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v97/near_extension.gd",
+    "line": 3,
+    "target": "assets/art/fog_bay_entry_v97/left-foreground.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/boat_rack.gd",
+    "line": 4,
+    "target": "scripts/actors/hood_actor_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/boat_rack.gd",
+    "line": 5,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/boat_rack.gd",
+    "line": 6,
+    "target": "scripts/demos/c_zone_debug/hood_river_actor.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/shore_walk.gd",
+    "line": 5,
+    "target": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/shore_walk.gd",
+    "line": 6,
+    "target": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/shore_walk.gd",
+    "line": 7,
+    "target": "scripts/chapters/fog_bay_v101/landing_grass.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v94/shore_walk.gd",
+    "line": 9,
+    "target": "scripts/demos/c_zone_debug/crooked_tree_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cached_softness.gd",
+    "line": 4,
+    "target": "assets/shaders/mine_cached_diffusion.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cached_softness.gd",
+    "line": 5,
+    "target": "assets/shaders/mine_cached_premultiplied.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_spider_view.gd",
+    "line": 3,
+    "target": "assets/art/polyfork/spider-v1/garden-orb-weaver-animated.glb",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/forest_spider_view.gd",
+    "line": 54,
+    "target": "assets/art/polyfork/spider-v1/hunter-rig.json",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/forest_predator_motion.gd",
+    "line": 2,
+    "target": "scripts/chapters/forest_predator_clip.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/actors/hood_eye_repair_mask.gd",
+    "line": 3,
+    "target": "scripts/actors/hood_eye_repairs.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/core/player_controller.gd",
+    "line": 3,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/shared/landmark_art.gd",
+    "line": 3,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 6,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 7,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 8,
+    "target": "scripts/actors/actor_style_host.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 9,
+    "target": "scripts/shared/screen_iris.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 29,
+    "target": "scripts/art/surface_layered_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 30,
+    "target": "scripts/effects/ink_flame.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 31,
+    "target": "scripts/art/surface_bat_flock.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 32,
+    "target": "scripts/art/level01_shaft_depth_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 33,
+    "target": "scripts/art/level01_shaft_light_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 34,
+    "target": "scripts/art/level01_shaft_foreground_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 35,
+    "target": "scripts/art/cavern_limbo_plate_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_01_controller.gd",
+    "line": 36,
+    "target": "scripts/audio/level01_surface_audio.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_02_controller.gd",
+    "line": 5,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_03_controller.gd",
+    "line": 5,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_03_controller.gd",
+    "line": 6,
+    "target": "scripts/shared/landmark_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_03_controller.gd",
+    "line": 7,
+    "target": "scripts/levels/level_03_cellar_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/cinematic_depth_demo_controller.gd",
+    "line": 3,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/cinematic_depth_demo_controller.gd",
+    "line": 4,
+    "target": "scripts/art/cinematic_depth_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/cinematic_depth_demo_controller.gd",
+    "line": 5,
+    "target": "scripts/art/cinematic_light_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/cinematic_depth_demo_controller.gd",
+    "line": 6,
+    "target": "scripts/art/cinematic_foreground_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/cinematic_depth_demo_controller.gd",
+    "line": 7,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/inkfall_env_fx.gd",
+    "line": 3,
+    "target": "assets/shaders/inkfall_volume.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/inkfall_env_fx.gd",
+    "line": 4,
+    "target": "assets/shaders/inkfall_water.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/inkfall_env_fx.gd",
+    "line": 5,
+    "target": "assets/art/level01/rock-platform.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/inkfall_env_fx.gd",
+    "line": 6,
+    "target": "assets/shaders/inkfall_exposure.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scenes/debug/chapter_01_legacy_bay_exit.tscn",
+    "line": 3,
+    "target": "scenes/chapters/chapter_01_route.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scenes/debug/fog_bay_playable_v91.tscn",
+    "line": 2,
+    "target": "scripts/demos/fog_bay_playable_v91/controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scenes/demos/mine_art_gallery.tscn",
+    "line": 3,
+    "target": "scripts/demos/c_zone_debug/mine_art_gallery.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scenes/debug/c_zone_river.tscn",
+    "line": 3,
+    "target": "scripts/demos/c_zone_debug/river_controller.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pendant.gd",
+    "line": 2,
+    "target": "assets/art/descent/mine-v10/lamp.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pendant.gd",
+    "line": 44,
+    "target": "assets/shaders/mine_pendant_ink.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap_art.gd",
+    "line": 3,
+    "target": "scripts/chapters/mine_cart_chock_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap_art.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-v10/depth-exit.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap_art.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_pendant.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap_art.gd",
+    "line": 6,
+    "target": "scripts/chapters/mine_cart_pair_room.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_gap_art.gd",
+    "line": 19,
+    "target": "assets/shaders/mine_black_plate.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scenes/debug/fog_bay_static_v90.tscn",
+    "line": 2,
+    "target": "scripts/demos/fog_bay_static_v90/composition.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/art.gd",
+    "line": 1,
+    "target": "scripts/demos/c_zone_debug/river_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/art.gd",
+    "line": 19,
+    "target": "assets/shaders/fog_bay_static_v90/boat_immersion.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/art.gd",
+    "line": 88,
+    "target": "assets/art/fog_bay_playable_v91/concept-boat.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/cliff_rope.gd",
+    "line": 2,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_playable_v91/cliff_rope.gd",
+    "line": 3,
+    "target": "scripts/actors/rope_ladder_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/fog_bay_v101/landing_grass.gd",
+    "line": 3,
+    "target": "scripts/chapters/mine_cached_softness.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/level01_shaft_depth_art.gd",
+    "line": 4,
+    "target": "assets/art/level01/cinematic_shaft/background-v1.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/level01_shaft_depth_art.gd",
+    "line": 5,
+    "target": "assets/shaders/level01_shaft_rain.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/level01_shaft_light_art.gd",
+    "line": 3,
+    "target": "assets/shaders/level01_shaft_moonwell.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 4,
+    "target": "assets/art/level01/c-zone-limbo-entry-far.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 5,
+    "target": "assets/art/level01/c-zone-limbo-middle-far.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 6,
+    "target": "assets/art/level01/c-zone-limbo-exit-far.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 7,
+    "target": "assets/art/level01/c-zone-limbo-entry-gameplay.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 8,
+    "target": "assets/art/level01/c-zone-limbo-entry-ledges.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 9,
+    "target": "assets/art/level01/c-zone-limbo-middle-gameplay.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 10,
+    "target": "assets/art/level01/c-zone-limbo-exit-gameplay.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 11,
+    "target": "assets/art/level01/c-zone-limbo-waterfall-source.jpg",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 12,
+    "target": "assets/art/level01/c-zone-limbo-waterfall-crop.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cavern_limbo_plate_art.gd",
+    "line": 13,
+    "target": "assets/shaders/cinematic_light_cone.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 3,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_style_host.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 5,
+    "target": "scripts/actors/hood_frame_actor.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 7,
+    "target": "assets/audio/level01/ambience_wind.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 8,
+    "target": "assets/audio/level01/ambience_rain.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 9,
+    "target": "assets/audio/level01/cliff_wind.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 11,
+    "target": "assets/audio/level01/footstep_01.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 12,
+    "target": "assets/audio/level01/footstep_02.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 13,
+    "target": "assets/audio/level01/footstep_03.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 14,
+    "target": "assets/audio/level01/footstep_04.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 17,
+    "target": "assets/audio/level01/tree_creak_01.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 18,
+    "target": "assets/audio/level01/tree_creak_02.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 19,
+    "target": "assets/audio/level01/tree_creak_03.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 21,
+    "target": "assets/audio/level01/jump_cloth.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 22,
+    "target": "assets/audio/level01/landing.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 23,
+    "target": "assets/audio/level01/get_up_cloth.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 24,
+    "target": "assets/audio/level01/grass_rustle.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 25,
+    "target": "assets/audio/level01/bat_wings.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 26,
+    "target": "assets/audio/level01/bat_colony.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 27,
+    "target": "assets/audio/level01/bat_whoosh.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 28,
+    "target": "assets/audio/level01/body_impact.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/audio/level01_surface_audio.gd",
+    "line": 29,
+    "target": "assets/audio/level01/distant_wolf_howl.mp3",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/levels/level_03_cellar_controller.gd",
+    "line": 5,
+    "target": "scripts/shared/inkfall_palette.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cinematic_depth_art.gd",
+    "line": 4,
+    "target": "assets/art/cinematic-bell-far-volume.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cinematic_depth_art.gd",
+    "line": 5,
+    "target": "assets/art/cinematic-bell-mid-volume-magenta.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cinematic_light_art.gd",
+    "line": 3,
+    "target": "assets/shaders/cinematic_light_cone.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/art/cinematic_foreground_art.gd",
+    "line": 4,
+    "target": "assets/art/cinematic-bell-foreground-blur-magenta.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/mine_art_gallery.gd",
+    "line": 3,
+    "target": "scripts/chapters/mine_chamber_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/mine_art_gallery.gd",
+    "line": 12,
+    "target": "scenes/chapters/chapter_01_route.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/c_zone_debug/mine_art_gallery.gd",
+    "line": 55,
+    "target": "scenes/main.tscn",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 3,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 4,
+    "target": "scripts/chapters/mine_cart_visual.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_pair_lamp_2d.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 6,
+    "target": "scripts/chapters/mine_pair_static_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 7,
+    "target": "scripts/chapters/mine_pair_ladders.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 8,
+    "target": "scripts/chapters/mine_pair_pressure.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 9,
+    "target": "scripts/chapters/mine_pair_hoist.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 10,
+    "target": "scripts/chapters/mine_stair_descent.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_pair_room.gd",
+    "line": 11,
+    "target": "scripts/chapters/mine_cart_relay.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_static_v90/composition.gd",
+    "line": 32,
+    "target": "assets/shaders/fog_bay_static_v90/shoal_material.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_static_v90/composition.gd",
+    "line": 34,
+    "target": "assets/shaders/fog_bay_static_v90/shore_immersion.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_static_v90/composition.gd",
+    "line": 41,
+    "target": "assets/shaders/fog_bay_static_v90/near_defocus.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/demos/fog_bay_static_v90/composition.gd",
+    "line": 70,
+    "target": "assets/shaders/fog_bay_static_v90/near_defocus.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_lamp_2d.gd",
+    "line": 3,
+    "target": "assets/art/descent/mine-pair-v3/approved-source.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_lamp_2d.gd",
+    "line": 4,
+    "target": "assets/shaders/mine_pair_registered.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-pair-v3/cavern-wall.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 5,
+    "target": "assets/art/descent/mine-pair-v3/far-gallery.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 6,
+    "target": "assets/art/descent/mine-pair-v3/back-supports.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-pair-v3/structure.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 8,
+    "target": "assets/art/descent/mine-pair-v3/foreground.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 9,
+    "target": "assets/shaders/mine_pair_layer.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 10,
+    "target": "assets/art/descent/mine-pair-v3/environment-registered.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 11,
+    "target": "assets/shaders/mine_pair_registered.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 12,
+    "target": "assets/art/descent/mine-pair-v3/props.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 13,
+    "target": "scripts/chapters/mine_pair_parts.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 14,
+    "target": "assets/shaders/mine_pair_light_response.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 15,
+    "target": "scripts/chapters/mine_cached_softness.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 76,
+    "target": "scripts/chapters/mine_gap_rock_shape.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_static_art.gd",
+    "line": 90,
+    "target": "scripts/chapters/mine_gap_rock_shape.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_ladders.gd",
+    "line": 4,
+    "target": "scripts/actors/back_ladder_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_ladders.gd",
+    "line": 5,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_hoist.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_hoist.gd",
+    "line": 5,
+    "target": "scripts/actors/hood_actor_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_stair_descent.gd",
+    "line": 4,
+    "target": "scripts/actors/mine_stair_manifest.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_stair_descent.gd",
+    "line": 5,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_relay.gd",
+    "line": 4,
+    "target": "scripts/actors/actor_pose_state.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_relay.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_contact_solver.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_relay.gd",
+    "line": 6,
+    "target": "scripts/chapters/mine_pendulum_dynamics.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_relay.gd",
+    "line": 7,
+    "target": "scripts/chapters/mine_valley_exit.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_relay.gd",
+    "line": 11,
+    "target": "scripts/chapters/mine_relay_art.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_cart_relay.gd",
+    "line": 846,
+    "target": "scripts/chapters/mine_slider_palm_tracks.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_parts.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-pair-v3/props.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_parts.gd",
+    "line": 5,
+    "target": "assets/art/descent/mine-pair-v3/restraint.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_parts.gd",
+    "line": 6,
+    "target": "assets/shaders/mine_pair_layer.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_pair_parts.gd",
+    "line": 7,
+    "target": "scripts/chapters/mine_hemp_rope.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_valley_exit.gd",
+    "line": 8,
+    "target": "assets/art/descent/mine-valley-exit-v8/rooted-rock-bank.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_valley_exit.gd",
+    "line": 9,
+    "target": "scripts/chapters/mine_cached_softness.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_valley_exit.gd",
+    "line": 10,
+    "target": "scripts/chapters/fog_bay_v94/approach_grass.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_valley_exit.gd",
+    "line": 42,
+    "target": "assets/shaders/mine_valley_rock.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 4,
+    "target": "assets/art/descent/mine-relay-v1/cavern-to-forest.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 5,
+    "target": "scripts/chapters/mine_pendant.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 6,
+    "target": "assets/shaders/mine_relay_depth.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 7,
+    "target": "assets/art/descent/mine-cart-escape-v1/mineral-dust.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 8,
+    "target": "scripts/chapters/mine_cached_softness.gd",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 43,
+    "target": "assets/shaders/mine_relay_abyss.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 73,
+    "target": "assets/art/descent/mine-relay-v2/symmetric-cast-impact-weight.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 77,
+    "target": "assets/shaders/mine_pendulum_iron.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 80,
+    "target": "assets/art/descent/mine-slider-v18/iron-control-box.png",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 83,
+    "target": "assets/shaders/mine_slider_control.gdshader",
+    "kind": "literal-declaration"
+  },
+  {
+    "source": "scripts/chapters/mine_relay_art.gd",
+    "line": 88,
+    "target": "assets/shaders/mine_slider_glow.gdshader",
+    "kind": "literal-declaration"
+  }
+]

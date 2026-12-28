@@ -24,22 +24,6 @@ void fragment(){
  v*=mix(1.,.32,smoothstep(.30,1.,up));
  float gaps=fbm(vec2((p.x+scroll*.12)*.006,p.y*.010)+9.);
  v+=level*.13*smoothstep(.45,.85,gaps)*smoothstep(.25,.8,up)*aperture;
- float sx=p.x-shaft_x+(p.y-horizon)*.34;
- float width=70.+.16*(horizon-p.y);
- float beam=exp(-pow(sx/max(width,1.),2.));
- beam*=.62+.38*noise(vec2(p.y*.018-clock*.08,2.));
- float halo=exp(-pow(sx/(width*2.8),2.));
- v+=shaft*(beam*.20+halo*.055);
- float early=1.-smoothstep(-9300.,-8300.,scroll);
- float canopy_light=exp(-pow((p.x-750.+(p.y-170.)*.32)/130.,2.));
- v+=early*level*.26*canopy_light*exp(-pow((p.y-235.)/190.,2.));
- // Unequal, soft shafts through canopy openings; tree plates in front of this
- // light field interrupt the light, rather than rays painting over trunks.
- float ray_axis=p.x+scroll*.09+(p.y-160.)*.42;
- float slit_a=exp(-pow((ray_axis-(floor(ray_axis/1100.)*1100.+260.))/62.,2.));
- float slit_b=exp(-pow((ray_axis-(floor(ray_axis/1100.)*1100.+690.))/110.,2.));
- float ray_depth=exp(-pow((p.y-(horizon-240.))/240.,2.));
- v+=level*(slit_a*.23+slit_b*.12)*ray_depth*(.55+.45*patch);
  float pocket=1.-smoothstep(200.,640.,abs(p.x-500.));
  v+=level*.12*pocket*smoothstep(0.,.55,1.-abs(p.y-(horizon-100.))/240.);
  // Broad uneven shade at the feet; no narrow horizontal mist/ground ribbon.

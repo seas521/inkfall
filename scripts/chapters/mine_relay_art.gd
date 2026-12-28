@@ -186,11 +186,11 @@ func _build_near_rock()->void:
  # flat ceiling and a transition curtain across the visible forest.
  var brow:=Curve2D.new();brow.bake_interval=8
  brow.add_point(Vector2(920,-3478),Vector2.ZERO,Vector2(180,12))
- brow.add_point(Vector2(1650,-3440),Vector2(-180,-12),Vector2(160,10))
- brow.add_point(Vector2(2220,-3425),Vector2(-150,-9),Vector2(150,-5))
- brow.add_point(Vector2(2580,-3510),Vector2(-110,45),Vector2(90,-100))
- brow.add_point(Vector2(2810,-3900),Vector2(-35,120),Vector2(15,-120))
- brow.add_point(Vector2(2850,-4350),Vector2(-5,120),Vector2.ZERO)
+ brow.add_point(Vector2(1420,-3480),Vector2(-150,-10),Vector2(110,5))
+ brow.add_point(Vector2(1690,-3510),Vector2(-100,25),Vector2(65,-40))
+ brow.add_point(Vector2(1830,-3680),Vector2(-35,80),Vector2(25,-100))
+ brow.add_point(Vector2(1880,-4020),Vector2(-12,110),Vector2(0,-110))
+ brow.add_point(Vector2(1870,-4350),Vector2(0,110),Vector2.ZERO)
  var roof:=brow.get_baked_points();roof.append(Vector2(920,-4350))
  Softness.polygon(self,roof,Color(.001,.001,.001),1.6,7).name="soft_cave_roof"
 func impact(at:Vector2,strength:float,rail_sparks:bool=true)->void:

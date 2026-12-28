@@ -294,6 +294,10 @@ func restore_checkpoint() -> void:
 	level.camera_y = camera_target_y()
 	level.camera.position = Vector2(level.camera_x + 640, level.camera_y + 360)
 	art.sync(0.0)
+	# Manual restart and automatic respawn reset the borrowed presentation too.
+	# Otherwise a previous flight camera/actor can outlive the new checkpoint.
+	if level.get("fog_bay")!=null and level.fog_bay.initialized:
+		level.fog_bay.reset_mine_preview()
 
 func fail() -> void:
 	if failure_time > 0: return

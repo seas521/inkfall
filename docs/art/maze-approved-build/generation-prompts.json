@@ -1,0 +1,42 @@
+[
+  {
+    "name": "tree-0",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. One INDEPENDENT LEFT MAIN TREE TRUNK ONLY. Remove all lateral boughs, vines, stones and the child, heal their joints into the broad main stem. Keep this left tree's approved quiet lean/taper and massive trunk. Trunk must remain very thick in middle (about 30% of the portrait image width), top runs out of frame. Root flare at bottom fully visible, solid connected stout roots with generous side margin; no soil or grass attached. Do not create a whole small canopy tree. Portrait1024x1536. Lower root/base opaque and usable for burial into actual terrain. Slightly softened photographic edges, not blurred."
+  },
+  {
+    "name": "tree-1",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. One INDEPENDENT CENTER MAIN TREE TRUNK ONLY. Remove all lateral boughs, vines, stones and the child, heal their joints into the broad main stem. Keep this center tree's approved quiet lean/taper and massive trunk. Trunk must remain very thick in middle (about 30% of the portrait image width), top runs out of frame. Root flare at bottom fully visible, solid connected stout roots with generous side margin; no soil or grass attached. Do not create a whole small canopy tree. Portrait1024x1536. Lower root/base opaque and usable for burial into actual terrain. Slightly softened photographic edges, not blurred."
+  },
+  {
+    "name": "tree-2",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. One INDEPENDENT RIGHT MAIN TREE TRUNK ONLY. Remove all lateral boughs, vines, stones and the child, heal their joints into the broad main stem. Keep this right tree's approved quiet lean/taper and massive trunk. Trunk must remain very thick in middle (about 30% of the portrait image width), top runs out of frame. Root flare at bottom fully visible, solid connected stout roots with generous side margin; no soil or grass attached. Do not create a whole small canopy tree. Portrait1024x1536. Lower root/base opaque and usable for burial into actual terrain. Slightly softened photographic edges, not blurred."
+  },
+  {
+    "name": "bough-stout",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. ONE SHORT THICK supporting bough, closely match approved center lower branch. Landscape1536x1024, object length about1100px, base diameter330px, mid-body diameter250px, BLUNT END diameter180px. Thick load-bearing wood with modest taper, quiet gently rising15degree upper face, naturally broken short fibers at right end. LEFT root shoulder broad, RIGHT blunt end still heavy. NO pointed tip, no thin fork twigs, no tree attached. One bough only centered with ample margin."
+  },
+  {
+    "name": "bough-fork",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. ONE SHORT VERY STOUT upper fork/bough matching the approved right tree's boulder cradle, WITHOUT the boulder. Landscape1536x1024. Main limb broad at left attachment, load-bearing shallow concave upper face and a short upward right lip to retain a rounded stone. Main body length900px, center thickness280px, terminal thickness200px. A thick short cradle, not a long pointed arm. Near-black solid silhouette, dark minimal texture, broad blunt torn end, natural arch. NO tree attached, no rock, no ground. One independent wood piece."
+  },
+  {
+    "name": "push-stem",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. ONE independent PUSHABLE UPRIGHT DEAD SECONDARY STEM from the approved image beside the boy, isolated WITHOUT boy, support bough or tree. Portrait1024x1536. Main wood ~1150px tall and ~240px wide, almost straight with small outward lean, thickness substantial throughout, top blunt broken fibers, bottom short torn connecting fibers not a root system. The same stem will rotate and fall as a rigid log. Quiet broad near-black silhouette, no dense bark or lit outline; no thin offshoots. Full stem and basal attachment margin visible."
+  },
+  {
+    "name": "boulder",
+    "alpha": true,
+    "prompt": "EDIT TARGET is the approved full forest scene. Extract/reconstruct the specified SINGLE production asset from this exact approved visual language. Preserve the smooth simply tapered thick beech silhouettes, restrained cinematic monochrome, no wavy bulges or extra knots. TRUE transparent background, clean fully opaque subject interior, no fog in alpha, no ground, grass, sky, text, character or other objects. ONE rounded slightly irregular BOULDER, matching approved upper-right rock. Square1024x1024. Rounded weighty almost spherical stone silhouette, subtly asymmetric broad facets, near-black face with extremely restrained neutral highlight on upper left, dark underside. Natural eroded stone, not a square crate or polygon icon, no contact ground or shadow puddle. All silhouette visible with margin, opaque stone interior; only surrounding canvas transparent."
+  },
+  {
+    "name": "forest-distance",
+    "alpha": false,
+    "prompt": "EDIT TARGET approved whole forest scene. Create its BACKGROUND-ONLY CLEAN PLATE for independent parallax rendering. Remove all THREE crisp black foreground main trees completely INCLUDING their branches, roots, ground, grass, boy, ropes, push stem and both stones. Reconstruct the distant forest and luminous silver air seamlessly behind removed areas. KEEP the approved background's gorgeous irregular filtered daylight, diagonal diffuse light through canopy, soft foliage overhead, many different distances of broad and slender distant tree ghosts fading in fog. Rich atmospheric depth with at least four tree distances, open lit spaces at the jumping heights, no flat gray sheet or spotlight. Maintain original neutral grayscale and cinematic optical softness, not a different painting. Landscape2560x1440, full-bleed opaque. No main hero trunks, no gameplay props, no opaque ground line, no UI, no labels."
+  }
+]

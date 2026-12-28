@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倒星湖 · 水往哪里走</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0c0d0f;color:#eeeae4;font:15px/1.68 -apple-system,"PingFang SC",sans-serif;max-width:1820px;padding:0 3vw 32px}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}header{padding:18px 0}
+small,.dim,footer{font-size:13px;color:#abaeae}header small,.kicker{letter-spacing:.16em;font-size:12px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Songti SC",serif;letter-spacing:.08em;font-weight:500}
+h1{font-size:23px}h2{font-size:34px;line-height:1.55}
+button,a,summary{font:inherit;color:inherit;cursor:pointer}button{background:#191b1e;border:1px solid #353739;border-radius:6px;padding:8px 14px;text-align:left}button:hover:enabled{background:#292c2e;border-color:#979797}
+button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid white}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(324px,26%);gap:2.2vw}
+#key{display:block;width:100%;aspect-ratio:2.2;object-fit:contain}
+#frame{display:block;background:black;cursor:zoom-in}
+figcaption{padding:9px 0;color:#b8b8b7;font-size:13px}
+#readout{border:1px solid #303235;background:#111315;border-radius:8px;overflow:hidden}
+#readout .row{padding:10px 16px 0}#readout small{color:#ddd}
+svg{width:100%;display:block;user-select:none}
+#diagram{touch-action:pan-y;font-size:15px;fill:#cdcdcd}#diagram.active{cursor:ew-resize;touch-action:none}
+#diagram .flow{stroke:#fff;fill:none;filter:drop-shadow(0 0 3px #eee9)}
+aside{border-top:1px solid #686868;padding-top:15px}
+.kicker,#next,.accent{color:#eab785}
+#copy{color:#d8d8d5;min-height:5.5em;margin:6px 0 10px}
+#input{border-left:2px solid #83878a;padding-left:13px;font-size:14px;color:#b5b8ba}
+#actions,#paths{display:grid;gap:7px;margin:12px 0}
+#paths button{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#paths button small{font-size:12px}
+#actions button{border-color:#72604f;color:#f0c699;background:#211e1b}
+#blocked{font-size:13px;color:#a9abac}
+details{margin:12px 0;border-top:1px solid #323436;padding:11px 0 0;color:#c5c5c5;font-size:14px}
+article{margin:20px 0;border-top:1px solid #303235;padding:14px 0}
+#strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+#strip button{display:block;padding:0;border:none;background:none;color:#aaa;font-size:13px}
+#strip img{width:100%;display:block;margin:0 0 7px}
+#strip button[aria-current=true]{color:white}#strip button:hover img,#strip button[aria-current=true] img{outline:1px solid #eee}
+footer{padding-top:10px;border-top:1px solid #303235}
+#hint{margin-top:15px;color:#f3c699}
+dialog{padding:0;background:#090a0b;color:#eee;border:1px solid #444;width:min(96vw,1880px)}dialog::backdrop{background:#000e}
+dialog img{width:100%;display:block;max-height:77vh;object-fit:contain}dialog .row{padding:10px 18px}
+@media(max-width:980px){body{padding:0 4vw 20px}main{grid-template-columns:1fr}header{gap:8px}#copy{min-height:auto}#strip{grid-template-columns:repeat(3,1fr)}#diagram{font-size:19px}aside{padding-top:8px}}
+@media(max-width:600px){h2{font-size:25px}#readout .row{padding:7px 10px 0}nav{gap:5px}button{font-size:14px;padding:7px 10px}#diagram{font-size:22px}header{padding:12px 0}#strip{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><div><small>墨坠　 /　地下世界　·　交互分镜  01</small><h1>倒星湖　水往哪里走</h1></div>
+<nav><button id="restart">重来</button><button id="back">退一步</button><button id="suggest">给我线索</button><button id="next">示范一步</button></nav></header>
+<main><div><figure>
+<a id="frame"><img id="key" alt="场景构图参考"></a>
+<figcaption class="row"><span id="caption"></span><span>静帧参考　↗ 放大</span></figcaption></figure>
+<div id="readout"><div class="row"><small id="instrument"></small><small id="meter"></small></div>
+<svg id="diagram" viewBox="0 0 800 204" role="img" aria-label="机关状态剖面"></svg></div>
+</div>
+<aside>
+<div class="row"><span class="kicker" id="phase"></span><small id="state"></small></div>
+<h2 id="room"></h2><p id="copy" aria-live="polite"></p><p id="input"></p>
+<div id="actions"></div><div id="paths"></div><div id="blocked"></div>
+<div id="hint"></div>
+<details><summary>刚才走过的路</summary><div id="history"></div></details>
+</aside></main>
+<article>
+<div class="row"><span>镜头对照</span><small>点击查看大图，保留当前解谜进度</small></div>
+<div id="strip"></div></article>
+<footer><span>沿用倒星湖路线规则。分镜合并了途中步行，剖面演示受力与水流方向。</span><nav><a href="../review.html">全湖路线</a><a href="design.md">场景设计稿</a></nav></footer>
+<dialog><img alt="分镜原图"><div class="row"><span></span><nav><button id="prevshot">上一幅</button><button id="nextshot">下一幅</button><button id="close">关闭</button></nav></div></dialog>
+<script src="../logic.js"></script><script src="walk.js"></script><script src="diagram.js"></script>
+<script>const lake=lakeModel({"rooms":[{"name":"蛛洞"},{"name":"落根坡"},{"name":"三萼门"},{"name":"倒星湖"},{"name":"回水湾"},{"name":"沉叶"},{"name":"泄水喉"},{"name":"干廊"},{"name":"滴露"},{"name":"叶舟滩"},{"name":"蜕壳"},{"name":"旧岸"},{"name":"舟花"},{"name":"泥隙"},{"name":"根底"},{"name":"缠根"},{"name":"空腔"},{"name":"盲溪"},{"name":"鲸骨"},{"name":"沉井"},{"name":"回音"},{"name":"瀑后"},{"name":"浮萼"},{"name":"东岸"},{"name":"风隙"},{"name":"螺梯"},{"name":"蛾巢"},{"name":"垂铃"},{"name":"花冠"},{"name":"星背"},{"name":"根桥"},{"name":"门外"},{"name":"旧巢"},{"name":"芦管"},{"name":"倒雨"},{"name":"伞冠"},{"name":"漏斗"},{"name":"承露叶"},{"name":"齿蕨"},{"name":"苔井"},{"name":"双瓢"},{"name":"根闸"},{"name":"盲鱼"},{"name":"弧廊"},{"name":"旧渡"},{"name":"鲸口"},{"name":"舌桥"},{"name":"肋庭"},{"name":"空肺"},{"name":"风囊"},{"name":"折脊"},{"name":"鳍帆"},{"name":"盐床"},{"name":"尾骨"},{"name":"白沙"},{"name":"潮痕"},{"name":"鲸耳"},{"name":"纱廊"},{"name":"空茧"},{"name":"蛾窗"},{"name":"冷泉"},{"name":"灯蕊"},{"name":"鳞池"},{"name":"叠翅"},{"name":"蚀月"},{"name":"白蛾庭"},{"name":"绒井"},{"name":"蜕道"},{"name":"星冢"}],"paths":[{"from":0,"to":1,"type":"drop","phase":1},{"from":1,"to":2,"type":"passage","phase":1},{"from":2,"to":3,"type":"crouch","phase":1},{"from":3,"to":4,"type":"passage","phase":1},{"from":4,"to":5,"type":"passage","phase":1},{"from":5,"to":6,"type":"passage","phase":1},{"from":6,"to":7,"type":"passage","phase":2},{"from":7,"to":4,"type":"passage","phase":1},{"from":8,"to":1,"type":"drop","phase":1},{"from":8,"to":9,"type":"passage","phase":1},{"from":9,"to":5,"type":"passage","phase":1},{"from":8,"to":4,"type":"crouch","phase":1},{"from":9,"to":10,"type":"passage","phase":1},{"from":9,"to":33,"type":"passage","phase":1},{"from":33,"to":34,"type":"passage","phase":1},{"from":34,"to":35,"type":"passage","phase":1},{"from":35,"to":36,"type":"passage","phase":1},{"from":36,"to":37,"type":"passage","phase":1},{"from":34,"to":37,"type":"drop","phase":1},{"from":33,"to":38,"type":"crouch","phase":1},{"from":38,"to":37,"type":"passage","phase":1},{"from":37,"to":40,"type":"passage","phase":1},{"from":36,"to":39,"type":"passage","phase":1},{"from":39,"to":40,"type":"passage","phase":1},{"from":40,"to":41,"type":"passage","phase":1},{"from":41,"to":6,"type":"drop","phase":1},{"from":40,"to":42,"type":"passage","phase":1},{"from":42,"to":43,"type":"passage","phase":1},{"from":43,"to":41,"type":"passage","phase":1},{"from":42,"to":44,"type":"passage","phase":1},{"from":44,"to":43,"type":"crouch","phase":1}]})</script><script src="study.js"></script>
+</body></html>

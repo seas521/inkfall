@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>西堰 · 引水试验</title>
+<style>
+*{box-sizing:border-box}body{background:#0b0d0e;color:#deddd8;font:15px/1.8 system-ui;margin:auto;max-width:1180px;padding:3vw}h1{font:30px serif;letter-spacing:.12em;margin:14px 0}small,a,summary{color:#a6aeaf}a{text-underline-offset:4px}header small{margin-right:auto}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}svg{width:100%;display:block;margin:22px 0 8px}text{font:16px system-ui;fill:#bcc4c4}.tiny{font-size:14px;fill:#999f9f}button{background:#181c1e;border:1px solid #41474a;color:#d1d6d7;border-radius:6px;font:inherit;padding:9px 16px;cursor:pointer}nav button{flex:1;min-width:185px}button:hover,button[aria-pressed=true]{border-color:#d2b68a;color:#f1d4a9}p{margin:8px 0}article,details{border-top:1px solid #303538;margin-top:20px;padding:12px 0}summary{cursor:pointer}#report{min-height:3.6em}#status{color:#efcf9e}.run{animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}@media(prefers-reduced-motion:reduce){.run{animation:none}}
+button:disabled{opacity:.5;cursor:default}nav+nav{margin-top:10px}#eastTitle{color:#e2c294}#notice{min-height:2em}nav:first-of-type{margin-bottom:24px}nav:first-of-type button{background:none}nav:first-of-type button[aria-pressed=true]{background:#282722}
+#meter{display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:center;gap:1.5vw;margin:14px 0 22px;background:#121619;padding:14px;border-radius:8px}
+#meter button{font-size:clamp(12px,1.5vw,16px);padding:8px 2px}
+#meter button[aria-pressed=true]{border-color:#cbab84;color:#ebc498}
+#meter small{display:block;font-size:12px;letter-spacing:0;color:#a8b4b6}
+#meter div{text-align:center;font-size:14px}
+#meter progress{display:block;accent-color:#98b5bf;height:9px;width:100%;margin:6px 0}
+section h1{font-size:clamp(21px,3vw,30px);margin-bottom:8px}section svg{margin:14px 0}
+section nav button{color:#efd1a8}article{padding-top:10px;margin-top:14px}article strong{color:#edd2aa}
+#report{min-height:1.8em}#meter .active{color:#c6eaea}section button:focus-visible{outline:2px solid #e3bf87}
+</style>
+<header><small>沉水旧渠　/　03　两岸水路推演　　<a href="index.html">总图</a>　·　<a href="shaft/index.html">总井</a></small><button onclick="reset()">重新试水</button></header>
+<section id="westPanel"><h1>西岸　把主河引到旧河床</h1>
+<p>小水箱只能放几秒。怎样让左下方的主河接着供水？</p>
+<svg viewBox="0 -80 1040 485" role="img" aria-label="西堰纵剖。左侧上游，中间高处排气口，右侧低处出口。">
+<defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#15191b"/><stop offset=".67" stop-color="#35393a"/><stop offset="1" stop-color="#131719"/></linearGradient><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#748b91"/><stop offset="1" stop-color="#263136"/></linearGradient></defs>
+<rect y="-80" width="1040" height="485" fill="url(#mist)"/>
+<path d="M0 195H306V322H0Z M775 350H1040V400H775Z" fill="url(#pool)"/>
+<path d="M0 323L98 319 204 327 276 303 309 254 347 162 405 139 466 138 519 153 583 240 652 308 740 309 774 358 879 384 1040 373V405H0Z" fill="#0b0d0e"/>
+<path d="M0 195H308 M779 350H1040" stroke="#9faeae" fill="none"/>
+<g stroke="#090b0c" stroke-width="38"><path id="tube" d="M206 262V158Q206 134 244 128L475 84L603 112Q647 122 647 154V228Q647 268 687 268H873V310" fill="none" style="stroke:inherit;stroke-width:inherit"/>
+</g><use href="#tube" stroke="#14191b" style="stroke:#14191b;stroke-width:30"/>
+<path id="wet" fill="none" stroke="#95adb3" stroke-width="24"/>
+<path id="returnWater" fill="none" stroke="#95adb3" stroke-width="24"/><path id="drift" fill="none" stroke="#e0ecef" stroke-width="2" stroke-dasharray="12 44" class="run"/>
+<path d="M205 244V158Q205 126 244 117L475 73L603 101Q658 112 658 154V226" stroke="#e4eded" opacity=".28" fill="none"/>
+<path d="M140 15V243H206 M140 60H98V293H736V268" fill="none" stroke="#111" stroke-width="16"/>
+<path id="feed" d="M140 15V243H206 M140 60H98V293H736V268" stroke="#afc6c9" fill="none" stroke-width="6" class="run" stroke-dasharray="49 7"/>
+<path id="trial" d="M736 268H873V310Q875 326 876 351" stroke="#b7ccd1" stroke-width="6" fill="none" class="run" stroke-dasharray="51 5"/>
+<path d="M24 -55V15H164V-55" fill="#12181b" stroke="#080909" stroke-width="7"/>
+<rect id="tank" x="28" y="-50" width="132" height="61" fill="url(#pool)"/>
+<path id="line" d="M28 0H160" stroke="#cee3e5" stroke-width="1.5"/>
+<path id="seep" d="M52 -79V10M60 -70V10" class="run" stroke="#a4bcc1" stroke-width="2" stroke-dasharray="3 11"/>
+<text x="185" y="-28">高位蓄水箱</text><text x="185" y="-5" class="tiny" id="capacity"></text>
+<text x="1008" y="-28" text-anchor="end" class="tiny">细管接水箱　／　粗管接主河</text>
+<path d="M475 75V30" stroke="#111" stroke-width="18"/>
+<path id="air" d="M475 84V28" stroke="#b4cbd1" stroke-width="5" stroke-dasharray="4 10" class="run"/>
+<path id="cap" d="M462 29H470 M480 29H488" stroke="#c6a574" stroke-width="5"/>
+<circle id="float" cx="475" cy="69" r="7" fill="#ecc597"/>
+<path id="tap" d="M126 36H154" stroke="#efbe84" stroke-width="6"/>
+<text id="bubbleLabel" x="505" y="62" class="tiny"></text>
+<path id="out" d="M873 308Q875 326 876 351" stroke="#93aeb3" stroke-width="21" fill="none"/>
+<path id="valve" d="M826 244V292" stroke="#cfb087" stroke-width="6"/>
+<g id="other" fill="none" stroke="#d5e2e4"><circle r="3"/><circle cx="-8" cy="-4" r="2"/></g><g id="bubbles" fill="none" stroke="#d5e2e4"><circle r="4"/><circle cx="11" cy="-4" r="2"/></g>
+<text x="18" y="173">主河</text><text x="154" y="46">①　放水阀</text><text x="504" y="38">浮球排气口</text><text x="758" y="226">②　出口闸</text><text x="896" y="333">旧河床</text>
+<text x="345" y="243">09　进水堰</text><text x="345" y="267" class="tiny">堰顶高于上游水面</text>
+<text x="26" y="373" id="basinState">主流仍越堰流向总井</text>
+</svg>
+<nav><button id="pump"></button><button id="gate"></button></nav>
+<article><strong id="status"></strong><p id="report"></p></article>
+<details><summary>看看水为什么能翻过堰顶</summary><p>两头之间隔着一团空气。关住右侧出口，从两头灌水，空气会从最高处跑掉。浮球被水托起后封住小孔，整根粗管就连成一条水柱。再打开低处出口，下落的水会牵着主河里的水越过堰顶，这就是虹吸。</p></details>
+</section>
+<section id="eastPanel" hidden>
+<h1>东岸　把枯枝从水路里提走</h1>
+<p id="eastIntro">旧梯还在水下。看看水从哪里压过来，试试吊链能不能带动栅框。</p>
+<svg viewBox="0 0 1040 405" role="img" aria-label="左侧总井与旧梯，中央进水闸和可提起的拦污栅，右侧通往河滩">
+<defs>
+<linearGradient id="eastMist" x2="0" y2="1"><stop stop-color="#171a1c"/><stop offset="1" stop-color="#394144"/></linearGradient>
+<linearGradient id="depth" x2="0" y2="1"><stop stop-color="#79949a"/><stop offset="1" stop-color="#35494f"/></linearGradient>
+<clipPath id="poolClip"><path d="M20 98H278V306H20Z"/></clipPath>
+</defs>
+<rect width="1040" height="405" fill="url(#eastMist)"/>
+<path d="M0 95H20V306H278V309H660L828 343H908V376H1040V405H0Z M278 145H332V219H278Z M370 195H480V219H370Z M635 190H714V220H635Z" fill="#090b0c"/>
+<g clip-path="url(#poolClip)">
+<rect id="well" x="20" width="258" height="220" fill="url(#depth)"/>
+<path id="lineE" d="M20 0H278" stroke="#b3d2d9"/>
+<path id="incoming" fill="none" stroke="#99b8be" stroke-width="13" stroke-dasharray="50 6" class="run"/>
+</g>
+<path d="M17 95H280" stroke="#060708" stroke-width="9"/>
+<g stroke="#0c0f10" stroke-width="5"><path d="M140 96V296 M167 96V296"/><path d="M153 101V296" stroke-width="25" stroke-dasharray="4 12"/></g>
+<path d="M30 296H123" stroke="#c7aa81" stroke-dasharray="3 5"/>
+<path id="before" fill="url(#depth)"/>
+<path id="bleed" d="M535 302H646L824 342" fill="none" stroke="#a8c4cd" stroke-width="4" class="run" stroke-dasharray="29 27"/>
+<path id="pressure" d="M268 267H540" stroke="#c6d8da" stroke-width="3" stroke-dasharray="14 42" class="run"/>
+<path id="stream" d="M258 294H644L825 332H887Q923 332 931 377" pathLength="1" stroke="#87a8af" stroke-width="22" fill="none"/>
+<path id="current" d="M258 294H644L825 332H887Q923 332 931 377" stroke="#cadde0" stroke-width="3" stroke-dasharray="19 37" class="run" fill="none"/>
+<path d="M899 377Q940 369 1040 376V394H899Z" fill="url(#depth)"/>
+<g id="board" stroke="#d7b990"><path d="M350 210V307" stroke-width="14"/><path d="M350 210V169M331 169H369" stroke-width="5"/></g>
+<g stroke="#070808" stroke-width="8" fill="none"><path d="M501 194L517 54H616L638 193M512 101L549 56M580 56L624 101"/><circle cx="567" cy="67" r="14"/></g>
+<path id="chain" stroke="#e1c49a" stroke-width="4" stroke-dasharray="6 2" fill="none"/>
+<g id="rack">
+<path d="M549 0H591V106H534V96H549Z" fill="#171b1d" stroke="#e0be91" stroke-width="4"/>
+<path d="M553 16H589M553 33H589M553 50H589M553 67H589M553 84H589" stroke="#9f886b" stroke-width="5"/>
+<g id="debris" stroke="#bd936b" fill="none" stroke-width="6" stroke-linecap="round"><path d="M518 89L547 28M524 83L513 57M535 55L523 34M540 87L527 15M533 46L546 16M536 82L510 74M544 96L519 43M524 63L505 47M539 78L547 54"/></g>
+</g>
+<text x="23" y="34">总井桥</text><text x="23" y="61" id="source" class="tiny"></text>
+<text x="292" y="47">①　进水闸</text><text x="625" y="48">②　拦污栅</text>
+<text x="681" y="154" id="force" fill="#e2be8b"></text>
+<text x="29" y="338">旧梯脚</text><text id="rung" x="29" y="365" class="tiny"></text>
+<text x="790" y="291">旧溢口</text><text x="963" y="354">河滩</text>
+</svg>
+<nav><button id="feedGate"></button><button id="lift"></button></nav>
+<article><strong id="eastTitle"></strong><p id="notice"></p></article>
+<details><summary>看看栅框为什么提不起来</summary><p>水把堵满枯枝的栅框压在导轨上，硬拉只能让链子绷紧。先隔开总井来水，栅前剩下的水会从缝里漏掉。栅框松开后，连枝条一起吊起。最后让井水重新流过空出来的水道。</p></details>
+</section>
+<script src="east.js"></script></html>

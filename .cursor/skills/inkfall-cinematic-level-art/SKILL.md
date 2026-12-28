@@ -15,6 +15,7 @@ description: >-
 ## 阅读入口
 
 - 所有关卡美术任务先读 [VISUAL_STANDARD.md](VISUAL_STANDARD.md)。
+- 新场景、场景重做或资产复用前，读 [第一章正式实现研究](../../../docs/art/chapter-01-study/README.md)、其中的 [制作规则](../../../docs/art/chapter-01-study/RULES.md) 和 [复用目录](../../../docs/art/chapter-01-study/REUSE.md)。这是当前正式章节的源码/运行核对记录，不能以旧测试场景替代；涉及的源码变化后应重新核实。
 - 新区域、整体改版或参考 LIMBO 时，读 [references/limbo-video-study.md](references/limbo-video-study.md)：用户提供攻略的时间码、可确认现象与推断边界。
 - 修改现有第一章渲染、受光或镜头时，读 [references/chapter-integration.md](references/chapter-integration.md)：真实代码入口、分层与画布限制、验收取景。
 - 角色、装备、抽帧和交互动作读 [CHARACTER_STANDARD.md](CHARACTER_STANDARD.md)。当前第一章沿用现有角色；历史实验角色不是替换指令。
@@ -29,6 +30,7 @@ description: >-
 6. **镜头服务空间理解。** 遍历以稳定跟随为主；高差、组合机关、飞跃可逐渐放宽构图，事件结束平顺回归。不要每次起落脚都改变焦点、曝光或倍率。
 7. **动效来自原因。** 灯光跟灯摆，绳随负载，篮随落点，火花来自接触；不可把同周期晃动或屏幕贴片套给所有对象。
 8. **风格统一、区域有节奏。** 第一章使用中性黑白；森林的透光、洞内吊灯、河面的开阔有差异，不给每个新区域重新发明彩色基调。
+9. **全游戏认形，不读表面纹理。** 近处及贴近玩家的背景物保留形状边缘与厚度，内部深黑；树皮、木纹、石纹等不能成为可读细节。远处先损失表面细节，再按距离区分轮廓失焦与雾中明度。适用于所有章节、所有物件和未来生成素材，不仅是当前区域。
 
 ## 工作方式
 

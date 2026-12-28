@@ -5,6 +5,7 @@ render_mode unshaded;
 uniform sampler2D volume_source : source_color, filter_linear_mipmap;
 uniform float fade_start=495.0;
 uniform float fade_end=582.0;
+uniform bool forest_overlap = false;
 void fragment(){
  vec4 c=texture(TEXTURE,UV);
  float y=UV.y*822.0;
@@ -22,5 +23,12 @@ void fragment(){
  float water_air=smoothstep(400.0,562.0,y);
  c.rgb=vec3(0.004+form*0.26+water_air*0.025);
  c.a*=1.0-smoothstep(fade_start,fade_end,y);
+ if(forest_overlap){
+  // The forest soil already overlaps this plate. Resolve the crop within
+  // that overlap so the old 1914-wide source edge can't read as a panel.
+  float x=UV.x*1914.0;
+  c.a*=1.0-smoothstep(1857.0,1912.0,x);
+  c.a*=smoothstep(0.0,30.0,y);
+ }
  COLOR=c;
 }

@@ -41,9 +41,8 @@ var cart_speed:=0.0
 var cart_distance:=0.0
 var carts_joined:=false
 var enabled:=true
-var terrain_image:Image
+var lower_heights:PackedInt32Array
 var surface_image:Image
-var terrain_bits:BitMap
 var stair_floor_override:=false
 var saved_floor_angle:=0.0
 func floor_y(x:float)->float:
@@ -56,11 +55,8 @@ func stair_speed_cap(at:Vector2)->float:
  if not on_stair(at):return INF
  return StairDescent.UP_SPEED if Input.get_axis("move_left","move_right")<0 else StairDescent.DOWN_SPEED
 func lower_floor_y(x:float)->float:
- if terrain_image==null:return LOWER_Y
- var px:=clampi(roundi(x-ORIGIN.x),280,910)
- for y in range(940,799,-1):
-  if terrain_bits!=null and not terrain_bits.get_bit(px,y):return ORIGIN.y+float(y+1)
- return LOWER_Y
+ if lower_heights.is_empty():return LOWER_Y
+ return float(lower_heights[clampi(roundi(x-ORIGIN.x),280,910)-280])
 func visible_floor_y(at:Vector2)->float:
  if surface_image==null:return at.y
  var x:=clampi(roundi(at.x-ORIGIN.x),0,surface_image.get_width()-1)
@@ -69,7 +65,6 @@ func visible_floor_y(at:Vector2)->float:
   if surface_image.get_pixel(x,y).get_luminance()<.17:return ORIGIN.y+y
  return at.y
 func _ready()->void:
- terrain_image=Scenery.FRONT.get_image()
  surface_image=Scenery.SOURCE.get_image()
  scenery=Scenery.new();scenery.room=self;add_child(scenery)
  _terrain_collision()
@@ -87,7 +82,6 @@ func _ready()->void:
   fixture.position=ORIGIN+Vector2(Pendant.BULBS[i].x,Pendant.ANCHOR_Y[i])
   fixture.z_as_relative=false;fixture.z_index=3 if i<4 else 1
   add_child(fixture);lamps.append(fixture)
-  if i==1:fixture.hide()
  lamp=lamps[1];far_lamp=lamps[3]
  for x:float in bays:
   var cart:=Cart.new();add_child(cart);carts.append(cart)
@@ -105,50 +99,11 @@ func _ready()->void:
  gap.level.actor.load_group("mine_stairs")
  tick(0)
 func _terrain_collision()->void:
- # Art contains signs, ladders, posts and beams as well as geology. Never
- # turn their dark pixels into walking-plane collisions. Only banks below
- # their walking surface and the lower terrain can contribute solid rock.
- var envelope:=BitMap.new();envelope.create_from_image_alpha(terrain_image,.40)
- envelope.grow_mask(20,Rect2i(Vector2i.ZERO,terrain_image.get_size()))
- var original:=Scenery.SOURCE.get_image()
- var bitmap:=BitMap.new();bitmap.create(terrain_image.get_size())
- for y in terrain_image.get_height():
-  for x in terrain_image.get_width():
-   if envelope.get_bit(x,y) and original.get_pixel(x,y).get_luminance()<.15:bitmap.set_bit(x,y,true)
- var geology:=BitMap.new();geology.create(terrain_image.get_size())
- for y in terrain_image.get_height():
-  for x in terrain_image.get_width():
-   if not bitmap.get_bit(x,y):continue
-   var world:=ORIGIN+Vector2(x,y)
-   var bank:=world.x< -410.0 or world.x>=STAIR_END
-   var lower_decoration:=x>=240 and x<850 and y>=800 and y<880
-   if ((bank and world.y>=floor_y(world.x)) or y>=800) and not lower_decoration:
-    geology.set_bit(x,y,true)
- terrain_bits=geology
- # The lower walking edge needs a continuous support plane. Simplifying
- # ink pixels into rock polygons creates tiny re-entrant vertices that
- # can pin the capsule after a slow pickup/throw, despite a flat normal.
- # Keep the source bitmap for visual/ladder registration; recess only the
- # collision seam, and cover it with a gently sampled one-way surface.
- var collision:BitMap=geology.duplicate()
- for x in range(250,927):
-  var top:=roundi(lower_floor_y(ORIGIN.x+x)-ORIGIN.y)
-  for y in range(maxi(800,top-10),mini(941,top+10)):collision.set_bit(x,y,false)
- for polygon:PackedVector2Array in collision.opaque_to_polygons(Rect2i(Vector2i.ZERO,terrain_image.get_size()),3.0):
-  var area:=0.0
-  for i in polygon.size():area+=polygon[i].cross(polygon[(i+1)%polygon.size()])
-  if absf(area)<700:continue
-  var world:=PackedVector2Array()
-  for point in polygon:world.append(ORIGIN+point)
-  _solid(world,false,true)
- var lower_top:=PackedVector2Array()
- for px in range(250,927,12):
-  var at_x:float=ORIGIN.x+px
-  var at_y:float=(lower_floor_y(at_x-6)+lower_floor_y(at_x)+lower_floor_y(at_x+6))/3.0
-  lower_top.append(Vector2(at_x,at_y))
- var lower_shape:=lower_top.duplicate()
- for i in range(lower_top.size()-1,-1,-1):lower_shape.append(lower_top[i]+Vector2(0,12))
- _solid(lower_shape,true)
+ # Generated from both registered masks by tools/westworks/bake_pair.gd.
+ var data:Resource=load("res://assets/art/descent/mine-pair-v3/walkable.res")
+ lower_heights=data.get_meta("floor")
+ for bank in data.get_meta("banks"):_solid(bank,false,true)
+ _solid(data.get_meta("lower"),true)
 func _solid(points:PackedVector2Array,one_way:bool=false,segments:bool=false)->void:
  var body:=StaticBody2D.new();body.collision_layer=1;body.collision_mask=0
  var shape:=CollisionPolygon2D.new();shape.build_mode=CollisionPolygon2D.BUILD_SEGMENTS if segments else CollisionPolygon2D.BUILD_SOLIDS

@@ -942,25 +942,10 @@ func _draw_dynamic() -> void:
 	CliffArt.draw_dynamic(self)
 	ForestInk.draw_dynamic(self)
 
-# The preserved broken crate: an open wooden frame, hollow inside. Only the loaded top lip,
-# the two uprights (the right one snapped), the sill and the diagonal brace exist.
 func _draw_puzzle_box() -> void:
 	if level.puzzle_box == null or not _visible_x(level.puzzle_box.position.x):
 		return
-	var o: Vector2 = level.puzzle_box.position
-	_beam(dyn, o + Vector2(-3.0, 91.0), o + Vector2(107.0, 91.0), 11.0, 4.0)
-	_beam(dyn, o + Vector2(7.0, 90.0), o + Vector2(5.0, 1.0), 10.0, 6.0)
-	_beam(dyn, o + Vector2(93.0, 91.0), o + Vector2(98.0, 5.0), 12.0, 2.0)
-	# The load-bearing top matches the collider; the damage is a chipped lower edge.
-	dyn.draw_colored_polygon(PackedVector2Array([
-		o + Vector2(0.0, 0.0), o + Vector2(102.0, 0.0), o + Vector2(105.0, 5.0), o + Vector2(98.0, 7.0),
-		o + Vector2(102.0, 11.0), o + Vector2(82.0, 9.0), o + Vector2(67.0, 12.0), o + Vector2(41.0, 10.0),
-		o + Vector2(18.0, 12.0), o + Vector2(-2.0, 8.0),
-	]), INK)
-	_beam(dyn, o + Vector2(8.0, 12.0), o + Vector2(93.0, 82.0), 12.0, 4.0)
-	_beam(dyn, o + Vector2(9.0, 68.0), o + Vector2(42.0, 69.0), 8.0, 6.0)
-	_beam(dyn, o + Vector2(58.0, 46.0), o + Vector2(94.0, 43.0), 8.0, 8.0)
-	_beam(dyn, o + Vector2(23.0, 90.0), o + Vector2(24.0, 49.0), 7.0, 3.0)
+	preload("res://scripts/demos/c_zone_debug/old_valley_wood_frame_art.gd").draw_into(dyn, level.puzzle_box.position)
 
 func _draw_swing() -> void:
 	if level.swing_body == null or not _visible_x(level.SWING_ANCHOR.x, 300.0):

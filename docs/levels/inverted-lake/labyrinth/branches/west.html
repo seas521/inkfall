@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>西轮 · 旧轨剖面</title>
+<style>
+*{box-sizing:border-box}body{background:#101113;color:#e7e5de;font:15px/1.65 system-ui;margin:0}main{width:min(1180px,95%);margin:22px auto}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}small,footer,p{color:#acb1b4}h1{font:26px serif;letter-spacing:3px;margin:6px 0 15px}button,a{font:inherit;color:inherit;border:1px solid #47494a;background:#191b1d;padding:6px 13px;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#ecbe8e}#stage{position:relative}canvas{display:block;width:100%;max-height:72vh;object-fit:contain;background:#090909}#panel{position:absolute;inset:0;display:grid;place-items:center;background:#08090aa0}#panel[hidden]{display:none}article{background:#151719;border:1px solid #616365;padding:16px 32px;text-align:center}#grid{display:grid;grid-template-columns:repeat(3,1fr);width:min(288px,60vw);margin:14px auto}#grid button{padding:0;aspect-ratio:1;line-height:0}svg{width:100%}#msg{color:#f3c491;min-height:34px;margin:10px 0}footer{border-top:1px solid #36383a;padding:10px 0}details{margin-top:12px}summary{cursor:pointer}b{color:#dedcd5}
+</style>
+<main><header><div><small>INKFALL　 /　 西矿　 01　 ·　 操作草图</small><h1>旧轨、风廊与吊索台</h1></div>
+<nav><button id="start">从旧轨开始</button><button id="lower">从风廊开始</button><a href="index.html">总图 ↗</a></nav></header>
+<div id="stage"><canvas width="1100" height="700"></canvas>
+<div id="panel" hidden><article>风廊 · 电机接线盒<div id="grid"></div><span id="power"></span><br><button id="close">收起　Esc</button></article></div></div>
+<div id="msg"></div><footer><span>A / D　移动　　 W / S　梯子　　 空格　跳跃　　 F　操作　　 R　重来</span><span>独立网页推演　·　无声音</span></footer>
+<details><summary>试走提示和后续路线</summary><p>往左沿检修梯下到风廊。点击接头旋转弯线，让电流从左上穿过全部六块铜片到达右下。走上风栅，升过旧轨后向左落地。转轮在旧轨左侧，按住 F 到锁销退出，立刻向右跑跳。错过后回转轮反摇。上层出口在右侧。</p><a href="west.md">西矿通道设计表</a></details></main>
+<script>
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),keys=new Set()
+const ink='#090a0b',glow='#fff6dd',floor=356,base=621
+let x,y,v,stand,phase,lift,spin,delay,fan,tiles,dead,flash,t=0,face=1,jump=false,finish
+function reset(low=false){
+ x=low?475:505;y=low?base:floor;stand=low?'low':'rail';v=0;phase='ready';lift=spin=delay=dead=flash=0;fan=finish=false;tiles=[0,3,1,2,0,3];$('panel').hidden=true;keys.clear();jump=false
+}
+reset()
+function circuit(){
+ // Clockwise ports: up, right, down, left. A joint connects consecutive ports.
+ const lit=new Set();let i=0,d=3
+ while(i>=0&&!lit.has(i)){
+  const a=tiles[i],b=(a+1)%4
+  if(d!==a&&d!==b)break
+  lit.add(i);const out=d===a?b:a
+  if(i===5&&out===1){fan=lit.size===6;break}
+  if((out===1&&i%3===2)||(out===3&&i%3===0))break
+  i+=[-3,1,3,-1][out];d=(out+2)%4
+ }
+ $('power').textContent=fan?'叶轮已经起转':'左上接电源，右下接电机 · 点击旋转'
+ $('grid').replaceChildren()
+ tiles.forEach((a,j)=>{
+  const b=document.createElement('button');b.setAttribute('aria-label','旋转接头 '+(j+1));b.disabled=fan
+  b.innerHTML='<svg viewBox="0 0 90 90"><path d="M45 0V25Q45 45 65 45H90" transform="rotate('+a*90+' 45 45)" stroke="'+(lit.has(j)?'#ffd095':'#7d858a')+'" stroke-width="7" fill="none"/>'+(j===0?'<circle cx="4" cy="45" r="7" fill="#ffd095"/>':j===5?'<circle cx="86" cy="45" r="7" fill="white"/>':'')+'</svg>'
+  b.onclick=()=>{tiles[j]=(a+1)%4;circuit()};$('grid').append(b)
+ })
+}
+$('close').onclick=()=>{$('panel').hidden=true;document.activeElement.blur()}
+$('start').onclick=()=>reset();$('lower').onclick=()=>reset(true)
+onkeydown=e=>{
+ if(e.code==='Escape')$('close').click()
+ if(!$('panel').hidden)return
+ if(e.code==='Space')e.preventDefault()
+ if(e.repeat)return
+ if(e.code==='KeyR')reset()
+ if(e.code==='KeyF'&&stand==='low'&&Math.abs(x-475)<60&&!fan){keys.clear();$('panel').hidden=false;circuit();return}
+ keys.add(e.code);if(e.code==='Space')jump=true
+}
+onkeyup=e=>keys.delete(e.code)
+onblur=()=>{keys.clear();jump=false}
+function update(dt){
+ if(!$('panel').hidden)return
+ t+=dt
+ if(dead>0){dead-=dt;if(dead<=0){x=536;y=floor;stand='rail';v=0;flash=2}return}
+ flash-=dt
+ const held=k=>keys.has('Key'+k),dir=+held('D')-held('A'),crank=stand==='rail'&&Math.abs(x-191)<43&&held('F')
+ if(phase==='ready'){
+  spin=Math.max(0,spin+dt*(crank?1.25:-.42))
+  if(spin>=1){phase='release';delay=.78;spin=1}
+ }else if(phase==='release'){
+  if((delay-=dt)<=0)phase='moving'
+ }else if(phase==='moving'){
+  lift=Math.min(1,lift+dt/1.9);if(lift===1)phase='up'
+ }else if(phase==='up'&&crank)phase='rewind'
+ else if(phase==='rewind'&&crank){
+  lift=Math.max(0,lift-dt*.62);spin=lift
+  if(!lift){phase='ready';keys.delete('KeyF')}
+ }
+ const platform=356-17*spin-211*lift*lift*(3-2*lift)
+ if((stand==='rail'&&held('S')||stand==='low'&&held('W'))&&Math.abs(x-63)<36)stand='ladder'
+ if(stand==='ladder'){
+  x=63;y+=(+held('S')-held('W'))*155*dt
+  if(y<=floor){y=floor;stand='rail'}else if(y>=base){y=base;stand='low'}
+  jump=false;return
+ }
+ if(dir)face=dir
+ if(jump&&stand){stand='';v=-390}
+ jump=false
+ const before=x
+ x=Math.max(28,Math.min(795,x+dir*208*dt))
+ if(phase!=='ready'&&y>platform&&y-61<platform+13){
+  if(before<=331&&x>331)x=331
+  if(before>=455&&x<455)x=455
+ }
+ if(!stand&&y>floor&&y<base-80&&x<631)x=631
+ if(stand==='lift'){y=platform;if(x<340||x>446)stand=''}
+ if(stand==='rail'&&x>630)stand=''
+ if(stand==='top'&&(x<468||x>608))stand=''
+ if(fan&&x>630&&x<811&&y>=floor-75&&y<=base){stand='';v=Math.max(-340,v-2100*dt);if(y<floor&&v<0&&dir===0)x-=100*dt}
+ if(!stand){
+  const old=y;v+=1080*dt;y+=v*dt
+  for(const [h,k,ok] of [[128,'top',x>=468&&x<=608],[platform,'lift',x>=340&&x<=446&&phase!=='ready'],[floor,'rail',x<=630],[base,'low',true]]){
+   if(ok&&v>0&&old<=h&&y>=h){
+    if(k==='low'&&v>620){dead=1.1;keys.clear()}
+    stand=k;y=h;v=0;break
+   }
+  }
+ }
+ if(stand==='top'&&x>515)finish=true
+}
+function line(x,y,a,b,w=3,col=ink){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function box(x,y,w,h,col=ink){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function circle(x,y,r,col=ink){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill()}
+function wheel(x,y,r,a){
+ circle(x,y,r);circle(x,y,r-5,'#858686')
+ for(let j=0;j<6;j++)line(x,y,x+r*Math.cos(a+j*Math.PI/3),y+r*Math.sin(a+j*Math.PI/3),4)
+ circle(x,y,6)
+}
+function label(x,y,str){c.font='16px system-ui';c.fillStyle='#e3dfd7';c.fillText(str,x,y)}
+function draw(){
+ const sky=c.createRadialGradient(375,270,35,470,340,670);sky.addColorStop(0,'#d5d5d4');sky.addColorStop(1,'#303336');box(0,0,1100,700,sky)
+ for(let i=0;i<6;i++){let u=60+i*182;box(u,0,45,680,'#10131720');line(u,400,u+182,225,18,'#10131722')}
+ for(let j=0;j<2;j++){let h=195+302*j;line(0,h,860,h-45,18,'#191c1c34');for(let i=0;i<17;i++)line(i*53,h-i*2.8,i*53,h-i*2.8-35,3,'#15151535')}
+ const dy=211*lift*lift*(3-2*lift),p=356-17*spin-dy
+ box(0,0,1100,21);box(840,0,260,700);box(0,base,840,79);box(468,128,140,30)
+ box(0,floor,630,19);line(0,391,630,391,6)
+ for(let i=0;i<620;i+=48)line(i,391,i+36,366,5)
+ for(let a of [48,78])line(a,337,a,base,5)
+ for(let h=352;h<base;h+=18)line(46,h,80,h,4)
+ box(251,18,82,92);box(263,33,58,77,'#444748')
+ line(274,52,274,84+dy);line(274,34,393,34);line(411,52,411,p)
+ wheel(292,52,18,-dy/18);wheel(393,52,18,-dy/18)
+ box(251,84+dy,46,48);box(244,81+dy,60,9)
+ line(233,129,252+(1-spin)*28,129,7);line(233,129,191,305,3)
+ box(340,p,106,13);line(343,p,411,p-76,3);line(444,p,411,p-76,3)
+ line(191,300,191,356,10);wheel(191,305,30,spin*6.1)
+ box(438,550,74,71);line(512,592,724,592,6,fan?glow:'#313334')
+ for(let i=0;i<3;i++)circle(455+19*i,570,4,fan?glow:'#666')
+ box(624,620,200,80,'#494a4a');for(let j=0;j<6;j++)line(724,663,724+84*Math.cos(t*(fan?7:0)+j*1.047),663+32*Math.sin(t*(fan?7:0)+j*1.047),11)
+ for(let i=625;i<824;i+=10)line(i,621,i+4,630,4)
+ if(fan)for(let i=0;i<43;i++){
+  let z=625-(i*82+t*(225+i*3))%367,u=659+i*37%133+Math.sin(z*.04+i)*9
+  line(u,z,u+2,z-11,2,'#ffffff75')
+ }
+ label(88,376,'04   旧轨');label(476,149,'08   吊索台');label(410,650,'07   风廊')
+ label(16,427,'05 / 06');label(17,451,'检修梯')
+ label(871,76,'西轮   /   通行推演')
+ const rows=['Ⅰ   接通风机','Ⅱ   乘风返回旧轨','Ⅲ   释放铁块','Ⅳ   跳上吊台','Ⅴ   登上吊索台']
+ rows.forEach((a,i)=>{label(875,151+i*59,a);circle(1061,145+i*59,5,[fan,fan&&y<=floor,phase!=='ready',stand==='lift'&&phase!=='ready'||finish,finish][i]?'#ffbb79':'#404242')})
+ label(870,532,'上下两条路线可单独试。');label(870,564,'检修梯缩写了岔道');label(870,590,'和落砂井之间的路。')
+ if(!dead){
+  c.save();c.translate(x,y);c.scale(face,1)
+  let step=keys.has('KeyA')||keys.has('KeyD')?Math.sin(t*14)*8:0
+  for(let s of [-1,1])line(0,-21,s*(3+step),0,5)
+  line(0,-44,0,-16,15);circle(0,-50,11);line(0,-38,11,-26,4)
+  c.beginPath();c.moveTo(8,-55);c.quadraticCurveTo(-4,-71,-23,-57);c.lineTo(0,-50);c.fillStyle=ink;c.fill();circle(7,-51,1.6,'#ff9b46');c.restore()
+ }
+ $('msg').textContent=dead>0?'坠落 · 返回井沿':flash>0?'落差太大。沿左侧检修梯下行。':finish?'已抵达吊索台。前方接断梁和秤桥。':stand==='lift'&&phase==='ready'?'铁块还锁在吊柜里，回左侧摇轮。':stand==='lift'?'到顶后向右跳上吊索台。':stand==='ladder'?'W / S　继续攀梯':stand==='low'?(fan?'走到风栅上，升过旧轨时向左落地。':'靠近接线盒，按 F 查看铜片。'):phase==='ready'?'靠近左侧转轮，按住 F 拔销。也可以从最左侧下梯。':phase==='release'?'铁块即将下落，向右跑跳！':phase==='moving'?'吊台正在上升。':'回转轮按住 F 反摇，收回配重。'
+}
+let last=performance.now()
+function tick(now){let dt=Math.min(.08,(now-last)/1000);last=now;while(dt>0){update(Math.min(1/120,dt));dt-=1/120}draw();requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+</script></html>

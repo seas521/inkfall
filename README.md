@@ -2,6 +2,8 @@
 
 一款黑白手绘感的轻量横版动作解谜游戏原型。
 
+使用 **Godot 4.8 stable** 打开 `project.godot`。首次运行前等待资源导入完成。迷宫蹲行检测依赖 4.8 的 `PhysicsIntersectShapeResult2D` 和 `intersect_shape_into()`。
+
 这个项目与 `yarn-sprites-demo`、`little-red-dot-game` 完全独立，不复用旧角色、旧场景贴图或团团系统。当前前两关提取并重组了旧原型中已经验证过的 B/C/E 玩法骨架，并以统一的程序绘制方式重新实现。
 
 ## 当前流程

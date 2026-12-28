@@ -24,16 +24,6 @@ void fragment(){
  // The plate contains near trunks as well as air. Preserve dark silhouettes
  // before lighting; raw display samples otherwise lift these trunks to gray.
  value=pow(smoothstep(0.12,0.58,value),1.30)*0.85;
- // Canopy occlusion is anchored to the forest, with unequal light openings.
- // Preserve the sampled trunks; shade the air between them instead of lifting it all.
- float axis=p.x+(scroll+9840.0)*0.55+(p.y-220.0)*0.32;
- float gap_a=exp(-pow((axis-330.0)/105.0,2.0));
- float gap_b=exp(-pow((axis-960.0)/155.0,2.0));
- float broken=noise(vec2(axis*0.008,q.y*3.0+7.0));
- float window=max(gap_a*0.64,gap_b)*(0.65+0.35*broken);
- float height=exp(-pow((p.y-(ground_y-240.0))/300.0,2.0));
- float transmission=0.78+0.22*window*height;
- value*=mix(1.0,transmission,smoothstep(0.07,0.32,value));
  // Gentle highlight shoulder: retain luminous gaps without a clipped white patch.
  if(value>0.45){value=0.45+0.28*(1.0-exp(-(value-0.45)/0.28));}
  // Moving air only modulates the luminous gaps, leaving the black masses black.

@@ -1,8 +1,11 @@
 shader_type canvas_item;
 render_mode unshaded;
+uniform vec2 capture_origin=vec2(0.);
+uniform vec2 capture_size=vec2(1914.,822.);
 void fragment(){
- float depth=UV.y*822.0-565.0;
- vec2 reflected=vec2(UV.x,(1130.0-UV.y*822.0)/822.0);
+ vec2 world=UV*capture_size+capture_origin;
+ float depth=world.y-565.0;
+ vec2 reflected=(vec2(world.x,1130.-world.y)-capture_origin)/capture_size;
  reflected.x+=sin(depth*.18+TIME*1.6)*0.0007*smoothstep(0.,70.,depth);
  vec4 c=vec4(0.0);
  for(int i=-2;i<=2;i++){

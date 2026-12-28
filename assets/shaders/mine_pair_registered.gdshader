@@ -25,11 +25,10 @@ void fragment(){
    remaining=(1.0-alphas.x)*(1.0-alphas.y)*(1.0-alphas.z)*(1.0-alphas.w);
   }
   if(layer_role==0){
-   // Keep the approved source below the dark silhouette. Replacing it
-   // with the clean wall erases a grown shape larger than the softened
-   // foreground and leaves a second pale rock outline in the open air.
-   // These registered static planes have no relative parallax.
-   float near_owner=max(grown(foreground_mask,UV,20.0),grown(structure_mask,UV,16.0));
+   // Retain the source under visible near silhouettes. Use their resolved
+   // coverage so padded masks in bright air cannot retain the source and
+   // then receive the rear silhouette a second time.
+   float near_owner=max(alphas.x,alphas.y);
    source=mix(strongest>.008?clean:source,source,smoothstep(0.0,.02,near_owner));
   }else if(strongest>.008){
    // All overlapping plates share the same unassociated foreground color.

@@ -1,0 +1,43 @@
+{
+  "generated_date": "2026-12-03",
+  "roots": [
+    "scenes/chapters/chapter_01_route.tscn",
+    "scripts/effects/film_look.gd"
+  ],
+  "asset_source_files": 10210,
+  "asset_bytes": 266833966,
+  "literal_resource_closure": 341,
+  "text_sources": 215,
+  "literal_edges": 493,
+  "canonical_actor_frames_declared": 4967,
+  "actor_frame_count_differences": [
+    {
+      "clip": "hug_walk",
+      "declared": 40,
+      "present": 42
+    }
+  ],
+  "canonical_actor_clips": 88,
+  "canonical_actor_frames_present": 4969,
+  "families": 188,
+  "statuses": {
+    "canonical-actor-manifest": 4969,
+    "present-not-proven-active": 1305,
+    "declared-in-chapter-closure": 194,
+    "unaccepted-current-work": 5,
+    "prototype-or-legacy-path": 3737
+  },
+  "excluded_unaccepted_branches": [
+    "scenes/chapters/maze_entrance.tscn"
+  ],
+  "missing_literals": [],
+  "limitations": [
+    "Literal closure describes declarations, not branch activation.",
+    "Dynamic actor frame paths are resolved separately through the manifest.",
+    "Only known dynamic static-scene layer arrays are expanded; other dynamic paths may require manual review.",
+    "An alpha channel does not by itself prove clean transparency or a correct root/contact anchor.",
+    "File existence and version number do not prove approval or active formal use."
+  ],
+  "git_head": "332a6efa7935f04dc02765fb9088e52165ae24fe",
+  "snapshot_scope": "Current working files, including uncommitted changes; git_head alone cannot reproduce this snapshot."
+}

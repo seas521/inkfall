@@ -50,4 +50,11 @@ func _run():
 	main._show_debug_selector()
 	_check(main.debug_selector_open,"Esc returns to the DEBUG list")
 	print("chapter 01 route smoke OK" if failures==0 else "chapter 01 route smoke FAILED")
+	main.queue_free()
+	await process_frame
+	# Dummy audio still mixes on wall time, independently of --fixed-fps.
+	var deadline := Time.get_ticks_msec() + 500
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(10)
+		await process_frame
 	quit(0 if failures==0 else 1)
